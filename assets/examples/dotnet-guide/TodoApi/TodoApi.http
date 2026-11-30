@@ -1,0 +1,44 @@
+@baseUrl = http://127.0.0.1:5080
+@todoId = 1
+
+### Process health: 200 (does not verify the database)
+GET {{baseUrl}}/healthz
+
+### All items: 200, ordered by ID
+GET {{baseUrl}}/todos
+
+### Create an item: 201; use the returned ID for the requests below
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "  Learn .NET 10  ",
+  "isComplete": false
+}
+
+### Read one item: 200, or 404 if the ID does not exist
+GET {{baseUrl}}/todos/{{todoId}}
+
+### Update: 204
+PUT {{baseUrl}}/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "Learn .NET 10",
+  "isComplete": true
+}
+
+### Validation error: 400 application/problem+json
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "isComplete": false
+}
+
+### Delete: 204; the next GET for this ID will return 404
+DELETE {{baseUrl}}/todos/{{todoId}}
+
+### OpenAPI JSON: 200 in Development only; no Swagger UI is installed
+GET {{baseUrl}}/openapi/v1.json
