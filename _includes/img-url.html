@@ -18,7 +18,7 @@
     {% assign url = include.img_path | default: '' | append: '/' | append: url %}
 
     {%- comment -%} Prepend CND URL {%- endcomment -%}
-    {% if site.img_cdn %}
+    {% if site.img_cdn and page.img_cdn != false %}
       {% assign url = site.img_cdn | append: '/' | append: url %}
     {% endif %}
 
