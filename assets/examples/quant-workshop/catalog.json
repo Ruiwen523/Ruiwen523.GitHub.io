@@ -1,0 +1,685 @@
+{
+  "3-1.html": {
+    "title": "HTML 結構與選取器",
+    "goal": "讀取本機教材的標題、段落、連結與表格，先理解網頁如何形成資料。",
+    "rule": "BeautifulSoup 讀取本機 HTML；表格應有兩列、六格整數。",
+    "interpretation": "這是網頁解析練習，六個數字不是股價，也沒有交易績效。"
+  },
+  "module_3_2.py": {
+    "title": "從網站擷取商品欄位",
+    "goal": "理解 requests 取頁面、BeautifulSoup 以 td.t3t1 選商品的流程。",
+    "rule": "依網站當時的 HTML class 選取文字。",
+    "interpretation": "本機 HTML 與目標網站結構不同，不能換個輸入就假裝爬蟲成功。需要實際頁面快照與來源驗證。"
+  },
+  "module_4_1.py": {
+    "title": "訊號日與次筆開盤成交",
+    "goal": "訊號日與次筆開盤成交",
+    "rule": "進場：bullish candle and lower wick > 2 * body；出場：i > signal_i + 3 and bullish candle",
+    "interpretation": "console signals",
+    "issues": [
+      "class main is not called by direct execution; use test4_1().main()",
+      "no trade table or Performance call",
+      "signal index differs from entry index",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_4_2.py": {
+    "title": "建立七欄已平倉交易紀錄",
+    "goal": "建立七欄已平倉交易紀錄",
+    "rule": "進場：bullish candle and lower wick > 2 * body；出場：i > signal_i + 3 and bullish candle",
+    "interpretation": "printed trade DataFrame",
+    "issues": [
+      "ChartTrade imported but not called",
+      "records only completed trades",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_4_3.py": {
+    "title": "在K線上對齊進出場標記",
+    "goal": "在K線上對齊進出場標記",
+    "rule": "進場：bullish candle and lower wick > 2 * body；出場：i > signal_i + 3 and bullish candle",
+    "interpretation": "candlestick with trade markers",
+    "issues": [
+      "ChartTrade price-only drop_duplicates can lose different-date same-price markers",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_4_4.py": {
+    "title": "共用績效分析與交易圖",
+    "goal": "共用績效分析與交易圖",
+    "rule": "進場：bullish candle and lower wick > 2 * body；出場：i > signal_i + 3 and bullish candle",
+    "interpretation": "Performance plus candlestick",
+    "issues": [
+      "inherits Performance arithmetic/cost/units/closed-trade-only issues",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_5_1.py": {
+    "title": "只觀察前3根高點",
+    "goal": "只觀察前3根高點",
+    "rule": "進場：none: indicator-only；出場：none: indicator-only",
+    "interpretation": "prior-three-high overlay",
+    "issues": [
+      "no trading loop; do not invent trade statistics"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "00878",
+      "start": "2020-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_00878_2020-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_5_2.py": {
+    "title": "前3根高點突破策略",
+    "goal": "前3根高點突破策略",
+    "rule": "進場：close > rolling(3).high.max().shift(1)；出場：high < previous-three-high threshold",
+    "interpretation": "Performance plus threshold/trade overlay",
+    "issues": [
+      "exit uses current high, not current close or three-day low",
+      "00878 cache includes pre-listing zero-volume rows",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "00878",
+      "start": "2020-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_00878_2020-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_5_3.py": {
+    "title": "收盤門檻停利與停損",
+    "goal": "收盤門檻停利與停損",
+    "rule": "進場：close > previous-three-high threshold；出場：close > entry * 1.12 OR close < entry * 0.95",
+    "interpretation": "Performance plus threshold/trade overlay",
+    "issues": [
+      "thresholds are signals; fill at next open may gap beyond them",
+      "not an intrabar guaranteed stop order",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_5_4.py": {
+    "title": "用收盤更新移動停損",
+    "goal": "用收盤更新移動停損",
+    "rule": "進場：close > previous-three-high threshold；出場：close < max(previous_stop, close * 0.95); initial stop=entry*0.95",
+    "interpretation": "Performance plus threshold/trade overlay",
+    "issues": [
+      "uses highest observed close, not intrabar high",
+      "next-open fill is not guaranteed 5% loss cap",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_1.py": {
+    "title": "比較120期EMA/WMA/SMA",
+    "goal": "比較120期EMA/WMA/SMA",
+    "rule": "進場：none: indicator-only；出場：none: indicator-only",
+    "interpretation": "three moving-average overlays",
+    "issues": [
+      "lookback NaNs must remain distinguishable from valid outputs",
+      "not a three-MA trading strategy"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_2.py": {
+    "title": "EMA120上下不對稱緩衝",
+    "goal": "EMA120上下不對稱緩衝",
+    "rule": "進場：close > EMA120 * 1.01；出場：close < EMA120 * 0.995",
+    "interpretation": "Performance plus EMA/trade overlay",
+    "issues": [
+      "level comparison does not require an explicit prior-bar crossover",
+      "warmup must not be filled with artificial zero",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_3.py": {
+    "title": "三條長均線排列",
+    "goal": "三條長均線排列",
+    "rule": "進場：SMA90 > SMA120 > SMA150；出場：NOT (SMA90 > SMA120 > SMA150)",
+    "interpretation": "Performance plus 3 SMA/trade overlays",
+    "issues": [
+      "SMA is called but not imported; NameError",
+      "not-chain with NaN requires an explicit validity policy",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_4.py": {
+    "title": "只觀察RSI10與80/40門檻",
+    "goal": "只觀察RSI10與80/40門檻",
+    "rule": "進場：none: indicator-only；出場：none: indicator-only",
+    "interpretation": "RSI panel and horizontal thresholds",
+    "issues": [
+      "no trading loop; do not attach returns or win rate"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_5.py": {
+    "title": "超賣低點3根內反彈",
+    "goal": "超賣低點3根內反彈",
+    "rule": "進場：track RSI10 minimum below40, then within3 bars RSI > minimum+10；出場：RSI10 > 80",
+    "interpretation": "Performance plus RSI/trade panels",
+    "issues": [
+      "expired minimum is not reset; a higher fresh oversold trough may never re-arm",
+      "a stateful minimum is not a rolling three-bar minimum",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_6.py": {
+    "title": "雙RSI長週期比較",
+    "goal": "雙RSI長週期比較",
+    "rule": "進場：RSI120 > RSI150；出場：RSI120 < RSI150 * 0.999",
+    "interpretation": "Performance plus two RSI/trade panels",
+    "issues": [
+      "level comparison, not an explicit two-bar crossing event",
+      "long RSI requires sufficient historical observations",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_7.py": {
+    "title": "只觀察MACD柱狀值",
+    "goal": "只觀察MACD柱狀值",
+    "rule": "進場：none: indicator-only；出場：none: indicator-only",
+    "interpretation": "MACD histogram panel",
+    "issues": [
+      "uses custom fast40/slow120/signal60, not default12/26/9"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_8.py": {
+    "title": "MACD柱狀值正負區間",
+    "goal": "MACD柱狀值正負區間",
+    "rule": "進場：MACD histogram(40,120,60) > 0；出場：MACD histogram < -0.005",
+    "interpretation": "Performance plus MACD/trade panel",
+    "issues": [
+      "first completed-trade DataFrame uses 7 values with zero columns; ValueError",
+      "-0.005 is absolute price-scale histogram value, not -0.5%",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_9.py": {
+    "title": "只觀察EMA與長短ATR",
+    "goal": "只觀察EMA與長短ATR",
+    "rule": "進場：none: indicator-only；出場：none: indicator-only",
+    "interpretation": "EMA80 overlay and ATR120/200 panel",
+    "issues": [
+      "ATR is in price units and has warmup; no trading statistics"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_6_10.py": {
+    "title": "EMA趨勢加ATR波動過濾",
+    "goal": "EMA趨勢加ATR波動過濾",
+    "rule": "進場：close > EMA80 * 1.01 AND ATR120 > ATR200；出場：close < EMA80 * 0.995",
+    "interpretation": "Performance plus EMA/ATR/trade panels",
+    "issues": [
+      "ATR is a filter, not the stop-loss distance in this code",
+      "period/threshold sensitivity needs separate out-of-sample evaluation",
+      "unclosed final position is omitted; no account ledger",
+      "position is a state flag; unit is not specified capital allocation"
+    ],
+    "data": {
+      "provider": "Data.getData; existing local Yahoo CSV if present",
+      "product": "0050",
+      "start": "2013-01-01",
+      "end_exclusive": "2022-05-01",
+      "required_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "cache_file": "data/YF_0050_2013-01-01_2022-05-01_stock_daily_adj.csv",
+      "adjustment_caveat": "filename adj does not mean OHLC were adjusted; cache has separate adj close"
+    }
+  },
+  "module_7_1.py": {
+    "title": "集保持股分級 Selenium 爬取",
+    "goal": "集保持股分級 Selenium 爬取",
+    "rule": "0050；TDCC 最近 50 個下拉選項；輸出 0050_shareHolder.csv",
+    "interpretation": "人工路徑未改；舊 executable_path；固定 XPath；未 quit；手串 CSV 含千分位逗號可能破欄。此檔不會自動成為 FinMind cache。",
+    "issues": [
+      "人工路徑未改；舊 executable_path；固定 XPath；未 quit；手串 CSV 含千分位逗號可能破欄。此檔不會自動成為 FinMind cache。"
+    ],
+    "kind": "crawler"
+  },
+  "module_7_2.py": {
+    "title": "股東人數與大、小股東比例圖",
+    "goal": "股東人數與大、小股東比例圖",
+    "rule": "0050；2007-01-01→2022-05-01；getPriceAndShareHolder",
+    "interpretation": "1..5 級實際 <=20,000 股，註解 30 張錯誤；12..15 為 >400,000 股；只有圖，未回測。",
+    "issues": [
+      "1..5 級實際 <=20,000 股，註解 30 張錯誤；12..15 為 >400,000 股；只有圖，未回測。"
+    ],
+    "kind": "chart"
+  },
+  "module_7_3.py": {
+    "title": "大股東比例與股東人數均線策略",
+    "goal": "大股東比例與股東人數均線策略",
+    "rule": "0050；2007-01-01→2022-05-18；大股東及人數各 rolling(8)",
+    "interpretation": "兩者高於均線買、大股東低於均線賣；下筆彙整區間開盤；8 列是週期資料而非 8 天；末部位未強平；可用時點未知。",
+    "issues": [
+      "兩者高於均線買、大股東低於均線賣；下筆彙整區間開盤；8 列是週期資料而非 8 天；末部位未強平；可用時點未知。"
+    ],
+    "kind": "backtest"
+  },
+  "module_7_4.py": {
+    "title": "小股東與價格均線策略",
+    "goal": "小股東與價格均線策略",
+    "rule": "0050；2007-01-01→2022-05-01；小股東 rolling(8)、close rolling(4)",
+    "interpretation": "1..4 實際 <=15,000 股，註解 30 張錯；人數均線未使用；價高於均線且小股東比例低於均線買；反向賣；期末未強平。",
+    "issues": [
+      "1..4 實際 <=15,000 股，註解 30 張錯；人數均線未使用；價高於均線且小股東比例低於均線買；反向賣；期末未強平。"
+    ],
+    "kind": "backtest"
+  },
+  "module_8_1.py": {
+    "title": "TWSE T86 法人逐日爬取",
+    "goal": "TWSE T86 法人逐日爬取",
+    "rule": "today 向前至 2012-05-02；三大法人爬蟲資料.csv cp950",
+    "interpretation": "路徑佔位；HTTP 無 timeout/status/schema；空資料 continue 跳過 sleep；首次成功覆寫；隨機 1–5 秒非註解 5–10 秒。",
+    "issues": [
+      "路徑佔位；HTTP 無 timeout/status/schema；空資料 continue 跳過 sleep；首次成功覆寫；隨機 1–5 秒非註解 5–10 秒。"
+    ],
+    "kind": "crawler"
+  },
+  "module_8_2.py": {
+    "title": "外資買賣超圖",
+    "goal": "外資買賣超圖",
+    "rule": "0050；2019-05-01→2022-05-01；getFMPriceAndInstInvest；淨額 rolling(20).sum 再 rolling(40).mean",
+    "interpretation": "month 指 20 交易列非曆月；同日 join 未證實發表時間；僅圖。",
+    "issues": [
+      "month 指 20 交易列非曆月；同日 join 未證實發表時間；僅圖。"
+    ],
+    "kind": "chart"
+  },
+  "module_8_3.py": {
+    "title": "投信買賣超圖",
+    "goal": "投信買賣超圖",
+    "rule": "0050；2019-05-01→2022-05-01；淨額 rolling(60).sum 再 rolling(60).mean",
+    "interpretation": "month 名稱實為 60 交易列；僅圖；資料更新/修訂時點未納入。",
+    "issues": [
+      "month 名稱實為 60 交易列；僅圖；資料更新/修訂時點未納入。"
+    ],
+    "kind": "chart"
+  },
+  "module_8_4.py": {
+    "title": "自營商自行買賣圖",
+    "goal": "自營商自行買賣圖",
+    "rule": "0050；2019-05-01→2022-05-01；淨額 rolling(20).sum 再 rolling(60).mean",
+    "interpretation": "不能把名稱含 month 說成曆月；僅圖；需核對 Dealer 與 Dealer_self 欄位含義。",
+    "issues": [
+      "不能把名稱含 month 說成曆月；僅圖；需核對 Dealer 與 Dealer_self 欄位含義。"
+    ],
+    "kind": "chart"
+  },
+  "module_8_5.py": {
+    "title": "外資累積買超均線策略",
+    "goal": "外資累積買超均線策略",
+    "rule": "0050；2019-05-01→2022-05-01；淨額 rolling(40).sum 與其 rolling(20).mean",
+    "interpretation": "高於均線買、低於均線賣；下日開盤、ETF 績效；不是前圖的 20/40 參數；期末未強平。",
+    "issues": [
+      "高於均線買、低於均線賣；下日開盤、ETF 績效；不是前圖的 20/40 參數；期末未強平。"
+    ],
+    "kind": "backtest"
+  },
+  "module_8_6.py": {
+    "title": "投信累積買超均線策略",
+    "goal": "投信累積買超均線策略",
+    "rule": "2618；2019-05-01→2022-05-01；rolling(60).sum 與其 rolling(60).mean",
+    "interpretation": "高於均線買、低於均線賣；下日開盤、Stock 績效；期末未強平；原策略非推薦。",
+    "issues": [
+      "高於均線買、低於均線賣；下日開盤、Stock 績效；期末未強平；原策略非推薦。"
+    ],
+    "kind": "backtest"
+  },
+  "module_9_1.py": {
+    "title": "TWSE 融資融券逐日爬取",
+    "goal": "TWSE 融資融券逐日爬取",
+    "rule": "today 向前至 2019-01-01；MI_MARGN；融資融券爬蟲資料.csv cp950",
+    "interpretation": "路徑佔位、舊端點回應結構假設、無 HTTP/JSON 檢查；空資料跳過節流；不保證現行端點/schema。",
+    "issues": [
+      "路徑佔位、舊端點回應結構假設、無 HTTP/JSON 檢查；空資料跳過節流；不保證現行端點/schema。"
+    ],
+    "kind": "crawler"
+  },
+  "module_9_2.py": {
+    "title": "TWSE 融券借券逐日爬取",
+    "goal": "TWSE 融券借券逐日爬取",
+    "rule": "today 向前至 2019-01-01；TWT93U；融券借券爬蟲資料.csv cp950",
+    "interpretation": "與 9_1 相同；未實際請求端點；不可宣稱現行 API 可直接執行。",
+    "issues": [
+      "與 9_1 相同；未實際請求端點；不可宣稱現行 API 可直接執行。"
+    ],
+    "kind": "crawler"
+  },
+  "module_9_3.py": {
+    "title": "融資融券餘額與券資比圖",
+    "goal": "融資融券餘額與券資比圖",
+    "rule": "0050；2019-01-01→2022-05-01；getFMPriceAndMarginTrade",
+    "interpretation": "ShortSaleTodayBalance / MarginPurchaseTodayBalance 無分母零處理；不可忽略 dataset 單位；只有圖。",
+    "issues": [
+      "ShortSaleTodayBalance / MarginPurchaseTodayBalance 無分母零處理；不可忽略 dataset 單位；只有圖。"
+    ],
+    "kind": "chart"
+  },
+  "module_9_4.py": {
+    "title": "融券與借券賣出餘額圖",
+    "goal": "融券與借券賣出餘額圖",
+    "rule": "2618；2019-01-01→2022-05-01；getFMPriceAndShortSale",
+    "interpretation": "MarginShortSalesCurrentDayBalance 與 SBLShortSalesCurrentDayBalance 是不同定義；不能等同 9_3；未確認換算單位。",
+    "issues": [
+      "MarginShortSalesCurrentDayBalance 與 SBLShortSalesCurrentDayBalance 是不同定義；不能等同 9_3；未確認換算單位。"
+    ],
+    "kind": "chart"
+  },
+  "module_9_5.py": {
+    "title": "融資減少、融券增加策略",
+    "goal": "融資減少、融券增加策略",
+    "rule": "2330；2019-01-01→2022-05-01；兩餘額 rolling(20)",
+    "interpretation": "融資 < 均線×0.99 且融券 > 均線×1.01 買；融券 < 均線賣；下日開盤、Stock；末部位未平。",
+    "issues": [
+      "融資 < 均線×0.99 且融券 > 均線×1.01 買；融券 < 均線賣；下日開盤、Stock；末部位未平。"
+    ],
+    "kind": "backtest"
+  },
+  "module_10_1.py": {
+    "title": "MOPS 月營收歷史爬取",
+    "goal": "MOPS 月營收歷史爬取",
+    "rule": "2010–2022 各月份；nas/t21/sii；月營收爬蟲資料.csv cp950",
+    "interpretation": "嚴重：日期寫成同年月 10 日，當月尚未結束；應保留所屬月份與實際公告/取得時間。備註被清空；裸 except 隱藏原因；欄寬假設脆弱。",
+    "issues": [
+      "嚴重：日期寫成同年月 10 日，當月尚未結束；應保留所屬月份與實際公告/取得時間。備註被清空；裸 except 隱藏原因；欄寬假設脆弱。"
+    ],
+    "kind": "crawler"
+  },
+  "module_10_2.py": {
+    "title": "營收搭配彙整價格圖",
+    "goal": "營收搭配彙整價格圖",
+    "rule": "2618；2010-01-01→2022-05-20；getFMPriceAndRevenue",
+    "interpretation": "月營收 cache 實際到 2024-01-01，遠超檔名 end；date 為次月 1 日非實際公告；區間 bar 非日線。",
+    "issues": [
+      "月營收 cache 實際到 2024-01-01，遠超檔名 end；date 為次月 1 日非實際公告；區間 bar 非日線。"
+    ],
+    "kind": "chart"
+  },
+  "module_10_3.py": {
+    "title": "月營收年增策略",
+    "goal": "月營收年增策略",
+    "rule": "2330；2010-01-01→2022-05-01；revenue / shift(12) - 1",
+    "interpretation": "門檻 30%；是同月年增率，不是月增/累積營收；下筆區間 open 可能早於標籤/公告；末筆新買仍可能未平；不得當可信績效。",
+    "issues": [
+      "門檻 30%；是同月年增率，不是月增/累積營收；下筆區間 open 可能早於標籤/公告；末筆新買仍可能未平；不得當可信績效。"
+    ],
+    "kind": "backtest"
+  },
+  "module_11_1.py": {
+    "title": "半導體上市股多標的均線回測",
+    "goal": "半導體上市股多標的均線回測",
+    "rule": "getStockList 現有名單；2010-01-01→2022-05-01；close SMA60/120",
+    "interpretation": "逐檔策略不是組合績效；現今名單回看有生存者偏差；裸 except 跳過原因；僅 5 檔半導體具有對應 2010 cache；期末未強平。",
+    "issues": [
+      "逐檔策略不是組合績效；現今名單回看有生存者偏差；裸 except 跳過原因；僅 5 檔半導體具有對應 2010 cache；期末未強平。"
+    ],
+    "kind": "backtest"
+  },
+  "module_11_2.py": {
+    "title": "0050 每日 EMA 歷史訊號推播",
+    "goal": "0050 每日 EMA 歷史訊號推播",
+    "rule": "2010-01-01→today（end 不含）；EMA120；本機回放固定 end=2024-02-06",
+    "interpretation": ">EMA×1.01 買、<EMA×0.995 賣；重算歷史狀態不是券商持倉；訊息印 en 非資料末日；無去重；line_print 真傳訊不得執行。",
+    "issues": [
+      ">EMA×1.01 買、<EMA×0.995 賣；重算歷史狀態不是券商持倉；訊息印 en 非資料末日；無去重；line_print 真傳訊不得執行。"
+    ],
+    "kind": "notification"
+  }
+}
