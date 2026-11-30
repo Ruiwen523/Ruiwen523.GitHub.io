@@ -10,7 +10,7 @@ on:
       - README.md
       - LICENSE
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Manual runs can build any branch; deployment is limited below.
   workflow_dispatch:
 
 permissions:
@@ -63,7 +63,9 @@ jobs:
           path: "_site${{ steps.pages.outputs.base_path }}"
 
   deploy:
-    if: github.event_name == 'push'
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

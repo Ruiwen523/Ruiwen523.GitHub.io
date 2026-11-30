@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · 私人筆記</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <a class="brand" asp-page="/Notes/Index">私人筆記</a>
+        <nav aria-label="帳號">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <span>@User.Identity.Name</span>
+            <form method="post" asp-page="/Account/Logout"><button type="submit">登出</button></form>
+        }
+        else
+        {
+            <a asp-page="/Account/Login">登入</a>
+            <a asp-page="/Account/Register">註冊</a>
+        }
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>只記錄自己的想法，完成後記得登出。</footer>
+</body>
+</html>

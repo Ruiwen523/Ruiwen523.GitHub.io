@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+TestResults/
+artifacts/
+publish/
+report.json
+published-report.json

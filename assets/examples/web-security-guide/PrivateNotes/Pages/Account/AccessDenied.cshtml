@@ -1,0 +1,7 @@
+@page
+@{
+    ViewData["Title"] = "無法存取";
+    Response.StatusCode = 403;
+}
+<h1>無法存取這個頁面</h1>
+<p>請使用有權限的帳號，或回到<a asp-page="/Notes/Index">自己的筆記</a>。</p>

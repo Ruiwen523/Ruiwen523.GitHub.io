@@ -1,0 +1,30 @@
+@page
+@model PrivateNotes.Pages.Notes.IndexModel
+@{
+    ViewData["Title"] = "我的筆記";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">自己的空間</p><h1>我的筆記</h1></div>
+    <a class="button" asp-page="Create">新增筆記</a>
+</div>
+<p>這裡只顯示目前登入帳號的筆記。</p>
+@if (Model.Notes.Count == 0)
+{
+    <section class="empty"><h2>還沒有筆記</h2><p>從一個想法開始，寫下今天想保存的事。</p></section>
+}
+@foreach (var note in Model.Notes)
+{
+    <article class="note" data-note-id="@note.Id">
+        <h2>@note.Title</h2>
+        <p class="note-body">@note.Body</p>
+        <div class="note-footer">
+            <small>更新時間（UTC）：@note.UpdatedAtUtc.ToString("u")</small>
+            <div class="actions">
+                <a asp-page="Edit" asp-route-id="@note.Id">編輯</a>
+                <form method="post" asp-page="Delete" asp-route-id="@note.Id">
+                    <button type="submit" class="danger">刪除</button>
+                </form>
+            </div>
+        </div>
+    </article>
+}

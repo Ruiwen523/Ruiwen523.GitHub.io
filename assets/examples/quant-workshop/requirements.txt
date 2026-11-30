@@ -1,0 +1,10 @@
+# Default offline teaching replay. Verified on CPython 3.12.5, Windows x86-64.
+# TA-Lib >=0.6.5 binary wheels bundle the native TA-Lib C library.
+# Install with --only-binary=:all: to avoid an unexpected source/C build.
+TA-Lib==0.6.8
+numpy==2.1.1
+pandas==2.2.2
+matplotlib==3.9.2
+mplfinance==0.12.10b0
+requests==2.32.3
+beautifulsoup4==4.12.3

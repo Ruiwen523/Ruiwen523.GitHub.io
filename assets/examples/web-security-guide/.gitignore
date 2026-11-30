@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/TestResults/
+artifacts/
+.local-data/
+.local-keys/
+.local-backups/
+.local-restores/
+*.db
+*.db-shm
+*.db-wal

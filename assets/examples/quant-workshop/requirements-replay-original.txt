@@ -1,0 +1,12 @@
+# Historical local-environment reference ONLY; not the default installation.
+# This records the pre-upgrade TA-Lib 0.5.2 baseline, not the book author's
+# complete publication-time environment or all live-crawler dependencies.
+# 0.5.2 may require a separately installed native C library/build toolchain.
+# New readers should use requirements.txt (TA-Lib 0.6.8 binary wheel).
+TA-Lib==0.5.2
+numpy==2.1.1
+pandas==2.2.2
+matplotlib==3.9.2
+mplfinance==0.12.10b0
+requests==2.32.3
+beautifulsoup4==4.12.3
