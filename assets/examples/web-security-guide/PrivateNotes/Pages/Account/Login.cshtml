@@ -1,0 +1,20 @@
+@page
+@model PrivateNotes.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "登入";
+}
+<section class="account">
+    <p class="eyebrow">歡迎回來</p>
+    <h1>登入私人筆記</h1>
+    <p>你的筆記只會在登入後顯示。</p>
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <label asp-for="Input.Email">電子郵件</label>
+        <input asp-for="Input.Email" autocomplete="username" />
+        <label asp-for="Input.Password">密碼</label>
+        <input asp-for="Input.Password" autocomplete="current-password" />
+        <button type="submit">登入</button>
+    </form>
+    <p>第一次使用？<a asp-page="Register">建立帳號</a></p>
+</section>

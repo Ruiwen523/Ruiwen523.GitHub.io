@@ -1,0 +1,35 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #23382f; background: #f4f6f0; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { max-width: 1080px; margin: auto; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8dfd3; gap: 18px; }
+.brand { font-size: 1.3rem; font-weight: 750; text-decoration: none; }
+nav, .actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+nav span { font-size: .9rem; overflow-wrap: anywhere; }
+a { color: #256443; }
+main { max-width: 960px; margin: 40px auto; padding: 0 28px; min-height: 65vh; }
+h1 { font-size: 2rem; margin: 4px 0 20px; }
+h2 { font-size: 1.2rem; margin-top: 0; overflow-wrap: anywhere; }
+p { line-height: 1.7; }
+.eyebrow { text-transform: uppercase; color: #667865; font-size: .85rem; letter-spacing: .1em; margin-bottom: 4px; }
+.page-heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.account { max-width: 480px; margin: 50px auto; background: #fff; padding: 32px; border-radius: 14px; border: 1px solid #d8dfd3; }
+form { margin: 0; }
+label { display: block; font-weight: 650; margin: 18px 0 7px; }
+input, textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid #a9b8a5; border-radius: 7px; background: #fff; color: inherit; }
+textarea { resize: vertical; }
+input:focus, textarea:focus { outline: 3px solid #91b89a; outline-offset: 2px; }
+button, .button { display: inline-block; border: 0; border-radius: 7px; background: #2d6848; color: #fff; padding: 11px 18px; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
+.account button { width: 100%; margin-top: 18px; }
+nav button, .danger { font-size: .85rem; padding: 7px 12px; }
+.danger { background: #f9eeea; color: #973d30; }
+.hint, small { color: #637260; font-size: .85rem; }
+.validation { color: #9a3024; }
+.validation:empty, .validation-summary-valid { display: none; }
+.note, .empty { border: 1px solid #d8dfd3; background: #fff; border-radius: 12px; padding: 24px; margin: 22px 0; }
+.empty { text-align: center; padding: 60px 20px; color: #637260; }
+.note-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.note-footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-top: 16px; border-top: 1px solid #eef0e9; }
+.note-form { max-width: 720px; }
+.note-form .actions { margin-top: 22px; }
+footer { text-align: center; font-size: .85rem; color: #637260; padding: 24px; }
+@media (max-width: 600px) { header, .page-heading, .note-footer { align-items: flex-start; flex-direction: column; } main { padding: 0 18px; } .account { padding: 24px; margin: 24px 0; } }

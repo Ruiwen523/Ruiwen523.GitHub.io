@@ -1,0 +1,22 @@
+@page
+@model PrivateNotes.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "註冊";
+}
+<section class="account">
+    <p class="eyebrow">開始使用</p>
+    <h1>建立你的帳號</h1>
+    <p>註冊後即可建立只屬於自己的筆記。</p>
+    <form method="post">
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <label asp-for="Input.Email">電子郵件</label>
+        <input asp-for="Input.Email" autocomplete="username" />
+        <label asp-for="Input.Password">密碼</label>
+        <input asp-for="Input.Password" autocomplete="new-password" />
+        <p class="hint">至少 12 字，包含大小寫英文字母、數字與符號。</p>
+        <label asp-for="Input.ConfirmPassword">再次輸入密碼</label>
+        <input asp-for="Input.ConfirmPassword" autocomplete="new-password" />
+        <button type="submit">建立帳號</button>
+    </form>
+    <p>已經有帳號？<a asp-page="Login">登入</a></p>
+</section>

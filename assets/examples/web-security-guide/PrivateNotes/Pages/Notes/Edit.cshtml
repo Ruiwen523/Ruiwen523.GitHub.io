@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model PrivateNotes.Pages.Notes.EditModel
+@{
+    ViewData["Title"] = "編輯筆記";
+}
+<p class="eyebrow">繼續整理想法</p>
+<h1>編輯筆記</h1>
+<form method="post" class="note-form">
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <label asp-for="Input.Title">標題</label>
+    <input asp-for="Input.Title" maxlength="120" />
+    <label asp-for="Input.Body">內容</label>
+    <textarea asp-for="Input.Body" rows="10" maxlength="4000"></textarea>
+    <p class="hint">以純文字保存，標題最多 120 字，內容最多 4000 字。</p>
+    <div class="actions"><button type="submit">儲存變更</button><a asp-page="Index">取消</a></div>
+</form>
