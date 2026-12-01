@@ -1,58 +1,16 @@
-<div
-  class="grammar-card"
-  data-correct-answers="{{ include.correct_answers | default: include.answer | escape }}"
-  data-acceptable-answers="{{ include.acceptable_answers | default: '' | escape }}"
-  data-acceptable-message="{{ include.acceptable_message | default: '' | escape }}"
-  data-answer-translations="{{ include.answer_translations | default: '' | escape }}"
->
-  <div class="grammar-card__header">
-    <div class="grammar-card__title">{{ include.title }}</div>
-    <span class="grammar-card__progress"></span>
-  </div>
-
-  {% assign speech_sentence = include.question | replace: '___', include.answer %}
-  {% assign option_source = include.options | default: 'am|is|are' %}
-  {% assign options = option_source | split: '|' %}
-
-  <div class="question-row">
-    <p class="question-text">
-      {{ include.question }}
-    </p>
-
-    <button
-      class="question-audio-button"
-      hidden
-      type="button"
-      data-speak-sentence="{{ speech_sentence | escape }}"
-      data-question-template="{{ include.question | escape }}"
-      aria-label="Play American pronunciation"
-      title="Play American pronunciation"
-    >
-      <i class="fas fa-volume-high" aria-hidden="true"></i>
-    </button>
-  </div>
-
-  {% if include.translation or include.prompt_translation %}
-    <p
-      class="question-translation"
-      data-prompt-translation="{{ include.prompt_translation | default: include.translation | escape }}"
-      data-full-translation="{{ include.translation | default: include.prompt_translation | escape }}"
-    >
-      {{ include.prompt_translation | default: include.translation }}
-    </p>
-  {% endif %}
-
-  <div class="options">
-    {% for option in options %}
-      {% assign trimmed_option = option | strip %}
-      <button onclick='checkAnswer(this, "{{ trimmed_option | escape }}", "{{ include.answer | escape }}")'>{{ trimmed_option }}</button>
-    {% endfor %}
-  </div>
-
-  <div class="result"></div>
-
-  <div
-    class="analysis"
-    data-analysis="{{ include.analysis | escape }}"
-  ></div>
-</div>
+{% include grammar/pronoun-card.html
+  title=include.title
+  question=include.question
+  answer=include.answer
+  options=include.options
+  correct_answers=include.correct_answers
+  acceptable_answers=include.acceptable_answers
+  acceptable_message=include.acceptable_message
+  translation=include.translation
+  prompt_translation=include.prompt_translation
+  answer_translations=include.answer_translations
+  analysis=include.analysis
+  analysis_notes=include.analysis_notes
+  speech_sentences=include.speech_sentences
+  sentence_variants=include.sentence_variants
+%}
