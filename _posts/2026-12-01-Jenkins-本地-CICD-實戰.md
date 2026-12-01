@@ -3,9 +3,9 @@ title: Jenkins 本地 CI/CD 實戰：串接 Git，完成 Branch、Tag 與手動�
 author: ruiwen
 date: 2026-12-01 00:00:00 +0800
 last_modified_at: 2026-12-01 00:00:00 +0800
-description: 從 Windows 原生 Jenkins、Git 與 .NET 10 API 出發，建立 Branch 自動 CI、Tag 發布與人工核准部署，實作版本追蹤、HTTP 驗收與回滾。
+description: 從 Windows 原生 Jenkins、Git 與 .NET 10 API 完成 CI/CD，並提供公司 AD／LDAP、SIT／UAT 分權、同產物升版與驗收操作範本。
 categories: [Blogging, Tutorial]
-tags: [Jenkins, Git, CI/CD, .NET, PowerShell, DevOps]
+tags: [Jenkins, Git, CI/CD, .NET, PowerShell, DevOps, LDAP, Active Directory]
 render_with_liquid: false
 mermaid: true
 img_cdn: false
@@ -16,6 +16,8 @@ img_cdn: false
 這篇從 **開發 × Git × Jenkins** 開始。你會在 Windows 啟動 Jenkins controller 與獨立 agent，把 .NET 10 API 放進 Git，再完成 Branch 自動 CI、Tag 發布與人工指定版本部署。
 
 這一階段使用 `dotnet publish` 產生資料夾，以本機程序執行 API。讀者先掌握版本、流程與驗收，後續再把部署產物換成容器映像。
+
+**閱讀範圍：** 第 1～15 章是本文已完成的本機 lab 與證據；第 16 章新增公司部署操作範本，涵蓋 AD／LDAP、SIT／UAT 與廠商分權。公司章尚未連到實際 AD、LDAP 或公司主機驗證，所有 DN、URL、帳號與權限須由公司 IT 確認後套用。
 
 [下載完整範例專案](/assets/downloads/jenkins-dotnet10.zip)。範例包含 .NET 10 API、15 項測試、Jenkinsfile、Windows 本機初始化與啟動腳本、部署與回滾腳本。
 
@@ -257,6 +259,8 @@ PATH 是程序啟動時繼承的環境。安裝 SDK 後，你重新開了開發�
 **本章檢查點：** 從預計啟動 agent 的終端機找到 Git、Java 與 .NET，且能顯示版本。
 
 ## 4. 在 Windows 啟動 Jenkins controller 與 agent
+
+本章沿用已驗證的單人本機 WAR lab。公司 Jenkins 請依第 16 章使用獨立 `JENKINS_HOME` 與 Windows MSI 服務安裝；不要將本章的初始化、安全領域或全權登入策略直接移到公司。
 
 ### 使用 WAR，先看見每個程序
 
@@ -1085,7 +1089,7 @@ flowchart TD
 
 **本章檢查點：** 知道哪些目錄可重建、哪些資料需要備份，以及誰能改變部署流程。
 
-## 14. FAQ：15 個常見問題
+## 14. FAQ：18 個常見問題
 
 ### 1. Jenkins 一定要 Docker 才能執行嗎？
 
@@ -1147,6 +1151,18 @@ Publish 只建立檔案。確認部署目錄、程序 PID、監聽 port 與 API 
 
 保留目前的 checkout、測試、版本 manifest、核准與 smoke test，逐步把資料夾產物換成版本化映像，再加入 registry 與遠端主機。這些操作會在下一階段展開。
 
+### 16. 我沒有本機 AD／LDAP，還能準備公司 Jenkins 嗎？
+
+可以先完成本篇 lab，再帶第 16 章的行前表、群組範本與驗收清單到公司。真正的目錄連線、企業 CA、canonical user ID、群組解析及權限負面測試，需要在公司環境執行，不能把本機帳號登入成功當成 AD 已驗證。
+
+### 17. Jenkins 的登入帳號一定是員編嗎？
+
+不是。`employeeID`、`sAMAccountName`、UPN 與 Jenkins 解析出的 user ID 各有用途。若公司要用員編查找 LDAP 使用者，先確認唯一、非空及廠商帳號政策，再測試實際 canonical ID 與 authorities；修改顯示名稱不會自動改變登入或授權。
+
+### 18. 廠商沒有 UAT 的 Job/Build，就一定不能影響 UAT 嗎？
+
+還要檢查工作執行身分與 Pipeline 來源。預設 SYSTEM build 的能力不等於觸發者權限；可修改 Pipeline、跨工作呼叫、部署工具或共用憑證，都可能形成另一條路。第 16 章把 CI、SIT、UAT 拆成受信任定義與隔離執行邊界，並列出需要在公司實測的拒絕案例。
+
 ## 15. 附件、重跑方式與下一階段
 
 完整範例可從[下載附件](/assets/downloads/jenkins-dotnet10.zip)取得。請先解壓縮，再操作內部腳本；不要直接在 zip 檢視器裡執行。
@@ -1188,3 +1204,359 @@ Publish 只建立檔案。確認部署目錄、程序 PID、監聽 port 與 API 
 延伸閱讀可先看本站的 [Git 實用指南](/posts/Git-實用指南-常用命令及最佳實踐/)。接續容器化時，再參考 [Docker 與 .NET API 容器化部署實戰](/posts/雲端時代的利器-Docker-與-.NET-8.0-API-共舞/)。
 
 操作細節以 [Jenkins Handbook](https://www.jenkins.io/doc/book/)、[Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)、[Git 官方文件](https://git-scm.com/docs)與 [.NET CLI 文件](https://learn.microsoft.com/en-us/dotnet/core/tools/)為準。遇到版本差異，先核對自己實際安裝的版本，再調整命令與外掛設定。
+
+## 16. 公司部署擴充：AD／LDAP 與 SIT／UAT 分權
+
+這一章是帶到公司的操作範本，**尚未在公司 AD／LDAP、Windows 服務或 SIT／UAT 主機實測**。前面的本機 build、SHA、截圖與結果維持原紀錄；公司驗收要另外保存證據，不能沿用本機的成功標記。
+
+目標是讓廠商能部署 SIT，內部人員依群組權限操作 SIT 與 UAT，並讓通過 SIT 的**同一份產物**經核准後升到 UAT。示例名稱 `corp.example`、DN 與路徑均需替換，不是可直接貼上就會連通的公司設定。
+
+### 16.1 到公司前，先填完這張資料表
+
+將下列資料交給 AD、Windows、網路與應用負責人共同確認；沒有答案的欄位先列為安裝依賴，不猜測公司值。
+
+| 項目 | 需向誰確認 | 要帶回的資料 |
+| --- | --- | --- |
+| Jenkins 主機與服務 | Windows／平台 IT | 主機名、OS、管理人、服務帳號、Log on as a service 權利 |
+| URL 與入口 | 網路／平台 IT | 例如 `https://jenkins.corp.example/`、DNS、HTTPS、反向代理與管理來源限制 |
+| Controller 資料 | 平台 IT | 公司專用 `JENKINS_HOME`、備份位置、還原責任人與維護窗口 |
+| Java 與外掛 | 平台 IT | 當天核准的 Jenkins LTS、Java 21／25 支援矩陣、外掛相容版本與安全公告 |
+| 目錄連線 | AD／LDAP IT | AD domain、DC／LDAP FQDN、可用節點、LDAPS 或受支援的 StartTLS、port |
+| TLS 信任 | PKI／AD IT | 企業 root／intermediate CA、憑證鏈、主機名稱、指紋、到期與輪替日 |
+| LDAP 查找 | 目錄 IT | Root DN、user／group search base、filter、bind DN、最小查詢權限與憑證保管方式 |
+| 使用者識別 | AD／人資 IT | 實際登入形式、canonical user ID、員編欄位、廠商帳號與停用政策 |
+| 群組解析 | AD IT | 三個群組的實際名稱／DN、直接或巢狀成員、Jenkins 回傳的 authorities |
+| Git | 版本庫管理人 | 受信任 Pipeline repo、應用 repo、保護分支／Tag、兩類 SCM credential ID |
+| CI 執行區 | 平台／資安 IT | 隔離 CI OS 帳號或 VM、workspace、允許的套件與產物網路、禁止的主機／檔案 |
+| SIT 與 UAT | 應用／主機 IT | 各自主機、服務帳號、目錄、服務控制方法、URL、健康與版本端點 |
+| 發布與回復 | 測試／應用負責人 | 產物儲存庫、SIT 測試證據、UAT 核准者、回滾方式、保留期限 |
+| 認證驗收 | AD／資安／應用 IT | 廠商、內部、無群組、管理員四種測試身分，以及網站未登入測試方法 |
+
+Windows 服務帳號、LDAP bind 帳號、Git 讀取 credential 與部署帳號是不同用途；由 IT 決定各自最小權限，不共用一組高權限帳號解決所有連線。
+
+### 16.2 公司部署順序
+
+```mermaid
+flowchart TD
+    A[確認 IT 資料與維護窗口] --> B[獨立 MSI 服務與公司 Home]
+    B --> C[備份與可用的離線復原]
+    C --> D[保留本機 Realm 並預置管理角色]
+    D --> E[測試 TLS 與目錄後切換 Realm]
+    E --> F[隔離執行區與同名無副作用驗證工作]
+    F --> G[正反權限 API 與重啟驗收]
+    G --> H[切正式受信定義並重查邊界]
+    H --> I[同產物 SIT 試點與 UAT 核准]
+    I --> J[保存證據與交接撤權流程]
+```
+
+依序完成以下步驟。目錄、角色或部署驗收不通過，就停在該階段處理，不把無認證或全權登入狀態當成暫時可交付結果。
+
+### 16.3 先安裝公司專用 Windows 服務
+
+1. 由 IT 在公司主機建立專用目錄，例如 `C:\JenkinsCompany\home`，與本機 `JenkinsDotnetLab` 完全分開。
+2. 安裝公司核准且受支援的 Java，再從 Jenkins 官方下載核准 LTS 的 Windows MSI；確認下載完整性。
+3. 執行 MSI，選擇安裝位置、port 與 Java；使用具 `Log on as a service` 的專用本機或網域服務帳號，測試服務認證。
+4. 在受控的服務包裝設定中明確指定公司 `JENKINS_HOME`。若該 MSI 使用 `jenkins.xml`，可由 IT 設定對應的 `JENKINS_HOME` environment 項；只在自己的 PowerShell 設 `$env:JENKINS_HOME` 不會改變已啟動的服務。
+5. 讓服務帳號可讀寫該 home、讀取 Java 與必要憑證；CI 和部署帳號不應有 controller home 權限。啟動服務後，在 **Manage Jenkins → System → Home directory** 確認實際位置。
+6. 透過這個新 home 的初始設定精靈建立公司本機管理帳號，關閉公開註冊，先完成 HTTPS／入口限制與備份。
+7. 安裝 `role-strategy`，再依公司目錄選 `active-directory` **或** `ldap` 作為 Security Realm。記錄核准的外掛版本與相依項目。
+8. 保留目前可用的本機管理員與完整復原資料，再進入目錄切換窗口；先不要建立帶正式部署憑證的工作。
+
+MSI 會安裝 Windows service，與第 4 章 WAR lab 的啟動方式不同。服務帳號需要 home 與必要網路權限，官方建議專用帳號而非高權限 LocalSystem。[Windows 安裝](https://www.jenkins.io/doc/book/installing/windows/)、[Jenkins Home 設定](https://www.jenkins.io/doc/book/managing/system-configuration/)
+
+本機的 72 個外掛 lock **不包含**這三個公司外掛，不能當作公司完整安裝清單。公司安裝當天核對 LTS／Java／外掛相容性與安全公告，依變更程序固定版本，不一律更新整包或全部升級。
+
+### 16.4 不把 lab 的初始化覆寫帶進公司
+
+本例的 `bootstrap.groovy` 與 `jobs.groovy` 不只是第一次產生檔案：放在 `init.groovy.d` 後，每次 controller 初始化都會再執行。前者會設定本機 realm、全權登入策略、URL、環境與 node；後者會套用 lab 的 Git URL、掃描策略與人工工作定義。它們會覆蓋你後來在 GUI 調整的公司設定。[Groovy init hooks](https://www.jenkins.io/doc/book/managing/groovy-hook-scripts/)
+
+**全新公司 home 不安裝這兩份 lab init，也不執行 `lab/Initialize-Lab.ps1` 或 `Start-Lab.ps1`。** 公司管理的初始化程式要另外審查、版本控制與驗收。
+
+若已誤用 lab home，先由 IT 在維護窗口執行：
+
+1. 停止公司 Jenkins 服務，確認已停止後備份 home、服務設定、Java 參數與私密金鑰；復原金鑰依第 13 章分開保管。
+2. 保存啟動來源清單，包括 `init.groovy`、全部 `init.groovy.d`、seed 檔、Job DSL、JCasC YAML、`CASC_JENKINS_CONFIG`、`-Dcasc.jenkins.config`、服務環境與其他 JVM 參數。
+3. 對照內容確認本例的 `init.groovy.d/01-bootstrap.groovy` 與 `02-jobs.groovy`，將**明確識別的這兩檔**移到執行目錄外的隔離備份。不要刪除整個 init 目錄或其他公司的管理程式。
+4. 記錄它們引用的 lab seed 與環境變數，解除 lab 的套用來源；若公司既有 JCasC／seed 在管理相同欄位，要修改正式來源，不能只改 GUI。
+5. 以備份中已知可用的本機認證與受限入口啟動，重新確認 home、realm、角色、URL 與 jobs，之後才進行 AD／LDAP 切換。
+
+JCasC 也可以管理 realm、roles 與 nodes；公司重啟後是否回復設定，須從完整管理來源追查。[Configuration as Code](https://plugins.jenkins.io/configuration-as-code/)
+
+### 16.5 防鎖定：先準備復原，再切換身分來源
+
+這些工作應在同一維護窗口由 Jenkins 管理員與能控制 Windows 服務／檔案的 IT 一起完成：
+
+1. 保存切換前的安全設定、users、外掛版本與服務設定，確認可以停止服務並離線還原；備份須真的可讀取。
+2. **保留本機 Security Realm，只切換 Authorization Strategy 為 Role-Based Strategy 並儲存。** 核對目前本機管理員的 Global Admin 權限仍在；外掛目前有為切換者建立管理角色的保護邏輯，但仍以公司核准版本與實際新登入驗證為準。
+3. 用新瀏覽器工作階段確認本機管理員能進入 Manage Roles，再依第 16.7 節建立並儲存部署角色與 AD `Jenkins-Admins` 的 Global Admin grant。此時 AD 群組可能顯示未知，由 IT 核對目錄中的實際名稱；不要因此臨時授權所有 `authenticated` 使用者。
+4. 在切換 AD realm 前，確認上述角色已儲存，再依下一節測試 TLS、帳號查找、密碼與群組，記錄預期的 canonical user ID／群組；不只測 bind 成功。不要把 realm 與角色策略同時換掉後，才嘗試找回 Manage Roles。
+5. 保存新的 AD／LDAP realm，立即用另一個乾淨瀏覽器工作階段登入公司管理員，再檢查角色管理與 `/whoAmI/api/json`。
+6. 先驗證 AD 管理權，再依第 16.8 節建立隔離執行區與第 16.11 節的同名無副作用受信驗證工作；用核准測試人員完成正反 UI／API／重啟測試。通過後切正式受信定義並重查邊界，才開放實際成員做 SIT／UAT 試點；最後移除不再需要的臨時具名映射，保留公司核准的復原安排。
+
+保留舊管理員瀏覽器視窗有助觀察，但它不是復原機制。切換 realm 後，原本的本機帳號也不一定仍可登入。
+
+Role Strategy 的切換保護可從[官方策略實作](https://github.com/jenkinsci/role-strategy-plugin/blob/master/src/main/java/com/michelin/cio/hudson/plugins/rolestrategy/RoleBasedAuthorizationStrategy.java)核對；它不取代備份、預置 AD 管理群組與離線還原。
+
+Active Directory 外掛可設定**單一預先建立的 fallback 使用者**，但只在特定 `NamingException`／目錄通訊故障時生效；目錄正常、角色配錯或帳號名稱不符時，不能假設它會救回管理權。公司若有既有 break-glass 流程，要在演練中驗證它；否則以已準備的停機／離線復原為底線。[AD fallback 說明](https://plugins.jenkins.io/active-directory/)
+
+### 16.6 AD 或 LDAP 擇一，先驗證身分與 TLS
+
+| 選擇 | 適用情況 | 公司需核對的設定 |
+| --- | --- | --- |
+| Active Directory 外掛 | 公司使用 AD 並選用其整合方式 | Domain、DC／DNS、bind／查找方式、群組策略、Require TLS、JDK truststore |
+| LDAP 外掛 | IT 提供明確的 LDAP schema／filter | `ldaps://` server、Root DN、user／group base 與 filter、bind credential、群組查找方式 |
+
+Jenkins 同一時間使用一個 Security Realm。Windows AD 外掛在未指定 domain 時可走 ADSI，明確指定 domain 則可使用 DNS／LDAP 路徑；不要將這些模式的 TLS 或查找行為視為相同。[Active Directory 外掛](https://plugins.jenkins.io/active-directory/)
+
+TLS 請依公司選定的模式逐項完成：
+
+1. 由 IT 提供 DC／LDAP 的 FQDN、port、憑證鏈與企業 CA 指紋；先確認 DNS、時間與網路可達。`Test-NetConnection dc01.corp.example -Port 636` 只測 TCP，不代表 TLS 或目錄認證成功。
+2. 對 generic LDAP，本文優先示範 `ldaps://dc01.corp.example:636`。若 IT 要求 StartTLS，先確認選用外掛與版本的支援方式；不能把 `ldap://...:389` 自動當成加密連線。
+3. 對 AD 外掛，核對 Require TLS 與 LDAPS／StartTLS 設定及測試結果。新安裝的預設與舊版升級、ADSI 模式可能不同，不只看預設勾選就結案。
+4. 將企業 root／intermediate CA 納入**服務實際使用的 JVM**信任設定。使用公司管理的 truststore，保留原有公共 CA，核對憑證主機名與完整鏈；瀏覽器信任企業 CA 不代表 Java 已信任。
+5. 由 IT 在受控服務設定中指定必要的 truststore 與保管密碼，讓服務帳號可讀；不要把 truststore 密碼或 bind password 放進 Git、截圖或部署紀錄。
+6. 重新啟動服務後測試正確帳密、錯誤帳密、群組解析與目錄故障行為。錯誤密碼只用 AD IT 核准的測試帳號與嘗試次數，遵守鎖帳政策；不要以 Trust all certificates、關閉驗證或默默降成明文解決問題。
+
+AD 外掛支援強制 TLS 與 JVM truststore；LDAP 的 server、搜尋與測試欄位則依其外掛設定。[AD TLS 說明](https://plugins.jenkins.io/active-directory/)、[LDAP 設定與測試](https://plugins.jenkins.io/ldap/)
+
+以下是 **generic LDAP 連 AD 的欄位示例**，須以公司 schema 驗證，不是 AD 外掛的通用貼上設定：
+
+| 欄位 | 示例／核對方式 |
+| --- | --- |
+| Server | `ldaps://dc01.corp.example:636` |
+| Root DN | `DC=corp,DC=example` |
+| User search base | 由 IT 提供，例如 `OU=Users`；確認是相對或完整 DN |
+| User search filter | 例如 `(sAMAccountName={0})`，由 IT 核定登入欄位 |
+| Group search base | 由 IT 提供，例如 `OU=JenkinsGroups` |
+| Group search filter | 連 AD 時可從 `(&(objectClass=group)(cn={0}))` 驗證 |
+| Group membership | 依 schema 設定；直接成員與巢狀群組分別測試，不假設 `memberOf` 自動包含所有階層 |
+| Manager／bind DN | 最小目錄查詢權限的帳號，憑證由公司密鑰流程提供 |
+
+在 **Test LDAP Settings** 分別測試管理員、廠商、內部與無部署群組者。測到使用者不等於測到群組，必須確認每個重要群組的反向查找。[LDAP 查找範本](https://plugins.jenkins.io/ldap/)
+
+#### 員編、登入字串與 canonical user ID
+
+| 名稱 | 意義 | 能不能直接拿來授權？ |
+| --- | --- | --- |
+| `employeeID` | 目錄中的員工識別欄位 | 須先確認是否用來查找、唯一、非空及廠商政策 |
+| `sAMAccountName` | AD 的帳號登入名稱欄位 | 仍需確認 realm 回傳的 user ID |
+| UPN | 例如 `user@corp.example` 的登入名稱 | 不等同顯示名稱，也不保證與 Jenkins ID 相同 |
+| Jenkins canonical user ID | realm 解析後 Jenkins 使用的實際使用者 ID | 用實際解析結果與 authorities 建立授權對照 |
+
+Microsoft 將 `employeeID` 與 `sAMAccountName` 定義為不同屬性。若公司以 `(employeeID={0})` 作 LDAP user search，AD 管理員需先確認每人唯一且非空，廠商帳號如何填值，以及它對既有帳號映射的影響；不能只改 Jenkins 顯示名稱。[Employee-ID](https://learn.microsoft.com/en-us/windows/win32/adschema/a-employeeid)、[SAM-Account-Name](https://learn.microsoft.com/en-us/windows/win32/adschema/a-samaccountname)
+
+登入後開啟 `https://jenkins.corp.example/whoAmI/api/json`，記錄 `name`、`authenticated`、`anonymous` 與 `authorities`。這是實際認證結果，不以畫面右上角的全名或輸入的員編猜測 ID。Role Strategy 指派時選對 **Group**／**User**，群組名稱、domain 前綴及大小寫依 realm 回傳值核對。[WhoAmI API](https://javadoc.jenkins.io/hudson/security/WhoAmI.html)
+
+### 16.7 建立 AD 群組與 Role Strategy 權限
+
+先由 AD IT 建立／核准以下安全群組，指定擁有人、加入申請、到期與撤權程序；這些是目標名稱，Jenkins 使用的實際 authority 必須先查證。
+
+初期先使用經 IT 核准的測試身分；CI／SIT／UAT 邊界與正反驗收通過前，不將實際廠商加入有部署權的群組。
+
+| 人員 | AD 群組 | 可操作的部署 |
+| --- | --- | --- |
+| 廠商／外包 | `Jenkins-SIT-Deployers` | SIT |
+| 內部發布者 | `Jenkins-SIT-Deployers`<br>`Jenkins-UAT-Deployers` | SIT 與 UAT |
+| 平台管理員 | 獨立 `Jenkins-Admins` | 管理 Jenkins |
+| 未核准使用者 | 未加入授權群組 | 無部署權 |
+
+內部發布者依職務加入兩個部署群組；內部員工身分不會自動取得 Jenkins 管理權。管理群組的完整權限須另行核准。
+
+固定使用三個工作完整名稱：`Company/CI/build`、`Company/SIT/deploy`、`Company/UAT/deploy`。公司若改名，權限範本、input、文件與驗收 URL 要一起更新。
+
+依第 16.5 節先保留本機 realm、啟用並驗證 Role-Based Strategy，再到 **Manage and Assign Roles → Manage Roles**；以下映射在切換 AD realm 前就預先儲存：
+
+1. 建立 Global role `company-admins`，授予 `Overall/Administer`，只給確認的管理員與切換窗口保留的復原管理身分。
+2. 建立 Global role `company-entry`，**只勾 `Overall/Read`**；部署群組不在 Global roles 勾 `Job/Read` 或 `Job/Build`。
+3. 建立以下 Item roles。選正規表示式的匹配方式，填完整名稱的 pattern；每個父 folder 與 deploy job 分開，避免把 Build 整包授給整棵目錄。
+4. 到 **Assign Roles**，以 Group 類型加入實際解析出的三個群組，再勾對應 Global／Item roles；保留必要的父 folder Read。
+5. 儲存後，立即以各測試帳號的新工作階段核對 UI 與直接 URL，再測 API。不要用管理員帳號看按鈕判斷廠商權限。
+
+| Item role | 完整名稱 pattern | 權限 | 指派群組 |
+| --- | --- | --- | --- |
+| `company-parent-read` | `^Company$` | `Job/Read` | SIT、UAT deployers |
+| `sit-folder-read` | `^Company/SIT$` | `Job/Read` | SIT deployers |
+| `sit-deploy` | `^Company/SIT/deploy$` | `Job/Read`<br>`Job/Build` | SIT deployers |
+| `uat-folder-read` | `^Company/UAT$` | `Job/Read` | UAT deployers |
+| `uat-deploy` | `^Company/UAT/deploy$` | `Job/Read`<br>`Job/Build` | UAT deployers |
+
+表中的 SIT／UAT deployers 分別指完整的 `Jenkins-SIT-Deployers`／`Jenkins-UAT-Deployers`。兩組都取得 `company-entry`；父 `Company` folder Read 只是讓人走到自己的子目錄，不會讓 SIT 人員讀取 UAT job。
+
+一般 deployer 不授 `Job/Configure`、`Job/Create`、`Run/Replay`、`Overall/Administer` 或 Credentials 管理權。CI 工作預設由受信任事件觸發；若另需 CI Read，單獨審批精確範圍，不附帶 CI Build。新建工作也不因放在 SIT／UAT folder 就自動得到 Build 權。
+
+Role Strategy 的 Global 權限會套到所有 item；item pattern 匹配完整工作名稱，且子工作可讀仍需要父 folder 可讀。因此不能先給 Global Job/Build，再期待 Item role 將 UAT 禁回去。[Role Strategy 權限規則](https://plugins.jenkins.io/role-strategy/)
+
+角色採加總授權，「未授予」不是可抵銷其他群組的 deny。AD IT 也要確認沒有將 SIT 群組巢狀加入 UAT／Admins；每次巢狀成員或例外角色變動，都重新核對有效權限。
+
+### 16.8 將 SYSTEM 風險落到工作與執行區設計
+
+**使用者授權**與**build 執行授權**要分開驗收。Jenkins 預設 build 以 SYSTEM 執行，可能呼叫其他工作或使用任意 node；Agent/Build 檢查的也可能是 build 身分。Role Strategy 與 label 都不是 OS／網路隔離邊界。[Access Control for Builds](https://www.jenkins.io/doc/book/security/build-authorization/)
+
+以下基線**沒有降低 SYSTEM 本身的權限**，而是只讓廠商觸發固定受信定義，避免向他們暴露任意跨 Job／node 的入口。固定 Pipeline 沒有呼叫 UAT，不等於 SYSTEM 已被限權；若公司要求連受信 build 本身也受限，要另行核准並驗證執行授權方案。
+
+這份公司範本採用以下具體設計：
+
+| 工作 | 誰管理 Pipeline 與工具 | 可以接受的資料 | 實際執行邊界 |
+| --- | --- | --- | --- |
+| `Company/CI/build` | 內部保護的 Pipeline repo／seed | 固定應用 repo 內通過檢核的 ref／SHA | 隔離 CI 帳號或 VM；不具部署能力 |
+| `Company/SIT/deploy` | 內部管理的部署 Pipeline／工具 | 已封存的 artifact ID、hash 與核准紀錄 | SIT 部署帳號，只能改 SIT |
+| `Company/UAT/deploy` | 內部管理的部署 Pipeline／工具 | 同一份已通過 SIT 的 artifact 與測試證據 | UAT 部署帳號，獨立 UAT input |
+
+落地時逐項設定：
+
+1. **連 CI 定義也固定來源。** 工作從內部保護的 Pipeline repo 固定分支／版本或受控 seed 載入，廠商不能修改或以 Replay 代換。應用 ref 只是經 allowlist、Git 驗證並固定 SHA 的 checkout 資料，不從廠商分支讀入它的 Jenkinsfile。
+2. **CI 仍視為可執行任意程式碼。** MSBuild target、套件工具與測試都可能執行原生程式；它們只在隔離 CI OS 帳號／VM 執行。該身分沒有 Jenkins 管理 API token，不能讀 controller home，也不能讀寫 SIT／UAT 的部署檔案、服務或 secrets。
+3. **固定節點與工作。** Pipeline 內固定 CI／SIT／UAT 執行區；不提供自由 `NODE_LABEL`、跨 Job 名稱、任意 Git URL、PowerShell 命令或部署根路徑參數。廠商輸入不能拼成 `build job:` 或任意 `node(...)`。
+4. **部署只讀受信任工具。** SIT／UAT 使用內部審核的工具版本，不執行應用 repo 隨附的任意部署腳本，不在部署機重新跑廠商的 build／test。
+5. **憑證與權限分開。** SIT 部署 credential 放在同信任環境的 SIT folder，UAT 放在 UAT folder；它們可供該 folder 的後代工作使用，並非精確單 Job 或觸發者 ACL 的秘密隔離。所有後代定義都受控，新增工作須重審 credential 可用性；不把部署 credential 放在共同 `Company` 父層或 controller Global store。工具使用 credential ID，OS ACL／網路 ACL 再限制實際能力。[Credentials scope](https://www.jenkins.io/doc/book/using/using-credentials/)
+6. **以主機邊界驗證。** CI 到 UAT 的管理／部署連線應被阻擋；SIT 帳號不能寫 UAT release 或控制 UAT 服務。不同 label 但同 OS 帳號、共用磁碟或同組部署 credential，不算完成隔離；應用程式執行帳號本身也不持有 Jenkins 管理或其他環境權限。[Securing Builds](https://www.jenkins.io/doc/book/security/securing-builds/)
+
+若公司要接受廠商可修改 Jenkinsfile、任意 Pipeline 或自由跨 Job 呼叫，就超出以上設計。這時應另行規劃控制器隔離，或由平台／資安核准 build authorization、node 與網路限制並做負面實測；不能只增加 role 或 label 就宣稱安全。官方也指出 Authorize Project 的維護與功能限制，本文不將它當成裝上即完成的保證。[Build authorization 限制](https://www.jenkins.io/doc/book/security/build-authorization/)
+
+```mermaid
+flowchart TD
+    A[使用者登入] --> B[AD 或 LDAP 驗證]
+    B --> C[實際 User ID 與群組]
+    C --> D[Role Strategy 精確工作權限]
+    D --> E[SIT 工作]
+    D --> F[UAT 工作]
+    G[固定受信 CI 定義] --> H[隔離 CI 與封存產物]
+    H --> E
+    E --> I[SIT 驗收與相同產物證據]
+    I --> F
+    F --> J[UAT 群組核准]
+    J --> K[受限 UAT 帳號部署同份產物]
+```
+
+圖中的角色決定誰能操作工作；下面的隔離 CI、受信任定義與部署帳號，才處理 build 執行面的能力。這些邊界都要以第 16.11 節驗收。
+
+### 16.9 公司 Git 與同產物 SIT → UAT 升版
+
+公司要改的是**兩類 SCM 設定**：
+
+| 位置 | 要填的公司值 | 驗證 |
+| --- | --- | --- |
+| 工作取得 Pipeline 定義的位置 | 內部保護的 Pipeline Git URL、branch／revision、Script Path、credential ID；使用 seed 則記錄其受控來源 | 廠商改應用 repo 的 Jenkinsfile 不影響工作定義 |
+| 固定 Pipeline 內的應用 checkout | 公司應用 Git URL、最小讀取 credential ID、允許 ref／固定 SHA | Agent 真正取到指定 repo 與 commit |
+
+不要只改一個環境變數就認為完成搬遷；本機 `jobs.groovy` 還固定了 loopback source。公司工作另外建立，不再使用 `git://127.0.0.1:9418/demo.git` 或本機 bare path。
+
+公司發布順序如下：
+
+1. CI 對固定應用 SHA 還原、建置與測試，產生 ZIP、manifest、產物 hash 與 build 身分；內部受信任的發布程序將它封存到禁止覆寫的產物儲存庫。
+2. `Company/SIT/deploy` 只接受既有 artifact ID，核對來源、完整 hash、目標與工具版本，再以 SIT 帳號部署。
+3. 保存 SIT 測試結果與核准紀錄，將「可升 UAT」狀態綁到**這個 artifact ID／hash**，不只綁到會移動的 branch 名稱。
+4. `Company/UAT/deploy` 重新確認封存產物與 SIT 證據，固定候選身分後等待 `Jenkins-UAT-Deployers` 的獨立 input；等待時不占部署 agent。
+5. 核准後只部署同一份檔案，再核對 UAT 的版本／SHA／artifact ID 與 HTTP。UAT 不重新 `dotnet publish`，也不重新抓最新 branch 產生另一版。
+6. 失敗時依公司目標主機的受信任工具恢復前一份產物，重新驗收並保留失敗結果；本篇本機 PID 方式不直接充當公司服務管理方案。
+
+公司 UAT input 的重點示意如下，實際群組值以 realm authorities 確認：
+
+```groovy
+timeout(time: 30, unit: 'MINUTES') {
+    def approval = input message: '核准已通過 SIT 的固定 artifact ID / SHA256 / 變更單？',
+                         ok: 'Approve UAT',
+                         submitter: 'Jenkins-UAT-Deployers',
+                         submitterParameter: 'UAT_APPROVED_BY'
+    def approvedBy = approval instanceof Map ? approval['UAT_APPROVED_BY'] : approval
+    if (!(approvedBy instanceof String) || approvedBy.trim().isEmpty()) {
+        error('無法取得核准者 ID；停止 UAT 部署')
+    }
+    env.UAT_APPROVED_BY = approvedBy
+}
+```
+
+此示意在 Pipeline 的 `script` context 接住回傳值，兼顧 String／Map 形式，將核准 ID 放入環境；尚未保存外部部署紀錄。公司受信任部署工具須再把實際 ID 與 Jenkins 核准時間寫進受控紀錄，並依核准的外掛版本實測。`submitter` 可接受外部群組，管理員仍可核准；若要求申請者與核准者不同，還需額外流程檢核，不能只靠兩個部署群組假設已達雙人覆核。[Pipeline input](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/)
+
+### 16.10 Jenkins AD 登入與應用網站登入分開測
+
+AD 驗證的是 Jenkins 身分來源；它不會自動替 SIT／UAT 的業務網站加上登入保護。前面 lab 的 API 也沒有公司應用的身分與逐筆授權，因此公司需要獨立驗收。
+
+1. 在新的 browser profile／無痕工作階段，不帶既有 cookie、localStorage 或手動 Authorization，開啟公司的受保護網站與 API。
+2. 預期的網站行為由應用規格決定，例如轉到登入頁；受保護 API 應拒絕未認證存取，不能只把首頁藏起來。
+3. 若公司使用整合式 Windows／SSO，乾淨 cookie 仍可能自動登入；記錄實際認證身分與交涉方式，另用不帶認證／不使用預設 Windows credentials 的 HTTP client 測未登入路徑。
+4. 再用核准的網站帳號登入，核對其應用權限；不要將 Jenkins deployer 群組直接當作業務網站使用者群組。
+5. `/health` 或 `/api/info` 若刻意公開，須由公司確認公開內容；以真正受保護的 API 路由驗證登入要求，不能用 health 200 代表認證失敗。
+
+Jenkins 本身也另開新工作階段查 `/whoAmI/api/json`。該診斷端點可供權限排錯；回傳匿名資訊不代表工作內容應該能匿名讀取。
+
+### 16.11 公司正反權限、API 與重啟驗收
+
+先讓管理員確認測試 URL 存在，再對相同 URL 使用低權限身分；錯路徑的 404 不能當成授權成功。API 測試先核對呼叫者的 canonical ID，避免把錯 token／未登入誤認為角色拒絕。
+
+初次權限驗收先由管理員在相同固定 job 名稱套用公司審核、沒有部署副作用的受信測試定義；不假設本範例有可直接使用的 `DRY_RUN`。通過後才切換正式受信定義，重查角色、節點與憑證邊界，再執行 SIT 試點。
+
+API POST 使用合法參數與有效身分；若不是 API token，還要提供正確的 crumb／session。以**同一廠商身分先成功操作 SIT**作對照，再證明 UAT 被拒絕且 queue／build 未增加；CSRF、錯密碼或錯參數導致的失敗不算權限驗收通過。
+
+| 身分／情境 | 操作 | 預期結果與需保存的證據 | 公司結果 |
+| --- | --- | --- | --- |
+| 廠商，僅 SIT 群組 | 登入、讀 SIT、按 SIT Build | 可以；user ID、authorities、job 與 build cause 相符 | 待公司實測 |
+| 同一廠商 | 直接開 UAT job URL／API | 拒絕或隱藏，不回傳 UAT 工作內容 | 待公司實測 |
+| 同一廠商 | 用自己的測試 token POST UAT build／input 核准 | 拒絕，沒有新增 UAT queue／build／核准 | 待公司實測 |
+| 同一廠商 | Configure、Replay、Create、Credentials 管理入口／API | 拒絕；不以「按鈕看不到」取代直接請求檢查 | 待公司實測 |
+| 內部，SIT＋UAT 兩群組 | SIT Build、UAT input | 依工作政策可用；同份 artifact、核准身分與時間完整 | 待公司實測 |
+| 已登入但無部署群組 | 直接讀／建置 SIT、UAT | 無部署權，不能因 `authenticated` 取得隱含 Build | 待公司實測 |
+| 未登入 Jenkins | 工作頁與工作 API | 不洩漏受保護 job；whoAmI 只表示匿名身分 | 待公司實測 |
+| CI 內可執行的測試程式 | 讀 controller home、連 UAT 管理埠、寫 UAT 目錄 | OS／網路拒絕，沒有管理 token 或跨環境 credential | 待公司實測 |
+| 嘗試參數繞過 | 注入其他 node／job／repo／部署路徑 | 固定流程拒絕，沒有選到 UAT 執行區 | 待公司實測 |
+| UAT 升版 | 比對 SIT 與 UAT artifact ID／完整 hash | 完全相同，UAT 無重新建置 | 待公司實測 |
+| 網站未登入／已登入 | 新工作階段測頁面與受保護 API | 依網站規格區分拒絕與合法存取；與 Jenkins AD 分開記錄 | 待公司實測 |
+| Jenkins Windows service 重啟 | 重查 home、realm、roles、jobs、群組與 agent | 公司設定保留，lab init 沒有復活，正反權限仍正確 | 待公司實測 |
+| AD 暫時不可達／帳號撤權 | 新登入、既有 session、既有 API token | 依已核准故障／撤權策略拒絕或受控復原，不能仍可部署 | 待公司實測 |
+
+驗收用 token 依公司核准方式暫時建立、妥善保管並在完成後撤銷；不把 token 本身寫進報告。負面測試的 UAT API 必須確認 queue、build 與實際版本都沒有改變。
+
+所有這些列目前都屬於**待公司實測**，不與第 11 章本機成功表合併。每列填寫測試人、時間、實際 identity、HTTP／job 結果與證據位置，經公司負責人簽收後才交付。
+
+### 16.12 目錄停用、故障復原與廠商離場
+
+正常維護目錄時，先暫停部署排程與新建置，讓進行中的部署完成或依程序中止，保留目前產物與變更紀錄，再與 IT 安排目錄恢復。不要將未知的認證失敗改成允許所有人部署。
+
+若切換失敗導致管理員無法登入：
+
+1. 限制入口並由 Windows IT 停止 Jenkins 服務，保存這次失敗的設定與記錄。
+2. 依維護窗口前的備份還原已知可用 realm／角色與必要 users／服務設定；若由 JCasC／init 管理，修復受控來源而非只改執行中 GUI。
+3. 維持認證與受限入口重新啟動，使用已演練的管理身分登入，確認無 lab 覆寫；不以 `useSecurity=false` 對公司網路開放作為復原步驟。
+4. 查明 TLS、bind、canonical ID 或群組原因，在測試控制器／窗口重新驗證後再切回；復原完成前不恢復一般部署權。
+
+廠商離場要移除**整條可操作路徑**，不能只停用一個 AD 顯示帳號：
+
+| 項目 | 離場動作 | 驗收 |
+| --- | --- | --- |
+| AD 與群組 | 停用／移除帳號、直接與巢狀 SIT／UAT 成員資格 | 重新解析的 authorities 不再含部署群組 |
+| Jenkins 角色 | 移除例外的 User 角色、暫時管理映射與不再需要的授權 | 既有身分無工作 Build／input 權 |
+| Token 與 session | 明確撤銷該人的 Jenkins API tokens、相關服務憑證與既有 session，處理 realm cache | 不只測新登入，舊 session／token 也不能部署 |
+| Git 與交付 | 撤銷 repo 權限、保護分支例外、個人金鑰與臨時 deploy key | 無法再推送、修改受信任定義或提交發布標記 |
+| 主機與 secrets | 撤銷 OS／遠端登入與共享目錄權，輪替曾接觸的共用秘密 | 無法繞過 Jenkins 直接部署 |
+| 工作與稽核 | 清查排程、進行中建置、待核准 input，保留歷史產物與紀錄 | 沒有離場後排程繼續使用舊身分 |
+
+群組與快取變動後，以新工作階段及既有 token 各驗一次，記錄撤權生效時間。不要把重開瀏覽器或重啟 Jenkins 本身當成所有 token 已撤銷的證明。
+
+### 16.13 開發、PR、Branch、Tag 與部署紀錄規範
+
+| 主題 | 公司範本規則 |
+| --- | --- |
+| 應用開發 | 功能分支走 PR；測試與 reviewer 通過後合併，廠商不能自行解除主線保護 |
+| Pipeline／部署工具 | 放在內部保護來源，由平台／內部維護者審核；應用 PR 不能同時更換部署信任邊界 |
+| Branch CI | 固定 repo 與 validated ref，記錄完整 SHA；掃描可能合併多次 push，不保證逐 commit 都建置 |
+| Tag | 由核准人／自動化建立發行 Tag，保護禁止搬動；Tag 名稱與 peeled commit 都入紀錄 |
+| SIT | 只部署已封存且通過 CI 的 artifact，廠商僅以核准群組啟動受控工作 |
+| UAT | 以 SIT 通過的相同 artifact 升版，獨立群組核准，沒有重新 publish 或任意換檔 |
+| 重跑與回滾 | 重跑保留新 build 身分；回滾引用既有 artifact，不用目前 branch 重建冒充原版 |
+| 例外變更 | 記錄時限、申請人、核准人、撤銷日；例外完成後重跑負面權限驗收 |
+
+每次部署至少保存：變更單、環境、應用 repo／ref、完整 commit、artifact ID／SHA-256、CI job／build、SIT 測試證據、部署工具 revision、申請人與核准人的 canonical ID、解析群組、開始／完成時間、目標主機／服務、HTTP 版本與結果、前一份 artifact、是否回滾及證據 URL。不要記錄密碼、token、bind password 或 agent secret。
+
+### 16.14 帶到公司的五份附件
+
+ZIP 內的 `company/README.md` 是公司 runbook 導讀；它與以下四份範本一起使用，全部是可供 IT 審核的文件，不會自動修改 AD、Jenkins 或公司主機：
+
+| 附件 | 用途 |
+| --- | --- |
+| `company/README.md`（ZIP 內） | 安裝順序、責任與本機／公司邊界 |
+| [AD 群組範本](/assets/examples/jenkins-dotnet10/company/ad-groups.example.csv) | 群組、擁有人、對象、到期與撤權 |
+| [Jenkins 權限矩陣](/assets/examples/jenkins-dotnet10/company/jenkins-access-matrix.csv) | Global／folder／exact job 的授權與未授予範圍 |
+| [部署紀錄範本](/assets/examples/jenkins-dotnet10/company/deployment-record.example.json) | 固定 artifact、申請／核准、HTTP 與回復證據 |
+| [公司部署驗收清單](/assets/examples/jenkins-dotnet10/company/company-deployment-checklist.md) | 依序操作、正反權限與重啟驗收 |
+
+到公司後先把示例替換成 IT 核准值，再依本章順序完成維護窗口與驗收。AD／LDAP、公司角色、Windows 服務與 SIT／UAT 結果，應保存到公司的證據與變更系統；本篇不預先填入通過。
