@@ -1,0 +1,64 @@
+pipeline {
+    agent { label 'windows-dotnet' }
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 25, unit: 'MINUTES')
+    }
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('CI: restore, build, test, publish') {
+            steps {
+                script {
+                    def sourceRef = env.TAG_NAME ? "refs/tags/${env.TAG_NAME}" : "refs/heads/${env.BRANCH_NAME}"
+                    withEnv(["CI_SOURCE_REF=${sourceRef}", "CI_VERSION=${env.TAG_NAME ?: ''}"]) {
+                        powershell '& ./eng/Invoke-CI.ps1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
+                    }
+                }
+            }
+            post {
+                always {
+                    script {
+                        if (fileExists('TestResults/junit.xml')) {
+                            junit testResults: 'TestResults/junit.xml', allowEmptyResults: false
+                        } else {
+                            error('Required JUnit report is missing; CI did not complete its test gate.')
+                        }
+                        if (fileExists('TestResults/tests.trx')) {
+                            archiveArtifacts artifacts: 'TestResults/tests.trx', allowEmptyArchive: false
+                        }
+                    }
+                }
+            }
+        }
+        stage('Archive immutable candidate') {
+            steps {
+                archiveArtifacts artifacts: 'build-output/release.zip,build-output/release-metadata.json', fingerprint: true, allowEmptyArchive: false
+            }
+        }
+        stage('Deploy Staging') {
+            when { branch 'develop' }
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+                    $candidate = Join-Path $env:JENKINS_LAB_ROOT ('artifacts/' + $env:BUILD_TAG)
+                    & ./eng/Invoke-Deployment.ps1 -Action Deploy -Target Staging -ArtifactPath $candidate
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                '''
+            }
+        }
+        stage('Deploy Release') {
+            when { tag pattern: 'v*', comparator: 'GLOB' }
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+                    $candidate = Join-Path $env:JENKINS_LAB_ROOT ('artifacts/' + $env:BUILD_TAG)
+                    & ./eng/Invoke-Deployment.ps1 -Action Deploy -Target Release -ArtifactPath $candidate
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                '''
+            }
+        }
+    }
+}

@@ -1,0 +1,119 @@
+pipeline {
+    agent none
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 35, unit: 'MINUTES')
+    }
+    parameters {
+        choice(name: 'ACTION', choices: ['BUILD', 'DEPLOY', 'ROLLBACK'], description: 'BUILD runs CI only; DEPLOY and ROLLBACK require approval.')
+        string(name: 'SCM_REF', defaultValue: 'refs/tags/v1.0.0', description: 'Full refs/heads/main, refs/heads/develop, or refs/tags/vX.Y.Z.')
+        choice(name: 'TARGET', choices: ['Staging', 'Release'], description: 'Deployment environment.')
+        booleanParam(name: 'BAD_HEALTH_PROBE', defaultValue: false, description: 'Demo: use a failing health URL so the old release is restored.')
+    }
+    stages {
+        stage('Validate request') {
+            steps {
+                script {
+                    if (!(params.SCM_REF ==~ /^refs\/(heads\/(main|develop)|tags\/v\d+\.\d+\.\d+)$/)) {
+                        error('SCM_REF must be main, develop, or a vX.Y.Z tag using its full refs/... name.')
+                    }
+                }
+            }
+        }
+        stage('Build fixed candidate') {
+            when { expression { params.ACTION in ['BUILD', 'DEPLOY'] } }
+            agent { label 'windows-dotnet' }
+            steps {
+                checkout([$class: 'GitSCM', branches: [[name: params.SCM_REF]], userRemoteConfigs: [[url: env.DEMO_GIT_URL]],
+                    extensions: [[$class: 'CleanBeforeCheckout'], [$class: 'CloneOption', shallow: false, noTags: false]]])
+                script {
+                    def version = params.SCM_REF.startsWith('refs/tags/') ? params.SCM_REF.substring(10) : ''
+                    withEnv(["CI_SOURCE_REF=${params.SCM_REF}", "CI_VERSION=${version}"]) {
+                        powershell '& ./eng/Invoke-CI.ps1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'
+                    }
+                    def snapshot = powershell(returnStdout: true, script: '''
+                        $ErrorActionPreference = 'Stop'
+                        $m = Get-Content -LiteralPath 'build-output/release-metadata.json' -Raw | ConvertFrom-Json
+                        @($m.version, $m.commit, $m.artifactPath) -join [Environment]::NewLine
+                    ''').trim().readLines()
+                    env.CANDIDATE_VERSION = snapshot[0]
+                    env.CANDIDATE_COMMIT = snapshot[1]
+                    env.CANDIDATE_PATH = snapshot[2]
+                    stash name: 'deployment-tools', includes: 'eng/**'
+                    archiveArtifacts artifacts: 'build-output/release.zip,build-output/release-metadata.json', fingerprint: true, allowEmptyArchive: false
+                }
+            }
+            post {
+                always {
+                    script {
+                        if (fileExists('TestResults/junit.xml')) {
+                            junit testResults: 'TestResults/junit.xml', allowEmptyResults: false
+                        } else {
+                            error('Required JUnit report is missing; CI did not complete its test gate.')
+                        }
+                        if (fileExists('TestResults/tests.trx')) {
+                            archiveArtifacts artifacts: 'TestResults/tests.trx', allowEmptyArchive: false
+                        }
+                    }
+                }
+            }
+        }
+        stage('Capture previous release') {
+            when { expression { params.ACTION == 'ROLLBACK' } }
+            agent { label 'windows-dotnet' }
+            steps {
+                // Rollback tooling always comes from the trusted main branch.
+                checkout([$class: 'GitSCM', branches: [[name: 'refs/heads/main']], userRemoteConfigs: [[url: env.DEMO_GIT_URL]],
+                    extensions: [[$class: 'CleanBeforeCheckout'], [$class: 'CloneOption', shallow: false, noTags: false]]])
+                script {
+                    withEnv(["APPROVAL_TARGET=${params.TARGET}"]) {
+                        def snapshot = powershell(returnStdout: true, script: '''
+                            $ErrorActionPreference = 'Stop'
+                            $statePath = Join-Path $env:JENKINS_LAB_ROOT ('deploy/' + $env:APPROVAL_TARGET + '/state.json')
+                            $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+                            if (-not $state.previous -or [string]::IsNullOrWhiteSpace($state.previous.releaseId)) { throw 'No previous release is available.' }
+                            @($state.previous.releaseId, $state.previous.metadata.version, $state.previous.metadata.commit) -join [Environment]::NewLine
+                        ''').trim().readLines()
+                        env.ROLLBACK_RELEASE_ID = snapshot[0]
+                        env.CANDIDATE_VERSION = snapshot[1]
+                        env.CANDIDATE_COMMIT = snapshot[2]
+                    }
+                    stash name: 'deployment-tools', includes: 'eng/**'
+                }
+            }
+        }
+        stage('Approve fixed release') {
+            when { expression { params.ACTION in ['DEPLOY', 'ROLLBACK'] } }
+            steps {
+                script {
+                    def identity = params.ACTION == 'ROLLBACK' ? "Rollback release ID: ${env.ROLLBACK_RELEASE_ID}" : "Artifact: ${env.CANDIDATE_PATH}"
+                    timeout(time: 10, unit: 'MINUTES') {
+                        input message: "${params.ACTION} to ${params.TARGET}\nVersion: ${env.CANDIDATE_VERSION}\nCommit: ${env.CANDIDATE_COMMIT}\n${identity}\nHealth probe: ${params.BAD_HEALTH_PROBE ? '/does-not-exist' : '/health'}", ok: 'Approve fixed release', submitter: 'demo-admin'
+                    }
+                }
+            }
+        }
+        stage('Deploy approved release') {
+            when { expression { params.ACTION in ['DEPLOY', 'ROLLBACK'] } }
+            agent { label 'windows-dotnet' }
+            steps {
+                unstash 'deployment-tools'
+                script {
+                    withEnv(["DEPLOY_ACTION=${params.ACTION}", "DEPLOY_TARGET=${params.TARGET}",
+                        "DEPLOY_HEALTH_PATH=${params.BAD_HEALTH_PROBE ? '/does-not-exist' : '/health'}"]) {
+                        powershell '''
+                            $ErrorActionPreference = 'Stop'
+                            if ($env:DEPLOY_ACTION -eq 'ROLLBACK') {
+                                & ./eng/Invoke-Deployment.ps1 -Action Rollback -Target $env:DEPLOY_TARGET -ExpectedPreviousReleaseId $env:ROLLBACK_RELEASE_ID -HealthPath $env:DEPLOY_HEALTH_PATH
+                            } else {
+                                & ./eng/Invoke-Deployment.ps1 -Action Deploy -Target $env:DEPLOY_TARGET -ArtifactPath $env:CANDIDATE_PATH -HealthPath $env:DEPLOY_HEALTH_PATH
+                            }
+                            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                        '''
+                    }
+                }
+            }
+        }
+    }
+}

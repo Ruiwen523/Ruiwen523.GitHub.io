@@ -1,0 +1,6 @@
+workflow-aggregator
+git
+basic-branch-build-strategies
+junit
+timestamper
+pipeline-stage-view

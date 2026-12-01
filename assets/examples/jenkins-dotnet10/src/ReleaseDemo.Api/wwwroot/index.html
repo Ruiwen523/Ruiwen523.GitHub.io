@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Release Console · .NET 10 × Jenkins</title>
+  <style>
+    :root{--bg:#11191c;--panel:#192327;--line:#314044;--text:#ecf1ed;--muted:#a2b3b4;--accent:#adedd2;--warm:#ecc79c;--bad:#ff9c94}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--warm);outline-offset:4px}.wrap{max-width:1220px;margin:auto;padding:0 42px}header{border-bottom:1px solid var(--line)}.header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650;letter-spacing:-.4px}.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:var(--bg);font-family:monospace;font-size:17px;border-radius:8px}.lab{color:var(--muted);font-size:11px;letter-spacing:1.5px}.hero{padding:46px 0 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.eyebrow{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:600;text-transform:uppercase}h1{font-size:46px;line-height:1.14;letter-spacing:-2px;margin:13px 0 12px;font-weight:620}.intro{margin:0;color:var(--muted);max-width:650px}.refresh{border:1px solid #53676b;color:var(--text);background:transparent;border-radius:7px;padding:10px 15px;white-space:nowrap}.refresh:hover{background:#26363b}.status{display:flex;gap:8px;align-items:center;font-family:monospace;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#75878a}.ok .dot{background:var(--accent);box-shadow:0 0 0 4px #adedd219}.ok{color:var(--accent)}.bad{color:var(--bad)}.bad .dot{background:var(--bad)}.grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:23px}.release{border-color:#658b7d;background:linear-gradient(130deg,#20352f,#1a2728)}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.4px}.version{font-size:39px;font-weight:600;letter-spacing:-1.5px;margin:10px 0 14px;line-height:1.15;overflow-wrap:anywhere}.badge{display:inline-flex;align-items:center;border:1px solid #4a645a;color:var(--accent);border-radius:5px;padding:3px 8px;font-family:monospace;font-size:12px;max-width:100%;overflow-wrap:anywhere}.card-value{font-size:25px;line-height:1.2;margin:14px 0 16px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}.mono{font-family:"Cascadia Code",Consolas,monospace}.meta-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:13px}.meta-row span:last-child{text-align:right;overflow-wrap:anywhere}.flow{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:8px;padding:14px 20px;margin:19px 0 28px;color:var(--muted);font-size:12px}.flow .flow-label{margin-right:auto;color:var(--text)}.step{display:inline-flex;align-items:center;gap:7px}.step b{font-weight:400;color:var(--warm);font-family:monospace}.arrow{color:#60767a}.columns{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:32px}h2{font-size:17px;letter-spacing:-.3px;margin:0}section .section-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:15px}.api-list,.todo-panel{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#141e21}.api-row{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}.api-row:last-child{border-bottom:0}.method{color:var(--accent);font:11px Consolas,monospace;width:32px}.api-row code{font-size:13px}.api-row .small{margin-left:auto}.todo-list{list-style:none;margin:0;padding:2px 18px}.todo-list li{padding:12px 0;border-bottom:1px solid #28383c;display:flex;gap:10px;align-items:flex-start;font-size:13px}.todo-list li:last-child{border:0}.check{flex-shrink:0;width:16px;height:16px;border:1px solid #53676b;border-radius:4px;font-size:11px;text-align:center;line-height:15px;color:var(--accent);margin-top:2px}.done .check{border-color:#608a78;background:#284037}.todo-form{display:flex;gap:8px;padding:12px 17px;border-top:1px solid var(--line)}input{min-width:0;width:100%;border:1px solid var(--line);border-radius:5px;background:#111a1d;color:var(--text);padding:8px 10px;font-size:12px}.add{border:0;border-radius:5px;background:var(--accent);color:#11251c;padding:7px 13px;font-weight:650;white-space:nowrap}.note{color:var(--muted);font-size:11px;margin:10px 0 0}.message{font-size:12px;color:var(--bad);margin:0 18px 12px}.timings{border-top:1px solid var(--line);padding:20px 0;display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap;font-size:11px;color:var(--muted)}.timings strong{font-weight:400;color:#c4d1ce}.footer-note{padding:0 0 26px;color:#778d91;font-size:10px;letter-spacing:1px}.error-banner{border:1px solid #99584e;color:var(--bad);padding:12px 17px;border-radius:7px;margin-bottom:20px;font-size:13px}.hidden{display:none}
+    @media(max-width:800px){.wrap{padding:0 22px}.hero{padding-top:30px}h1{font-size:36px}.grid{grid-template-columns:1fr 1fr}.release{grid-column:1/-1}.columns{grid-template-columns:1fr}.flow{gap:10px;flex-wrap:wrap}.flow .flow-label{width:100%}.hero{align-items:flex-start}.lab{font-size:9px}.timings{gap:9px}.card{padding:20px}}
+    @media(max-width:480px){.header{height:70px}.lab{display:none}.hero{display:block}.refresh{margin-top:18px}.grid{grid-template-columns:1fr}.release{grid-column:auto}h1{font-size:34px}.api-row .small{font-size:10px}.card-value{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap header"><div class="brand"><span class="mark">↗</span> Release Console</div><div class="lab">.NET 10 &nbsp; / &nbsp; JENKINS DELIVERY LAB</div></div></header>
+  <main class="wrap">
+    <div class="hero"><div><div class="eyebrow">From commit to release</div><h1>Every commit.<br>A visible release.</h1><p class="intro">開發 × Git × Jenkins：確認現在執行的版本，追蹤每一次交付。</p></div><button class="refresh" id="refresh" type="button">↻ &nbsp;重新檢查</button></div>
+    <div id="error" class="error-banner hidden" role="alert"></div>
+    <div class="grid">
+      <section class="card release"><div class="label">Currently deployed</div><div class="version" id="version">—</div><span class="badge" id="branch">branch · —</span></section>
+      <section class="card"><div class="label">Environment</div><div class="card-value" id="environment">—</div><div class="meta-row small"><span>Jenkins build</span><span class="mono" id="build">—</span></div></section>
+      <section class="card"><div class="label">API health</div><div class="card-value status" id="health" role="status" aria-live="polite"><span class="dot"></span><span id="health-text">CHECKING</span></div><div class="meta-row small"><span>Git commit</span><span class="mono" id="commit" title="完整 commit">—</span></div></section>
+    </div>
+    <div class="flow"><span class="flow-label">交付路徑</span><span class="step"><b>01</b> 開發</span><span class="arrow">→</span><span class="step"><b>02</b> Git push</span><span class="arrow">→</span><span class="step"><b>03</b> Jenkins 測試</span><span class="arrow">→</span><span class="step"><b>04</b> Publish &amp; deploy</span></div>
+    <div class="columns">
+      <section><div class="section-head"><h2>Explore the API</h2><span class="small">JSON endpoints ↗</span></div><div class="api-list"><a class="api-row" href="/health"><span class="method">GET</span><code>/health</code><span class="small">服務健康</span></a><a class="api-row" href="/api/info"><span class="method">GET</span><code>/api/info</code><span class="small">版本與部署資訊</span></a><a class="api-row" href="/api/todos"><span class="method">GET</span><code>/api/todos</code><span class="small">範例工作清單</span></a></div><p class="note">版本資料來自部署時產生的 release.json 與環境變數。</p></section>
+      <section><div class="section-head"><h2>Delivery checklist</h2><span class="small">API demo</span></div><div class="todo-panel"><ul id="todos" class="todo-list" aria-label="範例工作清單"><li>載入中…</li></ul><form id="todo-form" class="todo-form"><input id="title" name="title" placeholder="新增一項驗證工作" aria-label="工作名稱" maxlength="120" required><button class="add" type="submit">＋ 新增</button></form><p id="todo-message" class="message hidden" role="alert"></p></div><p class="note">Todo 僅存於記憶體；重啟或部署後會重置，不會保留新增資料。</p></section>
+    </div>
+    <div class="timings"><span>產生時間 &nbsp;<strong id="generated">—</strong></span><span>啟動時間 &nbsp;<strong id="started">—</strong></span><span>最後檢查 &nbsp;<strong id="checked">—</strong></span></div>
+    <div class="footer-note">DEVELOP · COMMIT · TEST · RELEASE &nbsp; / &nbsp; A RUNNING RELEASE IS THE EVIDENCE.</div>
+  </main>
+  <script>
+    const el = id => document.getElementById(id);
+    const date = value => new Date(value).toLocaleString('zh-TW', { hour12: false });
+    async function getJson(path) {
+      const response = await fetch(path, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`${path} 回應 ${response.status}`);
+      return response.json();
+    }
+    function showTodos(items) {
+      el('todos').replaceChildren(...items.map(item => {
+        const li = document.createElement('li');
+        if (item.isComplete) li.className = 'done';
+        const check = document.createElement('span');
+        check.className = 'check';
+        check.textContent = item.isComplete ? '✓' : '';
+        const title = document.createElement('span');
+        title.textContent = item.title;
+        li.append(check, title);
+        return li;
+      }));
+    }
+    async function refresh() {
+      el('refresh').disabled = true;
+      el('error').classList.add('hidden');
+      const results = await Promise.allSettled([getJson('/api/info'), getJson('/health'), getJson('/api/todos')]);
+      const [info, health, todos] = results;
+      if (info.status === 'fulfilled') {
+        const data = info.value;
+        el('version').textContent = data.version;
+        el('branch').textContent = `branch · ${data.branch}`;
+        el('environment').textContent = data.environment;
+        el('build').textContent = `#${data.buildNumber}`;
+        el('commit').textContent = data.commit.slice(0, 12);
+        el('commit').title = data.commit;
+        el('generated').textContent = date(data.generatedAt);
+        el('started').textContent = date(data.startedAt);
+      }
+      const healthy = health.status === 'fulfilled' && health.value.status === 'healthy';
+      el('health').className = `card-value status ${healthy ? 'ok' : 'bad'}`;
+      el('health-text').textContent = healthy ? 'HEALTHY' : 'UNAVAILABLE';
+      if (todos.status === 'fulfilled') showTodos(todos.value);
+      const errors = results.filter(result => result.status === 'rejected').map(result => result.reason.message);
+      if (errors.length) { el('error').textContent = errors.join(' · '); el('error').classList.remove('hidden'); }
+      el('checked').textContent = date(new Date());
+      el('refresh').disabled = false;
+    }
+    el('refresh').addEventListener('click', refresh);
+    el('todo-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = event.submitter;
+      button.disabled = true;
+      el('todo-message').classList.add('hidden');
+      try {
+        const response = await fetch('/api/todos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: el('title').value }) });
+        if (!response.ok) throw new Error('新增失敗：名稱須為 1 至 120 個字元。');
+        el('title').value = '';
+        showTodos(await getJson('/api/todos'));
+      } catch (error) { el('todo-message').textContent = error.message; el('todo-message').classList.remove('hidden'); }
+      finally { button.disabled = false; }
+    });
+    refresh();
+  </script>
+</body>
+</html>
