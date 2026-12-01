@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.env
+.env.*
+!.env.example
+.local-secrets/
+.local-results/
+.local-evidence/
+.local-backups/
+evidence/
+artifacts/
+*.user
+*.log
+*.key
+*.pfx
+*.pem

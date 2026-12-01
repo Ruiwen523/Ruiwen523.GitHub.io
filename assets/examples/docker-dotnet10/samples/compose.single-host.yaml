@@ -1,0 +1,56 @@
+# Independent file, not an overlay. No local build section or public API/DB port.
+# Teaching deployment only; see samples/README.md before using a real host.
+name: docker-dotnet10-workshop
+x-application: &application
+  image: ${TODO_IMAGE:?Set an existing GHCR sha tag or digest}
+  environment: &database-settings
+    Database__Host: db
+    Database__Port: "5432"
+    Database__Name: ${DB_NAME:-todo}
+    Database__Username: ${DB_USER:-todo}
+    Database__PasswordFile: /run/secrets/db_password
+  secrets: [db_password]
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${DB_NAME:-todo}
+      POSTGRES_USER: ${DB_USER:-todo}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: ["db_data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+  migrator:
+    <<: *application
+    entrypoint: ["dotnet", "/app/migrator/TodoMigrator.dll"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+  api:
+    <<: *application
+    environment:
+      <<: *database-settings
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+    ports: ["127.0.0.1:${API_PORT:-5098}:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+      migrator: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "dotnet", "/app/TodoApi.dll", "--healthcheck"]
+      interval: 10s
+      timeout: 8s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+volumes:
+  db_data:
+secrets:
+  db_password:
+    file: ${DB_PASSWORD_FILE:?Set an absolute host secret path}
