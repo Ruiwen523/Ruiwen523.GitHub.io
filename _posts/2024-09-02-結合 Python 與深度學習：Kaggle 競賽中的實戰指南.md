@@ -1,6 +1,7 @@
 ---
 title: 結合 Python 與深度學習：Kaggle 競賽中的實戰指南
 author: ruiwen
+permalink: /posts/結合-Python-與深度學習-Kaggle-競賽中的實戰指南-copy/
 date: 2024-09-02 18:53:00 +0800
 last_modified_at: 2026-12-01 00:00:00 +0800
 description: 以 Digit Recognizer 官方 CSV 與 PyTorch CNN 完成資料檢查、可靠切分、基準比較、八個 epochs 訓練、錯誤分析與 submission.csv 驗收，附完整程式與實測成果。
