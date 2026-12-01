@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/TodoData/TodoData.csproj" />
+  <Project Path="src/TodoApi/TodoApi.csproj" />
+  <Project Path="src/TodoMigrator/TodoMigrator.csproj" />
+</Solution>

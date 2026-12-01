@@ -1,45 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
-  <title id="title">空間介系詞距離對照圖</title>
-  <desc id="desc">以短距離、中距離、長距離整理常見英文空間介系詞，並附中文翻譯。</desc>
-  <rect width="1200" height="720" fill="#f8fafc"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1120" viewBox="0 0 1200 1120" role="img" aria-labelledby="title desc">
+  <title id="title">空間介系詞：位置、方向與路徑</title>
+  <desc id="desc">九格示意藍色物體與灰色參照物的空間關係：in、on和under、next to和beside、between、in front of和behind、across from、near和far from、around、from to和away from。這些關係沒有統一的公尺距離分類。</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; fill: #0f172a; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .hint { font-size: 15px; fill: #475569; }
+      .card { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .landmark { fill: #94a3b8; stroke: #475569; stroke-width: 2; }
+      .object { fill: #0284c7; stroke: #075985; stroke-width: 2; }
+      .arrow { stroke: #0284c7; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/></marker>
+  </defs>
+  <rect width="1200" height="1120" fill="#f1f5f9"/>
+  <text x="600" y="53" text-anchor="middle" font-size="32" font-weight="700">空間介系詞：位置、方向與路徑</text>
+  <circle cx="350" cy="90" r="9" class="object"/><text x="370" y="96" class="body">描述的物體</text>
+  <rect x="590" y="81" width="18" height="18" class="landmark"/><text x="620" y="96" class="body">參照物</text>
 
-  <text x="600" y="58" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="34" font-weight="700" fill="#0f172a">空間介系詞距離對照圖</text>
-  <text x="600" y="92" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" fill="#475569">Short distance / Medium distance / Long distance</text>
-
-  <line x1="110" y1="360" x2="1090" y2="360" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
-  <polygon points="1090,360 1058,342 1058,378" fill="#334155"/>
-  <text x="110" y="326" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" font-weight="700" fill="#334155">近</text>
-  <text x="1090" y="326" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" font-weight="700" fill="#334155">遠</text>
-
-  <rect x="70" y="150" width="310" height="440" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-  <rect x="445" y="150" width="310" height="440" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
-  <rect x="820" y="150" width="310" height="440" rx="18" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
-
-  <text x="225" y="205" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="28" font-weight="700" fill="#075985">短距離</text>
-  <text x="225" y="234" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#075985">close / same small area</text>
-  <text x="225" y="280" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="23" font-weight="700" fill="#0f172a">next to <tspan font-size="17" font-weight="500" fill="#475569">在旁邊</tspan></text>
-  <text x="225" y="322" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="23" font-weight="700" fill="#0f172a">beside <tspan font-size="17" font-weight="500" fill="#475569">在旁邊</tspan></text>
-  <text x="225" y="364" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="23" font-weight="700" fill="#0f172a">between <tspan font-size="17" font-weight="500" fill="#475569">在之間</tspan></text>
-  <text x="225" y="406" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="23" font-weight="700" fill="#0f172a">in front of <tspan font-size="17" font-weight="500" fill="#475569">在前面</tspan></text>
-  <text x="225" y="448" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="23" font-weight="700" fill="#0f172a">behind <tspan font-size="17" font-weight="500" fill="#475569">在後面</tspan></text>
-  <text x="225" y="515" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#334155">The bag is next to the desk.</text>
-  <text x="225" y="545" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#334155">包包在桌子旁邊。</text>
-
-  <text x="600" y="205" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="28" font-weight="700" fill="#166534">中距離</text>
-  <text x="600" y="234" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#166534">nearby / across a street</text>
-  <text x="600" y="300" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="26" font-weight="700" fill="#0f172a">near <tspan font-size="18" font-weight="500" fill="#475569">在附近</tspan></text>
-  <text x="600" y="354" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="26" font-weight="700" fill="#0f172a">across from <tspan font-size="18" font-weight="500" fill="#475569">在對面</tspan></text>
-  <text x="600" y="408" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="26" font-weight="700" fill="#0f172a">around <tspan font-size="18" font-weight="500" fill="#475569">在周圍</tspan></text>
-  <text x="600" y="515" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#334155">The bank is across from the park.</text>
-  <text x="600" y="545" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#334155">銀行在公園對面。</text>
-
-  <text x="975" y="205" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="28" font-weight="700" fill="#991b1b">長距離</text>
-  <text x="975" y="234" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#991b1b">far / movement between places</text>
-  <text x="975" y="310" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="25" font-weight="700" fill="#0f172a">far from <tspan font-size="18" font-weight="500" fill="#475569">離很遠</tspan></text>
-  <text x="975" y="365" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="25" font-weight="700" fill="#0f172a">away from <tspan font-size="18" font-weight="500" fill="#475569">遠離</tspan></text>
-  <text x="975" y="420" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="25" font-weight="700" fill="#0f172a">from ... to ... <tspan font-size="18" font-weight="500" fill="#475569">從...到...</tspan></text>
-  <text x="975" y="515" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#334155">The station is far from here.</text>
-  <text x="975" y="545" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="17" fill="#334155">車站離這裡很遠。</text>
-
-  <text x="600" y="650" text-anchor="middle" font-family="Arial, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="20" fill="#0f172a">先判斷距離感，再選介系詞：緊鄰、附近、對面、遠離、從一地到另一地。</text>
+  <g transform="translate(50 125)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">in｜在裡面</text>
+    <rect x="105" y="65" width="140" height="112" rx="8" fill="#e0f2fe" stroke="#475569" stroke-width="4"/>
+    <circle cx="175" cy="121" r="23" class="object"/>
+    <text x="175" y="216" text-anchor="middle" class="body">The ball is in the box.</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">重點是容器或範圍內部</text>
+  </g>
+  <g transform="translate(425 125)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">on / under｜表面與下方</text>
+    <rect x="64" y="119" width="222" height="12" class="landmark"/>
+    <circle cx="117" cy="95" r="23" class="object"/>
+    <circle cx="233" cy="164" r="20" class="object"/>
+    <text x="66" y="75" class="hint">on</text><text x="259" y="174" class="hint">under</text>
+    <text x="175" y="216" text-anchor="middle" class="body">on the shelf / under the shelf</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">on 通常接觸表面；under 在下方</text>
+  </g>
+  <g transform="translate(800 125)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">next to / beside｜在旁邊</text>
+    <rect x="101" y="88" width="80" height="80" rx="5" class="landmark"/>
+    <circle cx="215" cy="128" r="23" class="object"/>
+    <text x="175" y="216" text-anchor="middle" class="body">The bag is beside the desk.</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">描述緊鄰的位置關係</text>
+  </g>
+  <g transform="translate(50 420)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">between｜在兩者之間</text>
+    <rect x="47" y="92" width="64" height="76" rx="5" class="landmark"/>
+    <rect x="239" y="92" width="64" height="76" rx="5" class="landmark"/>
+    <circle cx="175" cy="130" r="23" class="object"/>
+    <text x="175" y="216" text-anchor="middle" class="body">between the two buildings</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">描述相對位置，並不保證距離短</text>
+  </g>
+  <g transform="translate(425 420)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">in front of / behind｜前後</text>
+    <circle cx="175" cy="72" r="14" class="object"/>
+    <rect x="140" y="103" width="70" height="40" rx="5" class="landmark"/>
+    <circle cx="175" cy="173" r="14" class="object"/>
+    <text x="210" y="78" class="hint">behind</text>
+    <text x="210" y="179" class="hint">in front of</text>
+    <path d="M 75 181 L 75 90" class="arrow"/>
+    <text x="175" y="216" text-anchor="middle" class="body">本圖視角：從下方往上看</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">需考慮觀察方向或物體本身的正面</text>
+  </g>
+  <g transform="translate(800 420)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">across from｜在對面</text>
+    <rect x="55" y="95" width="64" height="70" rx="5" class="landmark"/>
+    <rect x="149" y="65" width="40" height="120" fill="#e2e8f0"/>
+    <path d="M169 70V180" stroke="#94a3b8" stroke-width="2" stroke-dasharray="9 7"/>
+    <circle cx="250" cy="130" r="23" class="object"/>
+    <text x="175" y="216" text-anchor="middle" class="body">across from the bank</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">常隔著道路、空間等；沒有固定寬度</text>
+  </g>
+  <g transform="translate(50 715)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">near / far from｜遠近</text>
+    <rect x="44" y="101" width="52" height="52" class="landmark"/>
+    <circle cx="127" cy="127" r="17" class="object"/>
+    <circle cx="294" cy="127" r="17" class="object"/>
+    <text x="110" y="175" class="hint">near</text><text x="253" y="175" class="hint">far from</text>
+    <text x="175" y="216" text-anchor="middle" class="body">near the station / far from it</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">遠近隨情境、尺度與說話者判斷而變</text>
+  </g>
+  <g transform="translate(425 715)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">around｜在周圍／繞著</text>
+    <rect x="148" y="100" width="54" height="54" rx="6" class="landmark"/>
+    <path d="M 112 130 A 65 53 0 1 1 162 179" class="arrow"/>
+    <circle cx="112" cy="130" r="13" class="object"/>
+    <text x="175" y="216" text-anchor="middle" class="body">We walked around the lake.</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">可描述周圍位置，也可描述移動路徑</text>
+  </g>
+  <g transform="translate(800 715)">
+    <rect width="350" height="270" rx="16" class="card"/>
+    <text x="24" y="38" class="heading">from … to …｜起點到終點</text>
+    <rect x="45" y="103" width="54" height="54" rx="5" class="landmark"/>
+    <rect x="251" y="103" width="54" height="54" rx="5" class="landmark"/>
+    <path d="M 112 130 H 237" class="arrow"/>
+    <text x="63" y="90" class="hint">A</text><text x="269" y="90" class="hint">B</text>
+    <text x="175" y="216" text-anchor="middle" class="body">from A to B / away from A</text>
+    <text x="175" y="246" text-anchor="middle" class="hint">away from 強調離開；路徑可長可短</text>
+  </g>
+  <text x="600" y="1040" text-anchor="middle" font-size="22" font-weight="700">先找參照物，再判斷位置、視角或移動路徑。</text>
+  <text x="600" y="1078" text-anchor="middle" class="body">示意圖不按比例；介系詞不能一律依「短、中、長距離」選擇。</text>
 </svg>

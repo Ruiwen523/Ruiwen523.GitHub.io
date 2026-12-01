@@ -1,1500 +1,948 @@
-﻿---
-title: Beginner-English-Grammar
+---
+title: English Grammar：從基礎句型到中級應用
 author: ruiwen
 date: 2026-05-10 23:35:00 +0800
-last_modified_at: 2026-05-29 00:00:00 +0800
+last_modified_at: 2026-12-01 00:00:00 +0800
+description: 從句子骨架、代名詞與時態，學到完成式、被動語態、子句與條件句，搭配互動題卡、圖解及自介、行程與工作郵件演練。
+permalink: /posts/Beginner-English-Grammar/
 categories: [Blogging, Tutorial]
 tags: [English, Grammar]
 render_with_liquid: true
+mermaid: true
 custom_css:
   - /assets/css/custom/grammar.css
 custom_js:
   - /assets/js/custom/grammar.js
 ---
 
-## English Grammar
+英文文法可以從一個問題開始：**這句話想說什麼，誰在做什麼，事件發生在什麼時間？** 先找到句子骨架，再選代名詞、動詞形式與連接方式，比只背「看到某個字就選某個答案」更可靠。
 
-學習英文時，BE 動詞是最重要的基礎之一。
+本篇整合基礎文法與原中級文章的學習路線，補上完整中級說明、圖解、互動練習及三組情境。前半適合建立單句能力，後半練習時間關係、被動、子句與假設；可以分次閱讀，不必一次做完所有題目。
 
-BE 動詞包含：
+## 如何使用這份學習指南
 
-- am
-- is
-- are
+每節採用「用途 → 句型 → 對照例句 → 練習」的順序。先用自己的話說出規則，再作答；答對後也要確認自己知道其他選項為什麼不適合。
 
-它們會依據不同的人稱代名詞進行搭配。
+| 階段 | 先學什麼 | 可以完成的任務 |
+| --- | --- | --- |
+| 句子基礎 | 主詞、動詞、補語、代名詞與名詞片語 | 介紹人、物品與位置 |
+| 時間與態度 | 現在、過去、進行、未來與情態助動詞 | 說明習慣、經歷、安排與規定 |
+| 句子連接 | 動詞搭配、完成式、被動與各類子句 | 交代先後關係、補充細節與轉述問題 |
+| 情境應用 | 條件、假設、分詞形容詞與多詞動詞 | 寫行程敘事、請求與工作郵件 |
 
----
+題卡中的中文與前後文是題目的一部分。有些題目只有一個答案，有些接受多個符合語境的形式；不能只看空格旁的一個字。每組採固定題序，可用上一題、下一題或左右鍵切換；畫面另外顯示實際已作答與答對題數，重複點同一題不會一直累加。
 
-## 人稱代名詞的相關說明與練習[^1]
+需要再練時可選「重做本組」。進度只保留在目前頁面，重新載入後會重置；這是練習回饋，不是正式考試成績或能力認證。解析會標明以哪個例答為準，選擇其他正確變體時，也要閱讀本次完整句子與對應意思。
 
-人稱代名詞會因為位置和用途不同而改變形式。下面會把主格、受格、所有格、所有格代名詞、反身代名詞分開練習；每個章節底下都有自己的快速判斷表和解題順序。
+預設按喇叭才朗讀；「答對後自動朗讀」與「答對提示音」預設關閉，可自行選擇。發音播放依瀏覽器、作業系統與已安裝語音而定，選單列出裝置可用的英文語音。美式與英式都存在合理變體，音標也是發音提示；本篇不是以某一個電腦聲音作為唯一標準。無法播放時，仍可作答與閱讀文字解析。
 
-另外要注意：`you` 和 `it` 的主格、受格長得一樣，所以要靠位置判斷它的功能，不是靠外型。
-> 所有格形容詞後面要接名詞，例如 `my book`、`her teacher`；
-> 所有格代名詞可單獨使用，例如 `This book is mine.`。
+## 先看句子骨架，再判斷要用哪個動詞
 
-### 主格練習
+### 主詞、動詞、受詞與補語
 
-主格是句子的主詞，通常放在動詞前面。初學時先記住這一組：
+| 功能 | 縮寫 | 例句中的部分 | 用來回答什麼？ |
+| --- | --- | --- | --- |
+| 主詞 | S | **Mina** reads. | 誰／什麼？ |
+| 動詞 | V | Mina **reads**. | 做什麼／處於什麼狀態？ |
+| 受詞 | O | Mina reads **a report**. | 動作涉及什麼？ |
+| 主詞補語 | C | Mina is **an engineer**. | 主詞是誰／是什麼狀態？ |
+| 時地等附加資訊 | — | Mina reads **at home**. | 何時／何地／如何？ |
 
-```text
-I / You / He / She / It / We / They
+`She sleeps.` 可以只用主詞與動詞；`She likes music.` 的 likes 通常需要受詞；`She is tired.` 的 tired 描述主詞，不是動作的承受者。不是所有英文句子都要硬套成 S＋V＋O。
+
+### be 動詞不是「沒有動作時一律加上的字」
+
+`be` 可連接身分、特徵或位置，也能參與進行式與被動語態。一般動詞除了動作，也能表達狀態，例如 `know`、`like`、`need`、表示擁有的 `have`：
+
+- `She is busy.`：busy 是形容詞，用 be 連接。
+- `She knows the answer.`：know 本身就是動詞，不寫成 `She is knows...`。
+- `She looks tired.`：look 在此作連綴動詞，不需要再加 is。
+- `She is checking the answer.`：be＋V-ing，表示正在檢查。
+
+先找動詞片語，再判斷句型，不能只用中文的「動作／狀態」二分法。[British Council：狀態動詞](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/stative-verbs)
+
+```mermaid
+flowchart TD
+    A[想改成問句] --> B{WH 是肯定句主詞？}
+    B -->|是| C[Who called？保留主詞位置]
+    B -->|否| D{已有 be 或助動詞？}
+    D -->|有| E[將第一個助動詞放主詞前]
+    D -->|沒有| F[簡單現在或過去用 do／does／did]
+    F --> G[主要動詞用原形]
 ```
 
-看到「空格 + be 動詞 / 一般動詞」時，通常要選主格。
+這是本篇中性問句的判斷流程；否定、強調與間接問句還有不同處理，後面會分別說明。
 
-快速判斷：
+## 人稱代名詞：先看位置，再看指涉
 
-| 位置/用途       | 選擇 | 範例              |
-| --------------- | ---- | ----------------- |
-| 空格 + be 動詞  | 主格 | `She` is here.    |
-| 空格 + 一般動詞 | 主格 | `They` work here. |
-| 空格是句子主詞  | 主格 | `I` am happy.     |
+### 一張表比較五種形式
 
-最實用的解題順序：
+| 主格 | 受格 | 所有格限定詞 | 所有格代名詞 | 反身代名詞 |
+| --- | --- | --- | --- | --- |
+| I | me | my | mine | myself |
+| you（單數） | you | your | yours | yourself |
+| he | him | his | his | himself |
+| she | her | her | hers | herself |
+| it | it | its | 通常不單獨使用 its | itself |
+| we | us | our | ours | ourselves |
+| you（複數） | you | your | yours | yourselves |
+| they | them | their | theirs | themselves |
 
-1. 先找動詞。
-2. 如果空格在動詞前面，先判斷它是不是主詞位置。
-3. 看動詞形式：`am` 搭配 `I`，`is` 常搭配 `he / she / it`，`are` 常搭配 `you / we / they`。
-4. 再依中文意思選出正確的人稱。
+這裡的「所有格限定詞」也常在教材中稱為「所有格形容詞」。`my` 後面要有名詞，`mine` 可代替整個名詞片語：`This is my notebook. The notebook is mine.`
 
-```text
-___ am a student.
-我是學生。
+`its` 通常放在名詞前，如 `its tail`；不要把 `The toy is its.` 當作一般入門範例。`its own` 等結構需另外看待。`it's` 則是 `it is` 或 `it has` 的縮寫，和所有格 `its` 不同。[Cambridge：代名詞與所有格](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-possessive-my-mine-your-yours-etc)
 
-___ is my brother.
-他是我的哥哥。
-```
+### 主格：主詞的位置
+
+`I work here.`、`They are ready.` 的 I、They 是主詞。`you`、`it` 的主格與受格拼法相同，仍要看句中功能。實際使用時，也要從上下文確認代名詞指誰；例如已知某人的代名詞是 they，就不應只靠姓名猜成 he 或 she。
 
 {% include grammar/subject-pronoun-practice.html %}
 
-### 受格練習
+### 受格：動詞或介系詞後的位置
 
-受格常放在動詞後面，或介系詞後面，表示動作的對象。初學時先記住這一組：
-
-```text
-me / you / him / her / it / us / them
-```
-
-看到「動詞 + 空格」或「to / for / with + 空格」時，通常要選受格。
-
-快速判斷：
-
-| 位置/用途     | 選擇 | 範例              |
-| ------------- | ---- | ----------------- |
-| 動詞 + 空格   | 受格 | I called `her`.   |
-| 介系詞 + 空格 | 受格 | with `them`       |
-| 動作的接受者  | 受格 | Please help `me`. |
-
-最實用的解題順序：
-
-1. 先找動詞或介系詞。
-2. 如果空格在動詞後面，通常是動作的對象，選受格。
-3. 如果空格在 `to / for / with / at` 等介系詞後面，選受格。
-4. 再依中文意思選出正確的人稱。
-
-```text
-I like ___.
-我喜歡他。
-
-Please help ___.
-請幫助我們。
-```
+`Please call me.`、`This gift is for her.` 使用受格。但「可以放受格的位置」不代表任何受格都符合語意：`I like him.` 與 `I like them.` 指涉不同；當主詞與受詞是同一人，通常要考慮反身形式。
 
 {% include grammar/object-pronoun-practice.html %}
 
-### 所有格練習
+### 所有格限定詞：後面接名詞
 
-所有格用來表示「誰的」，後面通常會直接接名詞。初學時先記住這一組：
-
-```text
-my / your / his / her / its / our / their
-```
-
-看到「空格 + 名詞」時，通常要選所有格。
-
-快速判斷：
-
-| 位置/用途        | 選擇         | 範例                  |
-| ---------------- | ------------ | --------------------- |
-| 空格 + 名詞      | 所有格形容詞 | `Her` manager called. |
-| 表示「誰的東西」 | 所有格形容詞 | `My` book is new.     |
-| 空格後面有名詞   | 所有格形容詞 | `Their` house is big. |
-
-最實用的解題順序：
-
-1. 先看空格後面是不是直接接名詞。
-2. 如果空格後面有名詞，而且意思是「誰的」，選所有格形容詞。
-3. 不要選 `mine / yours / hers / ours / theirs`，因為它們後面不能再接名詞。
-4. 再依中文意思選出正確的人稱。
-
-```text
-___ book is new.
-我的書是新的。
-
-___ house is big.
-他們的房子很大。
-```
+`her desk`、`their tickets` 的 her、their 修飾後面的名詞。英文不會因為中文省略「的東西」，就讓 `my` 直接站在句尾代替整件物品。
 
 {% include grammar/possessive-adjective-practice.html %}
 
-### 所有格代名詞練習
+### 所有格代名詞：代替名詞片語
 
-所有格代名詞也表示「誰的」，但它可以自己當一個名詞用，後面不要再接名詞。初學時先記住這一組：
-
-```text
-mine / yours / his / hers / its / ours / theirs
-```
-
-看到「be 動詞 + 空格」或句尾空格時，如果前面已經提過物品，通常可以選所有格代名詞。
-
-快速判斷：
-
-| 位置/用途                  | 選擇         | 範例                 |
-| -------------------------- | ------------ | -------------------- |
-| be 動詞 + 空格，後面無名詞 | 所有格代名詞 | This book is `mine`. |
-| 空格在句尾，表示「誰的」   | 所有格代名詞 | Is this pen `yours`? |
-| 前面已出現被擁有的東西     | 所有格代名詞 | The house is `ours`. |
-
-最實用的解題順序：
-
-1. 先看空格後面有沒有名詞。
-2. 如果空格後面沒有名詞，但句子要表達「是誰的」，選所有格代名詞。
-3. 對照所有格形容詞：`my -> mine`、`your -> yours`、`her -> hers`、`our -> ours`、`their -> theirs`。
-4. 再依中文意思選出正確的人稱。
-
-```text
-This book is ___.
-這本書是我的。
-
-The house is ___.
-那間房子是他們的。
-```
+`Your ticket is here; mine is in my bag.` 的 mine 代替 my ticket。若題目沒有指定擁有者，mine、yours、hers 等可能都合文法，但意思不同；題卡應依語境或多答案設定判斷。
 
 {% include grammar/possessive-pronoun-practice.html %}
 
-### 反身代名詞練習
+### 反身代名詞：回指同一個主詞
 
-反身代名詞常用來表示「自己」。主詞和受詞是同一個人或同一個東西時，就會用反身代名詞。初學時先記住這一組：
-
-```text
-myself / yourself / himself / herself / itself / ourselves / yourselves / themselves
-```
-
-看到 `by ___` 時，常表示「獨自地」；看到主詞和受詞指同一個人時，也要用反身代名詞。
-
-快速判斷：
-
-| 位置/用途             | 選擇       | 範例                         |
-| --------------------- | ---------- | ---------------------------- |
-| by + 空格             | 反身代名詞 | I did it by `myself`.        |
-| 主詞和受詞是同一人/物 | 反身代名詞 | She looked at `herself`.     |
-| 表示「自己、獨自」    | 反身代名詞 | The door closed by `itself`. |
-
-最實用的解題順序：
-
-1. 先找主詞。
-2. 如果看到 `by ___`，先判斷是否表示「自己、獨自」。
-3. 如果受詞和主詞是同一人或同一物，選反身代名詞。
-4. 依主詞配對：`I -> myself`、`he -> himself`、`she -> herself`、`we -> ourselves`、`they -> themselves`。
-5. 再確認單數或複數，例如 `yourself` 和 `yourselves`。
-
-```text
-I did it by ___.
-我自己做的。
-
-She looked at ___.
-她看著她自己。
-```
+`Mina introduced herself.` 的主詞與受詞指同一人；`Mina introduced her.` 通常表示介紹另一位女性。反身形式也能強調親自做：`I checked it myself.`，或在 `by myself` 表示獨自。
 
 {% include grammar/reflexive-pronoun-practice.html %}
 
-## Be 動詞
+## be 動詞與基本問句
 
-### 肯定句
+### 肯定與否定
 
-句型結構是：`Pronoun + be verb + 狀態/形容詞/地點`。
+| 主詞 | 現在式 be | 肯定句 | 否定句 |
+| --- | --- | --- | --- |
+| I | am | I am ready. | I am not ready. |
+| he／she／it／單數名詞 | is | The room is quiet. | The room is not quiet. |
+| you／we／they／複數名詞 | are | The rooms are quiet. | The rooms are not quiet. |
 
-| Pronoun     | Be Verb | 縮寫型式        |
-| ----------- | ------- | --------------- |
-| I (我)      | am      | I'm `[aɪm]`     |
-| You (你)    | are     | you're `[jʊr]`  |
-| He (他)     | is      | he's `[hiz]`    |
-| She (她)    | is      | she's `[ʃiz]`   |
-| It (它)     | is      | it's `[ɪts]`    |
-| We (我們)   | are     | we're `[wɪr]`   |
-| You (你們)  | are     | you're `[jʊr]`  |
-| They (他們) | are     | they're `[ðɛr]` |
-
-Be 動詞後面可以接名詞或形容詞。接名詞時，要注意單數和複數：
-
-- 單數可數名詞前面通常要有 `a` 或 `an`，例如 `I am a student.`、`She is a teacher.`
-- 複數名詞通常會加 `-s` 或 `-es`，例如 `They are students.`、`We are friends.`
-- Be 動詞主要看主詞決定：`He is a student.`、`They are students.`；前面是單數主詞用 `is`，複數主詞多用 `are`。
-
-#### Examples
-
-#### I am
-
-```text
-I am a student.
-我是學生。
-
-I am happy.
-我很開心。
-```
-
-#### He is
-
-```text
-He is a doctor.
-他是醫生。
-
-He is tired.
-他很累。
-```
-
-#### They are
-
-```text
-They are friends.
-他們是朋友。
-
-They are ready.
-他們準備好了。
-```
-
-#### 練習題
+縮寫如 `I'm`、`isn't`、`aren't` 很常見；`I'm not` 是一般用法，不寫 `I amn't`。簡短肯定回答通常保留完整 be：`Yes, I am.`，不是 `Yes, I'm.`。
 
 {% include grammar/be-verb-affirmative-practice.html %}
 
-### 否定句：在 be 動詞後面加 `not`
-
-句型結構是： Pronoun + be verb + `not` + 狀態/形容詞/地點
-
-| Pronoun     | Be Verb 否定句 | 縮寫型式                                           |
-| ----------- | -------------- | -------------------------------------------------- |
-| I (我)      | I am not       | I'm not `[aɪm nɑt]`                                |
-| You (你)    | You are not    | you're not `[jʊr nɑt]` / you aren't `[ju ɑrənt]`   |
-| He (他)     | He is not      | he's not `[hiz nɑt]` / he isn't `[hi ɪzənt]`       |
-| She (她)    | She is not     | she's not `[ʃiz nɑt]` / she isn't `[ʃi ɪzənt]`     |
-| It (它)     | It is not      | it's not `[ɪts nɑt]` / it isn't `[ɪt ɪzənt]`       |
-| We (我們)   | We are not     | we're not `[wɪr nɑt]` / we aren't `[wi ɑrənt]`     |
-| You (你們)  | You are not    | you're not `[jʊr nɑt]` / you aren't `[ju ɑrənt]`   |
-| They (他們) | They are not   | they're not `[ðɛr nɑt]` / they aren't `[ðe ɑrənt]` |
-
-#### Examples
-
-```text
-I am not a teacher.
-我不是老師。
-
-She is not tired.
-她不累。
-
-They are not at home.
-他們不在家。
-```
-
-#### 練習題
-
 {% include grammar/be-verb-negative-practice.html %}
 
----
+### Yes／No 問句：先確認句中有什麼動詞
 
-### Be 動詞與一般動詞疑問句
+| 類型 | 問句 | 簡短回答 |
+| --- | --- | --- |
+| be | Are you available? | Yes, I am.／No, I'm not. |
+| 一般動詞現在式 | Does Mina work here? | Yes, she does.／No, she doesn't. |
+| 一般動詞過去式 | Did they arrive? | Yes, they did.／No, they didn't. |
+| 情態助動詞 | Can you help? | Yes, I can.／No, I can't. |
 
-簡單式疑問句常見有兩種：be 動詞疑問句、一般動詞疑問句。
-
-be 動詞疑問句把 be 動詞放到句首：
-
-| 肯定句             | 疑問句             | 中文意思         |
-| ------------------ | ------------------ | ---------------- |
-| You are a student. | Are you a student? | 你是學生嗎？     |
-| He is busy.        | Is he busy?        | 他很忙嗎？       |
-| They are ready.    | Are they ready?    | 他們準備好了嗎？ |
-
-一般動詞疑問句要用 `Do` 或 `Does` 放句首：
-
-| 主詞                | 助動詞 | 疑問句                | 中文意思       |
-| ------------------- | ------ | --------------------- | -------------- |
-| I / you / we / they | Do     | Do you like English?  | 你喜歡英文嗎？ |
-| he / she / it       | Does   | Does he like English? | 他喜歡英文嗎？ |
-
-要注意：用了 `Does` 之後，後面的動詞要回到原形。
-
-```text
-He likes English.
-Does he like English?
-
-She works here.
-Does she work here?
-```
-
-快速判斷：
-
-| 原句動詞      | 疑問句開頭    | 範例                 |
-| ------------- | ------------- | -------------------- |
-| am / is / are | Am / Is / Are | Is she your teacher? |
-| 一般動詞      | Do / Does     | Do they play tennis? |
+be 問句不加 do；一般動詞的簡單式需要 do／does／did 時，主要動詞回到原形：`Does she work here?`，不是 `Does she works here?`。
 
 {% include grammar/simple-questions-practice.html %}
 
 ## 名詞、冠詞與數量
 
-### 冠詞 a / an / the
+### a／an／the 與不使用冠詞
 
-冠詞放在名詞前面。初學時先記住三個重點：
+`a／an` 用在非特定的單數可數名詞片語；選 a 或 an 要看**緊接其後的發音**：`a university`、`an hour`、`an old notebook`。`the` 表示說話者與聽者能辨認的人事物，不一定得先出現一次。
 
-| 冠詞 | 用法                         | 範例      |
-| ---- | ---------------------------- | --------- |
-| a    | 單數可數名詞，子音音開頭     | a teacher |
-| an   | 單數可數名詞，母音音開頭     | an apple  |
-| the  | 特定的人事物，或前面已經提過 | the book  |
-
-快速解題技巧：
-
-1. 第一次提到、不是特定的單數可數名詞，用 `a / an`。
-2. 看發音，不只看字母；母音音開頭用 `an`。
-3. 已經知道是哪一個，或第二次提到同一個東西，用 `the`。
+| 情境 | 例句 | 判斷 |
+| --- | --- | --- |
+| 第一次引入一件非特定物品 | I bought a lamp. | 單數可數，先用 a |
+| 再談同一件物品 | The lamp is on my desk. | 已能辨認是哪一盞 |
+| 共享語境已知 | Please close the window beside you. | 不必先提過才可用 the |
+| 泛指複數或不可數名詞 | Cats need water. | 不必一律加 the |
 
 {% include grammar/articles-practice.html %}
 
-### 可數與不可數名詞
+### 可數性要連同意思判斷
 
-名詞可以先分成「可數名詞」和「不可數名詞」。
+`a chair／two chairs` 可以直接計數；表示資訊、建議、一般工作量的 `information／advice／work` 通常不可數。不要只記「這個字永遠不可數」：
 
-| 類型       | 用法                                                | 範例              |
-| ---------- | --------------------------------------------------- | ----------------- |
-| 可數名詞   | 可以數一個、兩個，單數前常用 `a / an`，複數常加 `s` | a book, two books |
-| 不可數名詞 | 通常不能直接加 `a / an`，也不直接加複數 `s`         | water, rice, milk |
+- `paper` 作紙張材料通常不可數；`a paper` 可指論文、報告或報紙，依語境而定。
+- `work` 作工作量不可數；`a work of art` 是一件藝術作品，`works` 也可指作品集或工廠。
+- `coffee` 作飲料通常不可數；點餐說 `two coffees`，常是在計算兩份咖啡。
 
-快速解題技巧：
-
-1. 看到數字 `two / three / five`，後面可數名詞要用複數。
-2. 單數可數名詞前通常要有 `a / an / the / my` 這類限定詞。
-3. `water / rice / milk / bread` 這類不可數名詞常用 `some`。
+要從意思選形式，不是看到某個名詞就機械刪掉冠詞或複數。[Cambridge：可數與不可數名詞](https://dictionary.cambridge.org/grammar/british-grammar/nouns-countable-and-uncountable)
 
 {% include grammar/countable-uncountable-practice.html %}
 
-### 可數名詞的複數形式
+### 複數：先學規則，再確認字典變體
 
-可數名詞表示兩個以上時，通常要改成複數。這裡要注意名稱：是「名詞的複數形式」，不是「動名詞的複數形式」。動名詞像 `swimming / reading / shopping` 通常是在表示一個活動，不是這裡要加 `-s` 的名詞複數。
+| 類型 | 常見變化 | 例子 |
+| --- | --- | --- |
+| 多數名詞 | 加 -s | desk → desks |
+| 常見 -s／-sh／-ch／-x 等字尾 | 加 -es | box → boxes |
+| 子音字母＋y | y → ies | city → cities |
+| 母音字母＋y | 直接加 -s | key → keys |
+| 部分 -f／-fe 結尾 | 可能變 -ves | knife → knives；但 roof → roofs |
 
-基本概念：
-
-```text
-one book
-一本書
-
-two books
-兩本書
-```
-
-#### 規則複數名詞
-
-| 規則                     | 變化方式         | 單數   | 複數     | 範例          |
-| ------------------------ | ---------------- | ------ | -------- | ------------- |
-| 大多數名詞               | 加 `-s`          | book   | books    | two books     |
-| 字尾是 `s / x / ch / sh` | 加 `-es`         | box    | boxes    | three boxes   |
-| 子音 + `y` 結尾          | 去 `y` 加 `-ies` | city   | cities   | two cities    |
-| 母音 + `y` 結尾          | 加 `-s`          | key    | keys     | three keys    |
-| 字尾是 `f / fe`          | 常改成 `-ves`    | shelf  | shelves  | two shelves   |
-| 字尾是 `o`               | 常加 `-es`       | tomato | tomatoes | some tomatoes |
-| 字尾是 `o` 的常見例外    | 有些只加 `-s`    | photo  | photos   | ten photos    |
-| 字尾是 `f` 的常見例外    | 有些只加 `-s`    | roof   | roofs    | two roofs     |
-
-快速判斷：
-
-1. 看到 `two / three / many / several / a few`，後面通常要用複數名詞。
-2. 不要只加 `s`，先看字尾：`box -> boxes`、`city -> cities`。
-3. 有些字規則不同，遇到常用字要直接記。
-
-#### 規則複數名詞練習
+不是所有相同字尾都採同一規則。例如 `photo → photos`、`potato → potatoes`，需要確認常用詞。以下分組題庫保留不同生活與工作情境。
 
 {% include grammar/plural-noun-rules-practice.html %}
 
-#### 不規則複數名詞
+#### 人物與職場
 
-有些名詞的複數不是加 `-s` 或 `-es`，而是整個字改變，這些叫「不規則複數名詞」。這不是「不規則動詞的複數型」；動詞是依主詞變化，例如 `he works`，名詞才有單數和複數。
-
-考證照或 TOEIC 時，最值得先記的是職場人物、商務文件、資料分析、旅遊交通、身體健康這幾類。
-
-#### 人物與職場常見不規則複數
-
-| 單數   | 複數     | 中文意思 | 範例         | 中文翻譯 |
-| ------ | -------- | -------- | ------------ | -------- |
-| person | people   | 人       | many people  | 很多人   |
-| child  | children | 小孩     | two children | 兩個小孩 |
-| man    | men      | 男士     | three men    | 三位男士 |
-| woman  | women    | 女士     | two women    | 兩位女士 |
-
-這組是最常見的一組。`people` 在商務英文中常用來表示「人們、員工、顧客、參加者」。
-
-#### 人物與職場練習
+先記 `person → people`、`child → children`、`man → men`、`woman → women`。`persons` 在某些正式法律或公告語境也存在，不能一概說成拼字錯誤。
 
 {% include grammar/irregular-plural-people-practice.html %}
 
-#### 商務、資料與分析常見不規則複數
+#### 商務、資料與分析
 
-| 單數      | 複數       | 中文意思   | 範例               | 中文翻譯 |
-| --------- | ---------- | ---------- | ------------------ | -------- |
-| analysis  | analyses   | 分析       | market analyses    | 市場分析 |
-| basis     | bases      | 基礎、依據 | several bases      | 幾個依據 |
-| crisis    | crises     | 危機       | financial crises   | 金融危機 |
-| criterion | criteria   | 標準       | selection criteria | 選擇標準 |
-| datum     | data       | 資料點     | customer data      | 客戶資料 |
-| medium    | media      | 媒介、媒體 | social media       | 社群媒體 |
-| index     | indices    | 指數、索引 | price indices      | 物價指數 |
-| appendix  | appendices | 附錄       | two appendices     | 兩個附錄 |
-
-這組常出現在報告、會議、研究、資料分析與商務新聞中。`data` 現代英文常被當集合名詞使用，但考題仍常要求知道它來自 `datum`。
-
-#### 商務、資料與分析練習
+`criterion → criteria`、`phenomenon → phenomena` 是常見配對；也要看空格前後是否其實需要單數。`indexes／indices`、`appendixes／appendices` 都有合法用法，偏好與領域可能不同。`data` 在不同領域可搭配不同數的一致關係，寫作時應依領域慣例保持一致。
 
 {% include grammar/irregular-plural-business-data-practice.html %}
 
-#### 文件、設備與固定單複數常見字
+#### 固定形式與集合名詞
 
-| 單數/原形    | 複數/常用形式 | 中文意思       | 範例                 | 中文翻譯     |
-| ------------ | ------------- | -------------- | -------------------- | ------------ |
-| aircraft     | aircraft      | 飛機           | two aircraft         | 兩架飛機     |
-| series       | series        | 系列           | two training series  | 兩套訓練系列 |
-| species      | species       | 物種、種類     | several species      | 幾個種類     |
-| means        | means         | 方法、手段     | several means        | 幾種方法     |
-| headquarters | headquarters  | 總部           | company headquarters | 公司總部     |
-| staff        | staff         | 員工、全體職員 | all staff            | 全體員工     |
-
-這組的重點是「單數和複數看起來一樣」或「常以固定形式出現」。TOEIC 很常在公司、交通、訓練與通知情境中看到。
-
-#### 文件、設備與固定形式練習
+`sheep`、`deer` 常見單複數同形；`news` 雖以 s 結尾，通常搭配單數動詞。`staff` 等集合名詞的動詞一致會受英美用法與「整體／成員」觀點影響，不能脫離語境只承認一種答案。
 
 {% include grammar/irregular-plural-same-form-practice.html %}
 
-#### 身體健康與日常常見不規則複數
+#### 身體與日常
 
-| 單數  | 複數  | 中文意思   | 範例        | 中文翻譯            |
-| ----- | ----- | ---------- | ----------- | ------------------- |
-| foot  | feet  | 腳、英尺   | six feet    | 六英尺              |
-| tooth | teeth | 牙齒       | white teeth | 白牙                |
-| mouse | mice  | 老鼠、滑鼠 | two mice    | 兩隻老鼠 / 兩個滑鼠 |
-| goose | geese | 鵝         | two geese   | 兩隻鵝              |
-
-這組在健康、尺寸、辦公設備或日常閱讀中會遇到。`mouse -> mice` 也可以指電腦滑鼠。
-
-#### 身體健康與日常練習
+`tooth → teeth`、`foot → feet`、`mouse → mice` 等需逐字記憶。查字典時也要查看詞義，不要因為某個領域常用一種形式，就把其他字典承認的形式都判錯。
 
 {% include grammar/irregular-plural-daily-practice.html %}
 
-### 量詞 some / any / much / many
+### some／any／much／many／a lot of
 
-量詞用來表示數量。它會和可數、不可數名詞連動。
+| 表達 | 常見搭配 | 例子與提醒 |
+| --- | --- | --- |
+| some | 複數可數或不可數 | some notes、some water |
+| any | 常見於否定、疑問；也可表示任一 | any questions；Choose any seat. |
+| many | 複數可數 | many messages |
+| much | 不可數 | How much time?／We don't have much time. |
+| a lot of | 複數可數或不可數 | a lot of messages／water |
 
-| 量詞 | 用法                                 | 範例                    |
-| ---- | ------------------------------------ | ----------------------- |
-| some | 肯定句中的一些，可接複數或不可數名詞 | some apples, some water |
-| any  | 否定句或疑問句中的一些、任何         | any homework            |
-| many | 很多，接複數可數名詞                 | many books              |
-| much | 很多，接不可數名詞                   | much water              |
-
-快速解題技巧：
-
-1. 複數可數名詞用 `many`。
-2. 不可數名詞用 `much`。
-3. 肯定句常用 `some`；否定句與疑問句常用 `any`。
-4. 問數量時，可數用 `How many`，不可數用 `How much`。
+日常肯定句常用 `a lot of water`，不必為了表達很多就一律選 much。much 在正式或特定結構中仍可用，並非絕對錯誤。提出邀請或請求時也常用 some：`Would you like some tea?`，所以「問句永遠 any」不是完整規則。
 
 {% include grammar/quantifiers-practice.html %}
 
-### 不可數名詞變可數的說法
+### 用單位說清楚數量
 
-有些名詞本身不可數，不能直接說 `one water`、`two breads`、`three information`。如果要數它們，通常要加上「單位量詞」，把不可數名詞包成一個可數單位。
+常見結構是「數字＋可數單位＋of＋內容」：`two bottles of water`、`three pieces of advice`。單位本身要隨數量變複數；內容名詞的形式則依意思判斷。
 
-基本結構是：`數字 + 單位量詞 + of + 不可數名詞`
+#### 飲料與液體
 
-```text
-a bottle of water
-一瓶水
-
-two pieces of advice
-兩則建議
-
-three cups of coffee
-三杯咖啡
-```
-
-#### 飲料與液體常用單位
-
-| 單位量詞    | 中文意思     | 常搭配不可數名詞     | 範例                | 中文翻譯 |
-| ----------- | ------------ | -------------------- | ------------------- | -------- |
-| a bottle of | 一瓶         | water / juice / wine | a bottle of water   | 一瓶水   |
-| a glass of  | 一杯         | water / juice / milk | a glass of milk     | 一杯牛奶 |
-| a cup of    | 一杯         | coffee / tea         | a cup of coffee     | 一杯咖啡 |
-| a can of    | 一罐         | soda / soup          | a can of soda       | 一罐汽水 |
-| a carton of | 一盒、一紙盒 | milk / juice         | a carton of milk    | 一盒牛奶 |
-| a liter of  | 一公升       | water / oil          | two liters of water | 兩公升水 |
-
-#### 飲料與液體單位練習
+`a cup of tea`、`two glasses of juice`、`a bottle of water`。容器大小可能不同，語言中的一杯不等於固定容量。
 
 {% include grammar/unit-quantifiers-drinks-practice.html %}
 
-#### 食物與包裝常用單位
+#### 食物與包裝
 
-| 單位量詞   | 中文意思           | 常搭配不可數名詞       | 範例                | 中文翻譯     |
-| ---------- | ------------------ | ---------------------- | ------------------- | ------------ |
-| a piece of | 一片、一塊、一份   | bread / cake / cheese  | a piece of cake     | 一塊蛋糕     |
-| a slice of | 一片               | bread / cheese / pizza | two slices of bread | 兩片麵包     |
-| a loaf of  | 一條、一條完整麵包 | bread                  | a loaf of bread     | 一條麵包     |
-| a bowl of  | 一碗               | rice / soup            | a bowl of rice      | 一碗飯       |
-| a plate of | 一盤               | rice / pasta / food    | a plate of pasta    | 一盤義大利麵 |
-| a jar of   | 一罐、廣口瓶       | jam / honey            | a jar of jam        | 一罐果醬     |
-| a bag of   | 一袋               | rice / flour / sugar   | a bag of rice       | 一袋米       |
-| a box of   | 一盒               | cereal / chocolate     | a box of cereal     | 一盒麥片     |
-| a pack of  | 一包               | gum / butter           | a pack of gum       | 一包口香糖   |
-
-#### 食物與包裝單位練習
+`a slice of bread`、`a bowl of rice`、`a loaf of bread`。討論麵包品種時可用複數 breads，但一般數切片時使用 slices of bread。
 
 {% include grammar/unit-quantifiers-food-practice.html %}
 
-#### 文件、資訊與辦公常用單位
+#### 文件、資訊與辦公
 
-TOEIC 常出現辦公、會議、通知、資料與設備情境。這一組很重要，因為 `information / advice / equipment / furniture` 都是常見不可數名詞。
-
-| 單位量詞   | 中文意思         | 常搭配不可數名詞                                    | 範例                     | 中文翻譯       |
-| ---------- | ---------------- | --------------------------------------------------- | ------------------------ | -------------- |
-| a piece of | 一則、一項、一件 | information / advice / news / equipment / furniture | a piece of information   | 一項資訊       |
-| a sheet of | 一張             | paper                                               | a sheet of paper         | 一張紙         |
-| a copy of  | 一份             | a report / a document / a contract                  | two copies of the report | 兩份報告       |
-| a file of  | 一份檔案         | data / records                                      | a file of customer data  | 一份客戶資料檔 |
-| a set of   | 一組、一套       | instructions / documents / furniture                | a set of instructions    | 一套說明       |
-| an item of | 一項、一件       | equipment / furniture / clothing                    | an item of equipment     | 一件設備       |
-| a list of  | 一份清單         | names / tasks / items                               | a list of tasks          | 一份任務清單   |
-
-#### 文件、資訊與辦公單位練習
+`a sheet of paper`、`a piece of information`、`two items of equipment`。不是把不可數名詞直接加 s 就能表示件數。
 
 {% include grammar/unit-quantifiers-office-practice.html %}
 
-#### 商務與工作場合常見搭配
+#### 商務與工作搭配
 
-| 不可數名詞  | 常用單位量詞            | 正確說法                  | 不自然或錯誤說法 |
-| ----------- | ----------------------- | ------------------------- | ---------------- |
-| information | a piece of              | a piece of information    | an information   |
-| advice      | a piece of              | two pieces of advice      | two advices      |
-| equipment   | a piece of / an item of | three pieces of equipment | three equipments |
-| furniture   | a piece of / an item of | a piece of furniture      | a furniture      |
-| luggage     | a piece of              | two pieces of luggage     | two luggages     |
-| paper       | a sheet of / a piece of | a sheet of paper          | a paper          |
-| work        | a piece of              | a piece of work           | a work           |
-
-#### 商務與工作場合搭配練習
+`a piece of advice`、`an item on the agenda`、`a piece of feedback` 都需連同搭配記憶；同一個名詞在另一種意思下可能改變可數性。
 
 {% include grammar/unit-quantifiers-business-practice.html %}
 
-快速解題技巧：
+## 指示、存在與位置
 
-1. 如果名詞是不可數，前面不要直接加 `a / an` 或數字。
-2. 要數不可數名詞時，用 `a piece of / a bottle of / a cup of / a sheet of` 這類單位量詞。
-3. 數量變多時，變複數的是單位量詞，不是不可數名詞：`two bottles of water`、`three pieces of advice`。
-4. TOEIC 常考 `information / advice / equipment / furniture / luggage`，這些字通常不可直接加 `s`。
+### this／that／these／those
 
+| 數量 | 較近或當前談論 | 較遠或另有所指 |
+| --- | --- | --- |
+| 單數 | this | that |
+| 複數 | these | those |
 
----
-
-## 指示代名詞 this / that / these / those
-
-指示代名詞用來指出「這個、那個、這些、那些」，要注意距離和單複數。
-
-| 指示代名詞 | 距離 | 單複數 | 範例                  |
-| ---------- | ---- | ------ | --------------------- |
-| this       | 近   | 單數   | This is my book.      |
-| that       | 遠   | 單數   | That is your bag.     |
-| these      | 近   | 複數   | These are my books.   |
-| those      | 遠   | 複數   | Those are your shoes. |
-
-快速解題技巧：
-
-1. 先看距離：近用 `this / these`，遠用 `that / those`。
-2. 再看名詞數量：單數用 `this / that`，複數用 `these / those`。
-3. `this / that` 搭配 `is`；`these / those` 搭配 `are`。
+它們可以單獨用，也可以放名詞前：`This is useful.`、`These notes are useful.`。近遠也可能是談話、時間或心理距離，不只指實際公尺數。
 
 {% include grammar/demonstratives-practice.html %}
 
-## There is / There are
+### There is／There are
 
-`There is / There are` 用來表達「某處有某人或某物」。
+用來引入某地存在的人事物：`There is a printer here.`、`There are two printers here.`。正式基本寫作依後面的名詞選 is／are；`There is some paper.` 中 paper 作不可數材料。
 
-| 後面的名詞 | 用法      | 範例                   |
-| ---------- | --------- | ---------------------- |
-| 單數名詞   | There is  | There is a book.       |
-| 不可數名詞 | There is  | There is some water.   |
-| 複數名詞   | There are | There are three books. |
-
-快速解題技巧：
-
-1. 看 `there is / there are` 後面的名詞。
-2. 單數或不可數用 `is`。
-3. 複數用 `are`。
-4. 問句把 `Is / Are` 放句首：`Is there...?`、`Are there...?`
+There 在此不是那個物品的代名詞。`There is a printer. It is new.` 的第二句才用 it 指那台印表機。
 
 {% include grammar/there-is-are-practice.html %}
 
-## 介系詞
+### 地點介系詞：看關係與觀點
 
-### Be 動詞與常見地點介系詞
-
-Be 動詞也常和地點介系詞片語一起使用，用來說明「某人或某物在哪裡」。句型是：`主詞 + be verb + 地點介系詞片語`。
-
-七種常見地點介系詞：
-
-| Preposition | 中文意思 | 用法說明                 | 範例                 |
-| ----------- | -------- | ------------------------ | -------------------- |
-| in          | 在裡面   | 在某個空間、範圍或容器裡 | `in` the classroom   |
-| on          | 在上面   | 接觸某個表面             | `on` the desk        |
-| under       | 在下面   | 在某物下方               | `under` the chair    |
-| near        | 在附近   | 靠近某地，但不一定緊鄰   | `near` the school    |
-| at          | 在某地點 | 指明確位置或集合點       | `at` the bus stop    |
-| next to     | 在旁邊   | 緊鄰某人或某物           | `next to` the window |
-| behind      | 在後面   | 位於某物後方             | `behind` the door    |
-
-句型結構：
-
-| 句型                          | 範例                        | 中文意思       |
-| ----------------------------- | --------------------------- | -------------- |
-| 主詞 + be 動詞 + in + 地點    | She is in the classroom.    | 她在教室裡。   |
-| 主詞 + be 動詞 + on + 地點    | The book is on the desk.    | 書在桌上。     |
-| 主詞 + be 動詞 + under + 地點 | The cat is under the chair. | 貓在椅子下面。 |
+`The keys are on the table.`、`Mina is at the station.`、`The files are in the folder.` 都需要從描述的關係理解。in 常著眼於範圍內，on 常著眼於表面，at 常把位置看成活動點；不能當作所有地點都能機械套用的唯一公式。
 
 {% include grammar/be-place-prepositions-practice.html %}
 
-### 空間介系詞
+#### 空間圖解與練習
 
-空間介系詞用來說明人、事物或地點的位置。可以先用「短距離、中距離、長距離」來記：
+以下位置圖是概念示意，不是距離量尺。near、far from、beside、behind 等表達由語境與參照物決定，沒有固定的公分或公尺門檻。
 
 {% include grammar/spatial-prepositions-distance.html %}
 
-| 距離感 | 常見介系詞/片語      | 中文意思        | 範例                                |
-| ------ | -------------------- | --------------- | ----------------------------------- |
-| 短     | next to / beside     | 在旁邊          | The bag is `next to` the desk.      |
-|        | between              | 在兩者之間      | The cat is `between` the boxes.     |
-|        | in front of / behind | 在前面 / 在後面 | The car is `in front of` the house. |
-| 中     | near                 | 在附近          | The school is `near` my home.       |
-|        | across from          | 在對面          | The bank is `across from` the park. |
-|        | around               | 在周圍          | There are trees `around` the house. |
-| 長     | far from             | 離很遠          | The station is `far from` here.     |
-|        | away from            | 遠離            | Stay `away from` the road.          |
-|        | from ... to ...      | 從 ... 到 ...   | I walk `from` home `to` school.     |
+`between`、`among` 也不能只用「兩個／三個以上」概括全部用法；先掌握具體參照關係，遇到不同情境再查證。across from 與 opposite 在描述相對位置時可能同樣合理。
 
 {% include grammar/spatial-prepositions-practice.html %}
 
-### 時間介系詞 at / on / in
+### 時間 at／on／in
 
-時間介系詞用來說明事情發生的時間。初學時先記住三個最常見規則：
+| 表達 | 常見範圍 | 例子 |
+| --- | --- | --- |
+| at | 時點與固定搭配 | at nine、at noon、at night |
+| on | 日期、星期、特定一天的時段 | on Tuesday、on Friday morning |
+| in | 月、年、季節、一般時段 | in May、in 2026、in the evening |
 
-| 介系詞 | 用法                             | 範例                              |
-| ------ | -------------------------------- | --------------------------------- |
-| at     | 明確時間點                       | at 7:00                           |
-| on     | 星期幾、特定日期                 | on Monday, on July 10             |
-| in     | 月份、季節、年份、早上/下午/晚上 | in May, in winter, in the morning |
-
-快速解題技巧：
-
-1. 看到幾點，用 `at`。
-2. 看到星期幾或完整日期，用 `on`。
-3. 看到月份、季節或一段較大的時間，用 `in`。
+`next week`、`last night`、`this morning`、`every day` 前通常不再加 at／on／in。英式常見 `at the weekend`，美式常見 `on the weekend／on weekends`，兩者不必互相判錯。
 
 {% include grammar/time-prepositions-practice.html %}
 
-## 一般動詞現在式
+## 現在式、頻率與現在進行式
 
-一般動詞現在式用來表達習慣、事實、每天或常常發生的動作。
+### 一般動詞現在式
 
-| 主詞                     | 動詞形式           | 範例                | 中文意思   |
-| ------------------------ | ------------------ | ------------------- | ---------- |
-| I / You / We / They      | 原形動詞           | I eat breakfast.    | 我吃早餐。 |
-| He / She / It / 單數名詞 | 動詞加 `s` 或 `es` | She eats breakfast. | 她吃早餐。 |
+表達習慣、一般事實或目前狀態：`I cycle to work.`、`Mina works nearby.`、`I know the route.`。第三人稱單數通常變成 -s／-es，也有 `have → has`。
 
-快速解題技巧：
+| 肯定 | 否定 | Yes／No 問句 |
+| --- | --- | --- |
+| I work here. | I don't work here. | Do you work here? |
+| Mina works here. | Mina doesn't work here. | Does Mina work here? |
 
-1. 先看句子是不是在說習慣或事實。
-2. 找主詞。
-3. 主詞是 `he / she / it / 單數名詞`，動詞通常加 `s` 或 `es`。
-4. 主詞是 `I / you / we / they / 複數名詞`，動詞用原形。
+`does／doesn't` 已表達第三人稱單數，主要動詞用原形。不要同時在助動詞與主要動詞上重複加 s。
 
 {% include grammar/simple-present-practice.html %}
 
-### 否定句
-
-一般動詞否定句不用直接在動詞後面加 `not`，而是用 `do not` 或 `does not`。
-
-| 主詞                     | 否定句公式                 | 範例                      |
-| ------------------------ | -------------------------- | ------------------------- |
-| I / You / We / They      | 主詞 + do not + 原形動詞   | I do not drink coffee.    |
-| He / She / It / 單數名詞 | 主詞 + does not + 原形動詞 | She does not play tennis. |
-
-快速解題技巧：
-
-1. 先確認句子是一般動詞，不是 Be 動詞。
-2. 主詞是第三人稱單數，用 `does not`。
-3. 用了 `does not` 以後，主要動詞要改回原形：`does not plays` 是錯的，應該是 `does not play`。
-
 {% include grammar/simple-present-negative-practice.html %}
-
-### Yes/No 問句
-
-一般動詞疑問句要把 `Do` 或 `Does` 放到句首。
-
-| 主詞                     | 問句公式                | 範例                   |
-| ------------------------ | ----------------------- | ---------------------- |
-| I / You / We / They      | Do + 主詞 + 原形動詞?   | Do you like English?   |
-| He / She / It / 單數名詞 | Does + 主詞 + 原形動詞? | Does she like English? |
-
-快速解題技巧：
-
-1. 先確認句子是一般動詞問句。
-2. 主詞是第三人稱單數，用 `Does`。
-3. 用了 `Does` 以後，主要動詞用原形。
 
 {% include grammar/simple-present-question-practice.html %}
 
-### WH 問句與助動詞 Do / Does 問句
+### WH 問句：主詞問句與受詞問句
 
-Wh-問句用來問「具體資訊」，常見開頭有 `what`、`who`、`where`、`when`、`why`、`how`。
+| 想問什麼 | 問句 | 判斷 |
+| --- | --- | --- |
+| Mina 在哪裡工作？ | Where does Mina work? | Mina 仍是主詞，用 does |
+| 誰在這裡工作？ | Who works here? | Who 本身是主詞 |
+| 誰打電話給 Mina？ | Who called Mina? | Who 本身是主詞，用過去式 called |
+| Mina 打給誰？ | Who did Mina call? | Mina 是主詞，用 did＋call |
 
-| Wh-字 | 問什麼       | 範例                     | 中文意思         |
-| ----- | ------------ | ------------------------ | ---------------- |
-| what  | 什麼         | What is this?            | 這是什麼？       |
-| who   | 誰           | Who is she?              | 她是誰？         |
-| where | 哪裡         | Where do you live?       | 你住在哪裡？     |
-| when  | 何時         | When do you study?       | 你何時讀書？     |
-| why   | 為什麼       | Why do you like it?      | 你為什麼喜歡它？ |
-| how   | 如何、怎麼樣 | How do you go to school? | 你怎麼去學校？   |
-
-如果 Wh-問句後面接一般動詞，通常要加助動詞 `do` 或 `does`：
-
-```text
-Where do you live?
-你住在哪裡？
-
-What does she want?
-她想要什麼？
-
-When do they play soccer?
-他們什麼時候踢足球？
-```
-
-`Do` 問句通常回答 yes / no：
-
-```text
-Do you like coffee?
-Yes, I do.
-No, I do not.
-```
-
-`Wh` 引導式問句通常回答具體資訊：
-
-```text
-Where do you live?
-I live in Taipei.
-
-What does he eat?
-He eats rice.
-```
-
-快速比較：
-
-| 問句種類 | 開頭                                  | 回答方式 | 範例               |
-| -------- | ------------------------------------- | -------- | ------------------ |
-| Do 問句  | Do / Does                             | Yes / No | Do you work here?  |
-| Wh-問句  | What / Who / Where / When / Why / How | 具體資訊 | Where do you work? |
+中性的**肯定主詞問句**，在簡單現在／過去式通常不加 do／does／did。否定如 `Who didn't come?` 仍會有 did；為了強調也可能說 `Who did call?`，所以不能寫成「who 後永遠不能有助動詞」。[Cambridge：問句形式](https://dictionary.cambridge.org/grammar/british-grammar/questions)
 
 {% include grammar/wh-do-questions-practice.html %}
 
-## 頻率副詞
+### 頻率副詞
 
-頻率副詞用來表示「多久做一次」。初學時先記住這幾個常見程度：
+always、usually、often、sometimes、rarely、never 描述頻率，不是固定百分比。常見位置是一般動詞前、be 後：`I often walk.`、`She is usually early.`；有助動詞時常放第一個助動詞後，如 `I have never tried it.`。
 
-| 頻率副詞  | 中文意思 | 大約頻率 | 範例                         |
-| --------- | -------- | -------- | ---------------------------- |
-| always    | 總是     | 100%     | I always eat breakfast.      |
-| usually   | 通常     | 約 80%   | She usually walks to school. |
-| often     | 常常     | 約 60%   | We often play basketball.    |
-| sometimes | 有時候   | 約 40%   | He sometimes drinks tea.     |
-| seldom    | 很少     | 約 20%   | They seldom watch TV.        |
-| never     | 從不     | 0%       | I never smoke.               |
-
-頻率副詞最常放在一般動詞前面；如果句子有 be 動詞，頻率副詞通常放在 be 動詞後面。
-
-| 句型            | 位置           | 範例                      |
-| --------------- | -------------- | ------------------------- |
-| 主詞 + 一般動詞 | 放在一般動詞前 | I `usually` get up early. |
-| 主詞 + be 動詞  | 放在 be 動詞後 | She is `often` tired.     |
+`never` 本身已有否定意思，標準基本句型不再加 don't：`I never skip breakfast.`。sometimes 也可放句首或句尾，位置不只一種。
 
 {% include grammar/frequency-adverbs-practice.html %}
 
-## 現在進行式
+### 現在進行式：be＋V-ing
 
-現在進行式用來表達「現在正在做的動作」，句型是：`主詞 + be 動詞 + V-ing`。
+表示正在發生的活動、暫時情況，也可表達已安排的未來：`I am checking a file.`、`We are staying here this week.`、`I am meeting Mina tomorrow.`。today 不是進行式的強制開關，要看句子在談什麼。
 
-| 主詞            | Be 動詞 | 現在進行式範例            | 中文意思         |
-| --------------- | ------- | ------------------------- | ---------------- |
-| I               | am      | I am reading.             | 我正在閱讀。     |
-| He / She / It   | is      | She is cooking.           | 她正在煮飯。     |
-| You / We / They | are     | They are studying.        | 他們正在讀書。   |
-| 單數名詞        | is      | The baby is sleeping.     | 嬰兒正在睡覺。   |
-| 複數名詞        | are     | The students are writing. | 學生們正在寫字。 |
+狀態動詞在其狀態意思下通常不用進行式：`I understand.`、`She owns this shop.`。同一個字換意思可能可以用：`I think it is useful.` 表示想法；`I am thinking about the plan.` 表示正在思考。
 
-常見提示字：
+| 變化 | 例子 | 提醒 |
+| --- | --- | --- |
+| 通常加 -ing | read → reading | 先確認原形 |
+| 常見不發音 -e 字尾去 e | write → writing | see → seeing 不去 e |
+| 常見 -ie → -ying | lie → lying | 不寫 lieing |
+| 符合重讀條件的短母音＋單子音字尾 | run → running、begin → beginning | visit → visiting，不因外觀類似就雙寫 |
 
-- `now`：現在
-- `right now`：此刻
-- `today`：今天這段時間
-- `at the moment`：此刻
-
-快速解題技巧：
-
-1. 先看句子是不是在說「正在做某個動作」。
-2. 如果是動作，找主詞，再選 `am / is / are`。
-3. 動詞要改成 `V-ing`，例如 `read -> reading`、`run -> running`、`write -> writing`。
-4. 如果只是身分、狀態或位置，例如 `He is a teacher.`、`The book is interesting.`、`We are in the classroom.`，用 Be 動詞，不用現在進行式。
-
-### 現在進行式練習題
+雙寫還要考慮重音與字尾；w、x、y 通常不雙寫。英美也有 `travelling／traveling` 等拼字差異，查字典並維持一致即可。
 
 {% include grammar/present-continuous-practice.html %}
 
-### 現在進行式或 Be 動詞：句子選擇題
+### be 句與進行式對照、句型轉換
 
-下面每題請先看中文意思，再判斷例句應該用「現在進行式」還是「Be 動詞」。
+`She is a designer.` 的 a designer 是身分；`She is designing a poster.` 才有 be＋V-ing。否定把 not 加在 be 後，問句移動 be，WH 受詞問句則把疑問詞放前面：
+
+| 類型 | 例句 |
+| --- | --- |
+| 肯定 | Mina is reading a report. |
+| 否定 | Mina isn't reading a report. |
+| Yes／No | Is Mina reading a report? |
+| WH 受詞 | What is Mina reading? |
+| WH 主詞 | Who is reading a report? |
 
 {% include grammar/present-continuous-or-be-practice.html %}
 
-### 現在進行式轉否定句、疑問句、Wh-問句
+## 過去式與過去進行式
 
-現在進行式的核心結構是：`主詞 + am / is / are + V-ing`。
+### 過去式：把事件放在過去的時間框架
 
-只要記住一件事：現在進行式裡的 `am / is / are` 就是負責變化的位置，後面的 `V-ing` 不要改回原形。
+過去式可敘述完成的過去事件、當時狀態或過去習慣：`We moved last year.`、`I knew the answer then.`。不能只用「已經發生」判斷，因為現在完成式也能談過去事件，但關注點不同。
 
-#### 轉成否定句
+| 類型 | 肯定 | 否定 | 問句 |
+| --- | --- | --- | --- |
+| be | She was busy. | She wasn't busy. | Was she busy? |
+| 一般動詞 | She checked it. | She didn't check it. | Did she check it? |
 
-否定句是在 `am / is / are` 後面加 `not`。
-
-| 肯定句             | 否定句                 | 中文意思           |
-| ------------------ | ---------------------- | ------------------ |
-| I am reading.      | I am not reading.      | 我沒有正在閱讀。   |
-| She is cooking.    | She is not cooking.    | 她沒有正在煮飯。   |
-| They are studying. | They are not studying. | 他們沒有正在讀書。 |
-
-常見縮寫：
-
-| 原形    | 縮寫                                       |
-| ------- | ------------------------------------------ |
-| is not  | isn't                                      |
-| are not | aren't                                     |
-| am not  | 通常不縮成 amn't，常寫 I am not 或 I'm not |
-
-快速步驟：
-
-1. 找到 `am / is / are`。
-2. 在後面加 `not`。
-3. 保留 `V-ing`。
-
-```text
-He is running.
-He is not running.
-他沒有正在跑步。
-```
-
-#### 轉成疑問句
-
-Yes / No 疑問句把 `am / is / are` 移到句首。
-
-| 肯定句                       | 疑問句                       | 中文意思             |
-| ---------------------------- | ---------------------------- | -------------------- |
-| You are watching TV.         | Are you watching TV?         | 你正在看電視嗎？     |
-| She is writing an email.     | Is she writing an email?     | 她正在寫電子郵件嗎？ |
-| They are playing basketball. | Are they playing basketball? | 他們正在打籃球嗎？   |
-
-快速步驟：
-
-1. 找到 `am / is / are`。
-2. 把它移到主詞前面。
-3. 保留 `V-ing`。
-4. 句尾加問號。
-
-```text
-The baby is sleeping.
-Is the baby sleeping?
-嬰兒正在睡覺嗎？
-```
-
-#### 轉成 Wh-問句
-
-Wh-問句是在 Yes / No 疑問句前面加 Wh-字，例如 `What`、`Where`、`Who`、`Why`、`When`、`How`。
-
-基本結構是：`Wh-字 + am / is / are + 主詞 + V-ing?`
-
-| 想問的資訊 | Wh-字 | 範例                         | 中文意思                 |
-| ---------- | ----- | ---------------------------- | ------------------------ |
-| 問動作內容 | What  | What are you doing?          | 你正在做什麼？           |
-| 問地點     | Where | Where is he running?         | 他正在哪裡跑步？         |
-| 問人物     | Who   | Who is cooking dinner?       | 誰正在煮晚餐？           |
-| 問原因     | Why   | Why are they studying now?   | 他們為什麼現在正在讀書？ |
-| 問時間     | When  | When are we leaving?         | 我們什麼時候要離開？     |
-| 問方式     | How   | How is she learning English? | 她正在如何學英文？       |
-
-快速步驟：
-
-1. 先決定要問什麼資訊，選 Wh-字。
-2. 接著照疑問句順序：`am / is / are + 主詞 + V-ing`。
-3. 如果 Wh-字本身就是主詞，例如 `Who is cooking?`，後面直接接 `is + V-ing`。
-
-```text
-They are studying English.
-Are they studying English?
-What are they studying?
-他們正在讀什麼？
-```
-
-快速對照：
-
-| 句型    | 公式                    | 範例                 |
-| ------- | ----------------------- | -------------------- |
-| 肯定句  | 主詞 + be + V-ing       | She is cooking.      |
-| 否定句  | 主詞 + be + not + V-ing | She is not cooking.  |
-| 疑問句  | Be + 主詞 + V-ing?      | Is she cooking?      |
-| Wh-問句 | Wh + be + 主詞 + V-ing? | What is she cooking? |
-
-## 過去式
-
-過去式用來表達「已經發生的事」。初學時先分成兩種：Be 動詞過去式，以及一般動詞過去式。
-
-| 現在式   | 過去式              | 用法                         |
-| -------- | ------------------- | ---------------------------- |
-| am / is  | was                 | I / he / she / it / 單數名詞 |
-| are      | were                | you / we / they / 複數名詞   |
-| 一般動詞 | V-ed 或不規則過去式 | 表示過去做過的動作           |
-
-常見過去時間提示字：
-
-- `yesterday`：昨天
-- `last night`：昨晚
-- `last week`：上週
-- `two days ago`：兩天前
-- `this morning`：今天早上已發生的事
-
-快速解題技巧：
-
-1. 先找時間提示字，看到 `yesterday / last / ago`，通常要用過去式。
-2. 如果句子是在說身分、狀態、地點，用 Be 動詞過去式 `was / were`。
-3. 如果句子是在說動作，肯定句直接把一般動詞改成過去式，例如 `play -> played`、`clean -> cleaned`。
-4. 一般動詞的否定句和疑問句用 `did`，後面的主要動詞要改回原形。
-
-| 句型               | 公式                      | 範例                       |
-| ------------------ | ------------------------- | -------------------------- |
-| Be 過去式肯定句    | 主詞 + was / were + 補語  | She was tired.             |
-| 一般動詞過去肯定句 | 主詞 + 過去式動詞         | He cleaned the room.       |
-| 一般動詞過去否定句 | 主詞 + did not + 原形動詞 | He did not clean the room. |
-| 一般動詞過去疑問句 | Did + 主詞 + 原形動詞?    | Did he clean the room?     |
-
-### Be 動詞/一般動詞過去式練習
+was 搭配 I／he／she／it 或單數主詞；were 搭配 you／we／they 或複數主詞。一般動詞用了 did，後面回原形。
 
 {% include grammar/simple-past-practice.html %}
 
-### Be 動詞過去式或 did 過去式：句子選擇題
-
-下面每題請先看中文意思，再判斷例句應該用 `was / were`，還是用一般動詞過去式或 `did`。
-
 {% include grammar/simple-past-be-or-did-practice.html %}
 
-### 一般動詞過去式的轉換說明與規則
+### 規則與不規則過去式
 
-一般動詞過去式用來表示過去已經完成的動作。肯定句中，主要動詞要改成過去式；否定句和疑問句使用 `did` 時，後面的主要動詞要改回原形。
+| 變化 | 例子 | 要注意什麼？ |
+| --- | --- | --- |
+| 通常加 -ed | work → worked | 拼字與發音是兩件事 |
+| -e 字尾加 -d | live → lived | 不再重複 e |
+| 子音＋y 改 -ied | study → studied | play → played |
+| 符合重讀與字尾條件時雙寫 | stop → stopped、prefer → preferred | open → opened、visit → visited |
+| 不規則 | go → went、buy → bought | 不能由 -ed 規則推導 |
+| 不規則但形式不變 | put → put、cut → cut | 形式不變不代表它是規則動詞 |
 
-#### 規則動詞：加 `-ed`
-
-| 規則              | 轉換方式             | 範例             |
-| ----------------- | -------------------- | ---------------- |
-| 大多數動詞        | 直接加 `-ed`         | play -> played   |
-| 字尾是 `e`        | 只加 `-d`            | like -> liked    |
-| 子音 + `y` 結尾   | 去 `y` 加 `-ied`     | study -> studied |
-| 短母音 + 子音字尾 | 重複字尾子音加 `-ed` | stop -> stopped  |
-| 母音 + `y` 結尾   | 直接加 `-ed`         | enjoy -> enjoyed |
-
-```text
-I play basketball every day.
-I played basketball yesterday.
-我昨天打籃球。
-
-She studies English after school.
-She studied English yesterday.
-她昨天讀英文。
-```
-
-#### 不規則動詞：要另外記
-
-有些一般動詞的過去式不是加 `-ed`，例如 `go -> went`、`eat -> ate`、`see -> saw`。這類動詞要直接記它的過去式。
-
-#### 否定句與疑問句：用了 `did` 就用原形
-
-| 句型   | 公式                      | 範例                       |
-| ------ | ------------------------- | -------------------------- |
-| 肯定句 | 主詞 + 過去式動詞         | He cleaned the room.       |
-| 否定句 | 主詞 + did not + 原形動詞 | He did not clean the room. |
-| 疑問句 | Did + 主詞 + 原形動詞?    | Did he clean the room?     |
-
-快速解題技巧：
-
-1. 先找時間提示字，例如 `yesterday / last night / ago`。
-2. 肯定句把一般動詞改成過去式。
-3. 否定句與疑問句看到 `did`，後面主要動詞用原形。
-4. 規則動詞照規則加 `-ed`；不規則動詞要查表或背起來。
-
-#### 一般動詞過去式轉換練習
+末尾是「子音—母音—子音」的外觀仍不足以保證雙寫；多音節需注意末音節是否重讀，且 w／x／y 等通常不雙寫。不要由 `stop` 的規則推成 `visit → visitted`。
 
 {% include grammar/simple-past-verb-conversion-practice.html %}
 
-### 不規則動詞過去式
+### 不規則動詞分組練習
 
-有些動詞的過去式不是加 `-ed`，而是整個字改變，這些叫不規則動詞。
+每組先確認意思，再把「原形／過去式／過去分詞」連在一起記。下面先練過去式；後面的完成式與被動會使用過去分詞，例如 `write／wrote／written`。
 
-先不要一次背完整張表。比較好的方式是「一組一組記」，每次先熟悉 6 到 8 個，再用例句確認意思。
+#### 日常動作
 
-#### 第 1 組：生活中最常用的動作
-
-| 原形  | 過去式 | 中文意思   | 範例                    | 中文翻譯         |
-| ----- | ------ | ---------- | ----------------------- | ---------------- |
-| go    | went   | 去         | I went to school.       | 我去學校。       |
-| come  | came   | 來、回來   | We came home.           | 我們回到家。     |
-| eat   | ate    | 吃         | She ate breakfast.      | 她吃了早餐。     |
-| drink | drank  | 喝         | My father drank coffee. | 我爸爸喝了咖啡。 |
-| have  | had    | 有、吃、喝 | She had a cold.         | 她感冒了。       |
-| get   | got    | 得到、起床 | I got up early.         | 我很早起床。     |
-| take  | took   | 拿、搭乘   | We took a bus.          | 我們搭了公車。   |
-| buy   | bought | 買         | He bought a bag.        | 他買了一個包包。 |
-
-觀察重點：這一組都是日常生活很常用的動詞，建議先用「昨天做了什麼」來造句，例如 `I went...`、`I ate...`、`I bought...`。
-
-#### 第 1 組練習
+go → went、eat → ate、drink → drank、take → took。先造一個有明確過去語境的句子，再換主詞練習。
 
 {% include grammar/irregular-past-group-1-practice.html %}
 
-#### 第 2 組：說話、學習與表達
+#### 說話、學習與表達
 
-| 原形  | 過去式  | 中文意思 | 範例                 | 中文翻譯         |
-| ----- | ------- | -------- | -------------------- | ---------------- |
-| do    | did     | 做       | I did my homework.   | 我做了我的作業。 |
-| say   | said    | 說       | They said hello.     | 他們說哈囉。     |
-| tell  | told    | 告訴     | She told a story.    | 她說了一個故事。 |
-| speak | spoke   | 說、講   | We spoke English.    | 我們說英文。     |
-| write | wrote   | 寫       | I wrote a letter.    | 我寫了一封信。   |
-| read  | read    | 讀       | He read a book.      | 他讀了一本書。   |
-| teach | taught  | 教       | He taught math.      | 他教數學。       |
-| think | thought | 想、認為 | He thought about it. | 他想了那件事。   |
-
-觀察重點：`read` 的過去式拼法不變，但發音會變；`say -> said`、`tell -> told`、`speak -> spoke` 都是很常出現在對話題的動詞。
-
-#### 第 2 組練習
+say → said、tell → told、write → wrote、teach → taught。不要把過去式 wrote 當作完成式所需的 written。
 
 {% include grammar/irregular-past-group-2-practice.html %}
 
-#### 第 3 組：移動、身體動作與狀態
+#### 移動與狀態變化
 
-| 原形  | 過去式 | 中文意思 | 範例                   | 中文翻譯         |
-| ----- | ------ | -------- | ---------------------- | ---------------- |
-| run   | ran    | 跑       | We ran in the park.    | 我們在公園跑步。 |
-| swim  | swam   | 游泳     | They swam yesterday.   | 他們昨天游泳。   |
-| sing  | sang   | 唱       | She sang a song.       | 她唱了一首歌。   |
-| sit   | sat    | 坐       | I sat near the window. | 我坐在窗戶旁邊。 |
-| stand | stood  | 站       | He stood by the door.  | 他站在門旁邊。   |
-| sleep | slept  | 睡覺     | The baby slept well.   | 嬰兒睡得很好。   |
-| feel  | felt   | 感覺     | I felt tired.          | 我覺得累。       |
-
-觀察重點：`run -> ran`、`swim -> swam`、`sing -> sang` 可以放在一起記，因為母音都有明顯變化。
-
-#### 第 3 組練習
+come → came、leave → left、stand → stood、feel → felt。state 也可以由一般動詞表達，並非都改成 was／were。
 
 {% include grammar/irregular-past-group-3-practice.html %}
 
-#### 第 4 組：常見事件與結果
+#### 事件與結果
 
-| 原形  | 過去式  | 中文意思   | 範例                 | 中文翻譯             |
-| ----- | ------- | ---------- | -------------------- | -------------------- |
-| see   | saw     | 看見、觀看 | They saw a movie.    | 他們看了一部電影。   |
-| find  | found   | 找到       | She found her keys.  | 她找到了她的鑰匙。   |
-| make  | made    | 製作       | He made a cake.      | 他做了一個蛋糕。     |
-| give  | gave    | 給         | They gave me a gift. | 他們給了我一份禮物。 |
-| bring | brought | 帶來       | She brought lunch.   | 她帶了午餐。         |
-| catch | caught  | 接住、抓到 | I caught the ball.   | 我接住了球。         |
-| break | broke   | 打破       | He broke the cup.    | 他打破了杯子。       |
-
-觀察重點：`bring -> brought` 和 `catch -> caught` 都有 `-ought / -aught` 的拼法，可以放在一起比較。
-
-#### 第 4 組練習
+find → found、see → saw、lose → lost、make → made。敘事時依實際先後與語境選時態，不只尋找 yesterday。
 
 {% include grammar/irregular-past-group-4-practice.html %}
 
-#### 第 5 組：容易混淆或過去式不變
+#### 容易混淆與形式不變
 
-| 原形  | 過去式 | 中文意思 | 範例                   | 中文翻譯         |
-| ----- | ------ | -------- | ---------------------- | ---------------- |
-| meet  | met    | 遇見     | We met our teacher.    | 我們遇見了老師。 |
-| leave | left   | 離開     | They left at seven.    | 他們七點離開。   |
-| lose  | lost   | 遺失     | She lost her phone.    | 她弄丟了手機。   |
-| pay   | paid   | 付款     | I paid for the ticket. | 我付了票錢。     |
-| put   | put    | 放       | He put it on the desk. | 他把它放在桌上。 |
-| cut   | cut    | 切、剪   | She cut the paper.     | 她剪了紙。       |
-
-觀察重點：`put -> put`、`cut -> cut` 過去式拼法完全不變。看到過去時間時，還是要知道它們已經是在說過去。
-
-#### 第 5 組練習
+put、cut 的過去式拼法不變；read 的過去式拼法也相同，但發音和原形不同。需要結合整句時間關係與音訊辨認，不能只看外觀。
 
 {% include grammar/irregular-past-group-5-practice.html %}
 
-#### 記憶練習方式
+### 過去式否定與疑問句
 
-```text
-go -> went
-I went to school yesterday.
-我昨天去學校。
-
-eat -> ate
-She ate breakfast this morning.
-她今天早上吃了早餐。
-```
-
-練習時不要只背 `go -> went`，要連同一個短句一起記。這樣看到句子時，比較容易判斷動詞是不是應該用過去式。
-
-快速解題技巧：
-
-1. 看到過去時間，例如 `yesterday / last night / this morning`，先判斷要不要用過去式。
-2. 如果動詞是不規則動詞，不要加 `-ed`。
-3. 肯定句用過去式；否定句與疑問句有 `did` 時，後面動詞要改回原形。
-
-### 一般動詞過去式否定句與疑問句
-
-一般動詞過去式的否定句與疑問句都會用到 `did`。重點是：用了 `did` 以後，主要動詞要改回原形。
-
-| 句型    | 公式                        | 範例                     |
-| ------- | --------------------------- | ------------------------ |
-| 否定句  | 主詞 + did not + 原形動詞   | I did not eat breakfast. |
-| 疑問句  | Did + 主詞 + 原形動詞?      | Did you eat breakfast?   |
-| Wh-問句 | Wh + did + 主詞 + 原形動詞? | What did you eat?        |
-
-#### 一般動詞過去式否定句練習
+`We went home.` → `We didn't go home.` → `Did we go home?`。didn't 後不能繼續用 went；也不在 was／were 前再加 did。
 
 {% include grammar/simple-past-negative-sentences-practice.html %}
 
-#### 一般動詞過去式疑問句練習
-
 {% include grammar/simple-past-question-sentences-practice.html %}
 
-### 過去進行式
+### 過去進行式：was／were＋V-ing
 
-過去進行式用來表達「過去某個時間正在做的動作」，句型是：`主詞 + was / were + V-ing`。
+表示在某個過去時點正在進行的活動，常作敘事背景：`At eight yesterday, I was reviewing the notes.`。搭配另一事件時：`I was cooking when the phone rang.`，cooking 是背景中的活動，rang 是當時發生的事件。
 
-| 主詞                         | Be 動詞過去式 | 過去進行式範例      | 中文意思           |
-| ---------------------------- | ------------- | ------------------- | ------------------ |
-| I / He / She / It / 單數名詞 | was           | She was cooking.    | 她那時正在煮飯。   |
-| You / We / They / 複數名詞   | were          | They were studying. | 他們那時正在讀書。 |
+| 目的 | 例句 |
+| --- | --- |
+| 否定 | I wasn't sleeping at that time. |
+| Yes／No 問句 | Were you working when I called? |
+| WH 受詞問句 | What were you reading? |
+| 同時進行的背景 | While I was cooking, Mina was setting the table. |
 
-常見提示：
-
-- `at 8 p.m.`：在晚上八點
-- `at that time`：在那個時候
-- `then`：那時
-- `when + 過去式句子`：當某事發生時
-
-快速解題技巧：
-
-1. 看到過去某個時間點，例如 `at 8 p.m.` 或 `at that time`，先考慮過去進行式。
-2. 找主詞決定用 `was` 還是 `were`。
-3. 主要動詞保持 `V-ing`。
-4. 如果只是說過去完成的一個動作，用簡單過去式；如果強調那時正在做，用過去進行式。
-
-#### 過去進行式轉否定句、疑問句、Wh-問句
-
-過去進行式的核心結構是：`主詞 + was / were + V-ing`。
-
-#### 轉成否定句
-
-否定句是在 `was / were` 後面加 `not`。
-
-| 肯定句              | 否定句                  | 中文意思               |
-| ------------------- | ----------------------- | ---------------------- |
-| I was reading.      | I was not reading.      | 我那時沒有正在閱讀。   |
-| She was cooking.    | She was not cooking.    | 她那時沒有正在煮飯。   |
-| They were studying. | They were not studying. | 他們那時沒有正在讀書。 |
-
-常見縮寫：
-
-| 原形     | 縮寫    |
-| -------- | ------- |
-| was not  | wasn't  |
-| were not | weren't |
-
-#### 轉成疑問句
-
-Yes / No 疑問句把 `was / were` 移到句首。
-
-| 肯定句                    | 疑問句                    | 中文意思                 |
-| ------------------------- | ------------------------- | ------------------------ |
-| You were watching TV.     | Were you watching TV?     | 你那時正在看電視嗎？     |
-| She was writing an email. | Was she writing an email? | 她那時正在寫電子郵件嗎？ |
-| They were playing soccer. | Were they playing soccer? | 他們那時正在踢足球嗎？   |
-
-#### 轉成 Wh-問句
-
-Wh-問句是在疑問句前面加 Wh-字，基本結構是：`Wh-字 + was / were + 主詞 + V-ing?`
-
-| 想問的資訊 | Wh-字 | 範例                          | 中文意思                 |
-| ---------- | ----- | ----------------------------- | ------------------------ |
-| 問動作內容 | What  | What were you doing?          | 你那時正在做什麼？       |
-| 問地點     | Where | Where was he running?         | 他那時正在哪裡跑步？     |
-| 問人物     | Who   | Who was cooking dinner?       | 誰那時正在煮晚餐？       |
-| 問原因     | Why   | Why were they studying then?  | 他們那時為什麼正在讀書？ |
-| 問時間     | When  | When were we leaving?         | 我們那時什麼時候要離開？ |
-| 問方式     | How   | How was she learning English? | 她那時正在如何學英文？   |
-
-快速對照：
-
-| 句型    | 公式                            | 範例                  |
-| ------- | ------------------------------- | --------------------- |
-| 肯定句  | 主詞 + was / were + V-ing       | She was cooking.      |
-| 否定句  | 主詞 + was / were + not + V-ing | She was not cooking.  |
-| 疑問句  | Was / Were + 主詞 + V-ing?      | Was she cooking?      |
-| Wh-問句 | Wh + was / were + 主詞 + V-ing? | What was she cooking? |
-
-#### 過去進行式練習題
+when 不只搭過去式，while 也不是看到就必選進行式；要先確定敘事中的時間與事件關係。[British Council：過去式與過去進行式](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/past-continuous-past-simple)
 
 {% include grammar/past-continuous-practice.html %}
 
-## 未來式 will / be going to
+## 未來表達、情態助動詞與命令句
 
-未來式用來表達之後會發生的事。初學時先學兩種：
+### will 與 be going to
 
-| 句型                   | 用法                             | 範例                         |
-| ---------------------- | -------------------------------- | ---------------------------- |
-| will + 原形動詞        | 表示未來、臨時決定、一般預測     | I will study tonight.        |
-| be going to + 原形動詞 | 表示計畫、打算、看得到跡象的預測 | She is going to cook dinner. |
+| 用法 | 例句 | 關注點 |
+| --- | --- | --- |
+| 臨時決定、承諾等 | I'll answer the phone. | 此刻作決定或表示意願 |
+| 原有意圖或計畫 | We are going to repaint the room. | 已有打算 |
+| 預測 | I think it will be useful. | 說話者的預測 |
+| 依目前跡象預測 | Look at that glass! It is going to fall. | 可觀察的跡象 |
 
-`will` 和 `be going to` 都可以表示未來，但語氣不太一樣：
+這些是常見差別，不是每個情境只能用其中一種。已安排的活動還可用現在進行式，時間表常用現在簡單式：`The train leaves at seven.`。[British Council：談論未來](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-future)
 
-| 情況           | 常用句型    | 範例                                     |
-| -------------- | ----------- | ---------------------------------------- |
-| 現在才決定     | will        | I forgot my bag. I will go back now.     |
-| 已經有計畫     | be going to | We are going to watch a movie.           |
-| 根據跡象做預測 | be going to | Look at the clouds. It is going to rain. |
-| 一般未來預測   | will        | I think he will win.                     |
-
-### 否定句 will not 、be not going to
-
-未來式的否定句是在 `will` 後面加 `not`，或是在 `be going to` 的 `be` 後面加 `not`。
-
-| 句型                                | 用法               | 範例                                  |
-| ----------------------------------- | ------------------ | ------------------------------------- |
-| 主詞 + will not + 原形動詞          | 表示未來不會做某事 | He will not be late tomorrow.         |
-| 主詞 + be + not going to + 原形動詞 | 表示不打算做某事   | She is not going to join the meeting. |
-
-`will not` 常縮寫成 `won't`，意思一樣。例如：`He won't be late tomorrow.`
-
-### Yes/No 問句 Will...? / Be going to...?
-
-Yes/No 問句是可以用 Yes 或 No 回答的問句。未來式問句要把 `Will` 或 `am / is / are` 進行倒裝放到句首。
-
-| 句型                                    | 範例                                 | 簡短回答                           |
-| --------------------------------------- | ------------------------------------ | ---------------------------------- |
-| Will + 主詞 + 原形動詞?                 | Will you call me later?              | Yes, I will. / No, I will not.     |
-| Am/Is/Are + 主詞 + going to + 原形動詞? | Are they going to travel next month? | Yes, they are. / No, they are not. |
-
-注意：`will` 後面的動詞一樣用原形；`be going to` 問句中的 `be` 要配合主詞使用 `am / is / are`。
-
-### WH 問句 What / Where / When / Why / How
-
-未來式也可以做 WH 問句，用來詢問未來的動作、地點、時間、原因或方式。WH 問句不能只用 Yes 或 No 回答，要回答具體資訊。
-
-| 問句類型 | 句型                                             | 範例                          |
-| -------- | ------------------------------------------------ | ----------------------------- |
-| will     | WH + will + 主詞 + 原形動詞?                     | What will you do tomorrow?    |
-| going to | WH + am / is / are + 主詞 + going to + 原形動詞? | Where are they going to stay? |
-
-常見 WH 問詞：
-
-| 問詞  | 用法   | 範例                            |
-| ----- | ------ | ------------------------------- |
-| What  | 問事情 | What will you do tomorrow?      |
-| Where | 問地點 | Where are they going to stay?   |
-| When  | 問時間 | When are we going to start?     |
-| Why   | 問原因 | Why will she leave early?       |
-| How   | 問方式 | How are you going to get there? |
-
-注意：如果 WH 問詞本身就是主詞，常見句型是 `Who + will + 原形動詞?`，例如：`Who will help us after class?`
-
-快速解題技巧：
-
-1. 看到 `tomorrow / tonight / next week / later`，常是未來式。
-2. `will` 後面接原形動詞。
-3. `be going to` 的 `be` 要看主詞變成 `am / is / are`。
-4. 問句可用 `Will + 主詞 + 原形動詞?` 或 `Be + 主詞 + going to + 原形動詞?`
-5. 否定句用 `will not + 原形動詞` 或 `am / is / are not going to + 原形動詞`。
-6. 看到「現在才決定」常用 `will`；看到「已經計畫好」或「看得到跡象」常用 `be going to`。
-7. WH 問句要先看問詞，再判斷後面是 `will` 還是 `be going to`。
+否定：`will not／won't＋原形`、`am／is／are not going to＋原形`。問句：`Will you join us?`、`Are you going to join us?`；WH 問句如 `When will you arrive?`、`Who will help?`。
 
 {% include grammar/future-practice.html %}
 
-## 情態助動詞 can / should / must
+### can／should／must／have to
 
-情態助動詞放在主要動詞前面，後面一律接原形動詞。
+| 表達 | 常見意思 | 例句 |
+| --- | --- | --- |
+| can | 能力、許可或請求 | Can you help me? |
+| should | 建議 | You should save a copy. |
+| must／have to | 義務或必要 | We must wear badges.／We have to register. |
+| mustn't | 禁止 | You mustn't share this password. |
+| don't have to | 不必，但可以做 | You don't have to print it. |
 
-| 情態助動詞 | 中文意思 | 範例                         |
-| ---------- | -------- | ---------------------------- |
-| can        | 可以、會 | I can swim.                  |
-| should     | 應該     | You should rest.             |
-| must       | 必須     | Students must wear uniforms. |
-
-快速解題技巧：
-
-1. `can / should / must` 後面直接接原形動詞。
-2. 不要因為主詞是 `he / she / it` 就加 `s`：`She can swims` 是錯的。
-3. 否定句在情態助動詞後面加 `not`。
-4. 問句把情態助動詞放句首。
+`mustn't` 和 `don't have to` 的意思不同。must 還可表示推斷，如 `That must be Mina's bag.`，不是所有 must 都是在下命令。can、should、must 後接原形，不加 to，也不因第三人稱單數變成 `can swims`；have to 的形式則會變，如 `She has to leave.`。[British Council：許可與義務](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation)
 
 {% include grammar/modals-practice.html %}
 
-## 命令句與 Don't 命令句
+### 命令句與 Let's
 
-命令句用來請別人做事，通常直接用原形動詞開頭。否定命令句用 `Don't + 原形動詞`。
-
-| 句型       | 公式                    | 範例                 |
-| ---------- | ----------------------- | -------------------- |
-| 肯定命令句 | 原形動詞 + ...          | Open the door.       |
-| 禮貌命令句 | Please + 原形動詞 + ... | Please sit down.     |
-| 否定命令句 | Don't + 原形動詞 + ...  | Don't run.           |
-| Let's 句型 | Let's + 原形動詞 + ...  | Let's study English. |
-
-快速解題技巧：
-
-1. 命令句不需要主詞 `you`。
-2. 動詞用原形。
-3. 否定命令句用 `Don't` 放句首。
-4. `Let's` 後面也接原形動詞。
+`Please open the file.`、`Don't close it yet.` 常省略主詞 you，但不是所有情境都不能出現主詞；例如帶強調的命令有其他形式。初學先掌握原形開頭、`Don't＋原形`，以及 `Let's＋原形` 表示提議一起做。
 
 {% include grammar/imperatives-practice.html %}
 
-## 比較級與最高級
+## 比較、連接與句子關係
 
-比較級用來比較兩個人事物，最高級用來表示一群裡面最突出的。
+### 比較級與最高級
 
-| 類型         | 公式                | 範例                     |
-| ------------ | ------------------- | ------------------------ |
-| 比較級       | 形容詞比較級 + than | Tom is taller than Ben.  |
-| 最高級       | the + 形容詞最高級  | She is the best student. |
-| 多音節比較級 | more + 形容詞       | more difficult           |
-| 多音節最高級 | the most + 形容詞   | the most interesting     |
+| 類型 | 比較級 | 最高級 |
+| --- | --- | --- |
+| 常見短形容詞 | small → smaller | smallest |
+| 子音＋y | happy → happier | happiest |
+| 符合短母音與字尾條件 | big → bigger | biggest |
+| 多數較長形容詞 | more useful | most useful |
+| 不規則 | good → better；bad → worse | best；worst |
 
-快速解題技巧：
+兩音節形容詞有不同慣例，有些可用兩種形式，例如 politer／more polite；不要只按字母長短決定。一般比較說 `better than`，不寫 `more better`；最高級也不是見到 the 就一定成立。[British Council：比較級與最高級](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adjectives)
 
-1. 看到 `than`，通常用比較級。
-2. 看到 `the` 加上一群範圍，例如 `in the class`，常用最高級。
-3. 短形容詞常加 `-er / -est`；長形容詞常用 `more / most`。
+`This route is as fast as that one.` 表示同樣快；`less expensive` 表示較不貴。比較的對象與範圍要說清楚，不能只找 than 或 the 猜答案。
 
 {% include grammar/comparatives-superlatives-practice.html %}
 
-## 連接詞 and / but / because / so
+### and／but／because／so
 
-連接詞可以把兩個想法連在一起，讓句子更完整。
+`and` 連接並列內容，`but` 表示轉折，`because` 引入原因，`so` 連接結果。比較：
 
-| 連接詞  | 中文意思 | 用法               |
-| ------- | -------- | ------------------ |
-| and     | 和、而且 | 連接相同方向的資訊 |
-| but     | 但是     | 表示轉折           |
-| because | 因為     | 說明原因           |
-| so      | 所以     | 說明結果           |
+- `We stayed inside because it was raining.`：先結果，後原因。
+- `It was raining, so we stayed inside.`：先原因，後結果。
+- `Although it was raining, we went out.`：讓步，不是原因。
 
-快速解題技巧：
-
-1. 兩個資訊都成立、方向一致，用 `and`。
-2. 前後意思相反或轉折，用 `but`。
-3. 後面說原因，用 `because`。
-4. 後面說結果，用 `so`。
+基本正式寫作避免在同一組關係中寫 `Because ..., so ...` 或 `Although ..., but ...`；選一套清楚的連接方式。連接詞後需要什麼成分也不同，`because＋子句` 與 `because of＋名詞片語` 不能直接互換。
 
 {% include grammar/conjunctions-practice.html %}
 
-## 動名詞與不定詞
+## 動名詞與不定詞：先記搭配，再看意思
 
-動名詞和不定詞都可以表示「做某件事」，但形式不同。
+### 基礎：V-ing、to＋原形與原形
 
-- 動名詞：`V-ing`，例如 `reading / swimming / studying`
-- 不定詞：`to + 原形動詞`，例如 `to read / to swim / to study`
+| 用法 | 例句 | 判斷 |
+| --- | --- | --- |
+| V-ing 當主詞 | Reading helps me relax. | 整個活動作主詞 |
+| 特定動詞後用 V-ing | We enjoy cooking. | 記 enjoy doing 的搭配 |
+| 介系詞後接動詞時通常用 V-ing | She is interested in drawing. | in 是介系詞 |
+| 特定動詞後用 to-infinitive | They decided to leave. | 記 decide to do 的搭配 |
+| 表示目的 | I called to confirm the date. | 為了確認 |
+| 情態助動詞後用原形 | We can wait. | 不加 to |
 
-初學者需要先認得最常見的搭配，因為日常英文和 TOEIC 題目很常出現 `want to...`、`need to...`、`enjoy -ing`、`be interested in -ing`。
+常見 `enjoy／finish／avoid／practice＋V-ing`；`want／plan／hope／decide＋to＋原形`。這是動詞搭配，不是「所有動詞後都接 to」或「所有 -ing 都是進行式」。
 
-### 動名詞：V-ing 當名詞用
-
-動名詞看起來像現在進行式的 `V-ing`，但它在句子裡是「一件事情」或「一個活動」。
-
-| 用法         | 公式                           | 範例                    | 中文意思     |
-| ------------ | ------------------------------ | ----------------------- | ------------ |
-| 當主詞       | V-ing + 動詞                   | Reading is useful.      | 閱讀很有用。 |
-| 放在動詞後   | enjoy / finish / avoid + V-ing | She enjoys cooking.     | 她喜歡煮飯。 |
-| 放在介系詞後 | in / at / for / about + V-ing  | He is good at speaking. | 他擅長說話。 |
-
-常見接動名詞的字：
-
-```text
-enjoy doing
-finish doing
-avoid doing
-practice doing
-be good at doing
-be interested in doing
-```
-
-### 不定詞：to + 原形動詞
-
-不定詞常用來表示「想要做、需要做、計畫做、為了做」。
-
-| 用法     | 公式               | 範例                            | 中文意思                 |
-| -------- | ------------------ | ------------------------------- | ------------------------ |
-| 表示想要 | want to + 原形動詞 | I want to learn English.        | 我想學英文。             |
-| 表示需要 | need to + 原形動詞 | We need to leave now.           | 我們現在需要離開。       |
-| 表示計畫 | plan to + 原形動詞 | They plan to visit Taipei.      | 他們計畫拜訪台北。       |
-| 表示目的 | to + 原形動詞      | She called to confirm the time. | 她打電話是為了確認時間。 |
-
-常見接不定詞的字：
-
-```text
-want to do
-need to do
-plan to do
-hope to do
-decide to do
-would like to do
-```
-
-快速解題技巧：
-
-1. 看到 `to` 後面通常接原形動詞：`to study`，不是 `to studying`。
-2. 看到介系詞後面常接 `V-ing`：`interested in learning`，不是 `interested in learn`。
-3. `enjoy / finish / avoid / practice` 後面常接 `V-ing`。
-4. `want / need / plan / hope / decide / would like` 後面常接 `to + 原形動詞`。
-
-### 動名詞與不定詞練習
+`to` 也可以是介系詞：`I look forward to meeting you.`、`I am used to working here.`。比較 `I used to work here.` 表示過去習慣，後面是原形；句子外觀接近，結構與意思不同。[Cambridge：不定詞及介系詞後的形式](https://dictionary.cambridge.org/grammar/british-grammar/infinitives-with-and-without-to)
 
 {% include grammar/gerund-infinitive-practice.html %}
 
-## 腳註
+### 中級延伸：同一動詞換形式，意思可能改變
 
-[^1]: 快速對照表：
+| 搭配 | 意思 | 對照 |
+| --- | --- | --- |
+| stop doing | 停止原本的活動 | He stopped checking his phone. |
+| stop to do | 停下另一件事，為了做這件事 | He stopped to check his phone. |
+| remember doing | 記得曾做過 | I remember locking the door. |
+| remember to do | 記得要去做 | Remember to lock the door. |
+| try doing | 試用某種方法 | Try restarting the app. |
+| try to do | 努力嘗試達成 | I tried to restart it, but it froze. |
 
-    | 主格 | 受格 | 所有格 | 所有格代名詞 | 反身代名詞 |
-    | ---- | ---- | ------ | ------------ | ---------- |
-    | I    | me   | my     | mine         | myself     |
-    | you  | you  | your   | yours        | yourself   |
-    | he   | him  | his    | his          | himself    |
-    | she  | her  | her    | hers         | herself    |
-    | it   | it   | its    | its          | itself     |
-    | we   | us   | our    | ours         | ourselves  |
-    | you  | you  | your   | yours        | yourselves |
-    | they | them | their  | theirs       | themselves |
+不能只靠中文的「停止／記得／嘗試」選形式，要分清楚談的是原活動、目的、回憶，還是待辦事項。[British Council：形式改變與意思](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/verbs-followed-ing-or-infinitive-change-meaning)
 
-    返回
+{% include grammar/intermediate-gerund-meaning-practice.html %}
+
+## 中級文法學習路線
+
+這裡接續前面的單句與動詞搭配；以下各主題都有說明與練習，原先獨立中級文章的學習路線已整合至本篇。條件句與假設放在同章比較，動名詞延伸則和基礎放在一起，避免重複背兩套規則。
+
+| 主題 | 本篇位置 | 學會後能做什麼？ |
+| --- | --- | --- |
+| 現在完成式 | [完成式與過去式](#完成式與過去式) | 連結過去與現在 |
+| 現在完成式 vs 過去式 | [時間框架對照](#完成式與過去式) | 分清已結束時間與目前累計 |
+| 過去完成式 | [過去的先後](#過去完成式過去的先後) | 解釋某個過去時點之前的情況 |
+| 被動語態 | [被動語態](#被動語態改變句子焦點) | 把焦點放在動作承受者 |
+| 動名詞與不定詞延伸 | [動詞搭配與意思](#動名詞與不定詞先記搭配再看意思) | 區別 stop／remember／try |
+| 關係子句 | [子句](#子句修飾名詞表達內容與嵌入問題) | 補充人事物資訊 |
+| 名詞子句 | [子句](#子句修飾名詞表達內容與嵌入問題) | 將一件事情當句子成分 |
+| 間接問句 | [子句](#子句修飾名詞表達內容與嵌入問題) | 禮貌詢問而不重複倒裝 |
+| 條件句 | [條件與假設](#條件句與假設語氣一起比較) | 表達規則與可能結果 |
+| 假設語氣入門 | [條件與假設](#條件句與假設語氣一起比較) | 談假想與過去遺憾 |
+| 分詞形容詞 | [分詞形容詞](#分詞形容詞描述感受與引起感受的特質) | 區分 bored／boring |
+| 多詞動詞 | [多詞動詞](#多詞動詞意思與受詞位置) | 正確放置 turn it off 等受詞 |
+
+## 完成式與過去式
+
+### 現在完成式：have／has＋過去分詞
+
+現在完成式把過去的事件或狀態連到現在。常見用途包括截至目前的經驗、目前的結果、仍持續的狀態：
+
+| 目的 | 例句 | 意思 |
+| --- | --- | --- |
+| 經驗 | Mina has visited Singapore twice. | 截至目前有兩次經驗 |
+| 目前結果 | I have misplaced my ticket. | 現在找不到票 |
+| 持續到現在 | We have known each other for years. | 現在仍認識 |
+| 未結束期間的累計 | We have received five orders so far this week. | 這週尚未結束，目前累計五筆 |
+
+have 搭配 I／you／we／they，has 搭配第三人稱單數；不是主詞複數就把過去分詞也加 s。`for` 常接持續長度，`since` 常接起點：`for three years`、`since 2023`。
+
+否定：`I haven't finished.`；問句：`Has Mina finished?`。`been` 與 `gone` 也有差別：`She has been to Kyoto.` 常談去過的經驗；`She has gone to Kyoto.` 通常表示去了、目前未回到說話者所在處。[British Council：現在完成式](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect)
+
+{% include grammar/intermediate-present-perfect-practice.html %}
+
+### 現在完成式與過去式：比較的是時間框架
+
+| 過去式 | 現在完成式 | 差別 |
+| --- | --- | --- |
+| I sent it yesterday. | I have sent it. | 明確已結束時間 vs 現在已完成的結果 |
+| We worked there for two years. | We have worked here for two years. | 過去一段工作 vs 延續到現在 |
+| Did you visit the museum on Saturday? | Have you ever visited that museum? | 某次已結束的活動 vs 截至目前的經驗 |
+
+```mermaid
+flowchart TD
+    A[談過去事件] --> B{放在已結束的時間框架？}
+    B -->|是| C[過去式：yesterday／last year]
+    B -->|否| D{連到現在的經驗結果或持續狀態？}
+    D -->|是| E[現在完成式：have／has 加過去分詞]
+    D -->|不確定| F[補足語境再選形式]
+```
+
+`today` 或 `this morning` 是否視為已結束，要看當下時間與說話觀點；just、already、yet 也不是跨所有英美用法的唯一答案線索。美式英文在某些近期事件中較常用過去式。先學清楚對照，再接受有依據的變體，不把兩者說成完全可互換。
+
+{% include grammar/intermediate-perfect-past-practice.html %}
+
+## 過去完成式：過去的先後
+
+形式是 `had＋過去分詞`，把參照點放在過去，再說明那之前的情況：`When I reached the platform, the train had left.`。抵達是過去參照點，離站更早。
+
+```mermaid
+flowchart LR
+    A[更早：列車離站] --> B[較晚：我抵達月台]
+    B --> C[現在回述]
+    A -.had left.-> B
+    B -.reached.-> C
+```
+
+| 類型 | 例句 |
+| --- | --- |
+| 肯定 | The team had checked the file before the call began. |
+| 否定 | We hadn't booked a room when we arrived. |
+| 問句 | Had you met Mina before that trip? |
+
+不是文章有兩個過去動作，就必須把第一個全部換成過去完成式。`After Mina saved the file, she sent it.` 的 after 已清楚交代順序，過去式可以成立；`had saved` 則更明確回看較早完成的動作。[British Council：過去完成式](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/past-perfect)
+
+{% include grammar/intermediate-past-perfect-practice.html %}
+
+## 被動語態：改變句子焦點
+
+主動句著重執行者：`The technician repaired the laptop.`；被動句把 laptop 放到主詞：`The laptop was repaired by the technician.`。不知道、無須說明或不想強調執行者時，可省略 by 片語。
+
+```mermaid
+flowchart TD
+    A[主動：技師修好筆電] --> B[原受詞成為新主詞]
+    B --> C[依時態選 be]
+    C --> D[主要動詞改過去分詞]
+    D --> E[被動：筆電被修好]
+    E --> F[需要時再加 by 執行者]
+```
+
+| 時間或結構 | 被動形式 | 例句 |
+| --- | --- | --- |
+| 現在簡單式 | am／is／are＋p.p. | Orders are checked daily. |
+| 過去簡單式 | was／were＋p.p. | The parcel was delivered yesterday. |
+| 未來 | will be＋p.p. | The results will be announced tomorrow. |
+| 現在完成式 | have／has been＋p.p. | The invoice has been sent. |
+| 情態助動詞 | must／can 等＋be＋p.p. | This form must be signed. |
+
+被動改的是語態，時態仍要保留。`was sent` 不是把 send 隨便變成 `was send`；不及物用法如 arrive 通常不能改成 `was arrived`。有些 be＋p.p. 也可能在語境中作形容詞，要看意思，不只看字尾。[British Council：被動語態](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives)
+
+{% include grammar/intermediate-passive-practice.html %}
+
+## 子句：修飾名詞、表達內容與嵌入問題
+
+### 關係子句：說明是哪個人事物
+
+限定關係子句幫助辨認對象：`The colleague who sits beside me is Mina.`。人常用 who／that，事物常用 which／that；whose 表示所屬，後面接名詞，如 `the student whose bag is blue`。
+
+關係詞若在限定子句中當受詞，常可省略：`The book (that) I ordered has arrived.`；當主詞時不能直接刪掉：`The book that arrived today is mine.`。
+
+| 類型 | 例句 | 注意 |
+| --- | --- | --- |
+| 限定 | The emails that need replies are marked. | 指需要回覆的那些郵件 |
+| 非限定 | Mina, who works upstairs, called me. | 逗號補充資訊；不用 that |
+| 所屬 | I met a writer whose book won an award. | whose＋名詞 |
+
+非限定子句的關係詞不能像限定受詞關係詞那樣直接省略。也不要重複放受詞：`the book that I bought`，不是 `the book that I bought it`。[British Council：限定關係子句](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/relative-clauses-defining-relative-clauses)
+
+{% include grammar/intermediate-relative-clauses-practice.html %}
+
+### 名詞子句：把一件事情放進句子
+
+名詞子句可以作主詞、受詞或補語：`What Mina said was helpful.`、`I think that the plan is practical.`、`The question is whether we have enough time.`。
+
+that 引入內容時，本身不代替子句內的主詞或受詞；what 常包含「所……的事物」的意思：`I know that she needs help.` 與 `I know what she needs.` 不同，後者 what 是 needs 的受詞。[Cambridge：that 子句](https://dictionary.cambridge.org/grammar/british-grammar/that-clauses)
+
+| 想表達的內容 | 形式 | 例子 |
+| --- | --- | --- |
+| 一項陳述 | that＋完整子句 | I believe that she is right. |
+| 未知的事物或資訊 | what／where／why 等＋子句 | I know where she works. |
+| 是否 | whether／部分位置可用 if | I don't know whether she can come. |
+
+whether 與 if 並非所有位置都能互換。例如介系詞後、`whether to do`、某些作主詞或補語的結構，通常用 whether；先掌握常見受詞子句，再擴充其他位置。
+
+{% include grammar/intermediate-noun-clauses-practice.html %}
+
+### 間接問句：內層採陳述語序
+
+把問題放進 `Could you tell me...`、`Do you know...` 或 `I wonder...` 後面，內層通常用「主詞＋動詞」，不再做直接問句的倒裝：
+
+| 直接問句 | 嵌入後 |
+| --- | --- |
+| Where is the office? | Could you tell me where the office is? |
+| What time does the shop close? | Do you know what time the shop closes? |
+| Is the office open? | I wonder if／whether the office is open. |
+| Who called Mina? | Do you know who called Mina? |
+
+```mermaid
+flowchart TD
+    A[直接問題] --> B{放進另一個句子？}
+    B -->|否| C[直接問句語序]
+    B -->|是| D[保留 WH 或補 if／whether]
+    D --> E[內層主詞在動詞前]
+    E --> F[檢查外層句子的標點]
+```
+
+`Could you tell me ...?` 整體是問句；`I wonder ... .` 整體可用句號。間接問句不等於一定把動詞改成過去式；報導過去別人的話時，才另外考慮時態回溯與人稱調整。[Cambridge：轉述問題與語序](https://dictionary.cambridge.org/grammar/british-grammar/indirect-speech-reporting-questions)
+
+{% include grammar/intermediate-indirect-questions-practice.html %}
+
+## 條件句與假設語氣：一起比較
+
+### 條件句：先判斷談規則、可能性，還是假想
+
+| 情境 | 常見基本形式 | 例句 |
+| --- | --- | --- |
+| 一般規則或習慣 | if＋現在式，現在式 | If I work late, I eat dinner at the office. |
+| 未來有可能的條件 | if＋現在式，will＋原形 | If it rains tomorrow, we'll stay inside. |
+| 現在或未來的假想 | if＋過去式，would＋原形 | If I had a car, I would drive there. |
+| 與過去事實相反 | if＋過去完成式，would have＋p.p. | If I had left earlier, I would have caught the train. |
+
+這些常稱為零、第一、第二、第三條件句，是常見教學模型；真實英文還可用 can、may、might、命令句或混合時間。不要只背編號就忽略語意。
+
+```mermaid
+flowchart TD
+    A[條件與結果] --> B{談一般規則？}
+    B -->|是| C[現在式配現在式]
+    B -->|否| D{把未來當成現實可發生的條件？}
+    D -->|是| E[if 現在式／結果 will 等]
+    D -->|否| F{假想現在／未來，還是回看過去？}
+    F -->|現在／未來假想| G[if 過去式／would 原形]
+    F -->|過去| H[if had p.p.／would have p.p.]
+```
+
+表示一般未來條件時，if 子句通常用現在式，不寫 `If it will rain...`。但 will 在 if 子句中可有意願等其他意思，不能擴大成「if 後永遠沒有 will」。unless 表示「除非／如果不」，也要檢查否定是否讓意思反轉。[British Council：零、第一、第二條件句](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second)
+
+{% include grammar/intermediate-conditionals-practice.html %}
+
+### 假設與願望：過去形式不一定指過去時間
+
+`If I had more time now, I would help.` 談現在的假想，不是回憶過去有時間。`If I were you...` 是建議中常見的假設形式；非正式用法也可見 was，不能把所有假設中的 was 都判錯。
+
+`I wish I had more free time.` 表示現在沒有那麼多時間；`I wish I had saved the file.` 表示對過去沒存檔感到遺憾。和 `I hope I can join you tomorrow.` 對未來抱希望的意思不同。
+
+第三條件句的條件與結果都回看過去；混合條件句則可能把過去條件連到現在結果，如 `If I had taken that job, I would live in Taipei now.`。先標出兩部分的時間，再選形式。[British Council：第三與混合條件句](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed)
+
+{% include grammar/intermediate-hypotheticals-practice.html %}
+
+## 分詞形容詞：描述感受與引起感受的特質
+
+| 形式 | 關注點 | 對照 |
+| --- | --- | --- |
+| bored／interested／frightened | 感受或受到影響的狀態 | I felt bored during the talk. |
+| boring／interesting／frightening | 引起感受的特質 | The talk was boring. |
+
+不能簡化成「人一定 -ed，物一定 -ing」：`Mina is interesting.` 描述 Mina 很有趣；`The dog was frightened.` 描述狗害怕。先問要表達感受，還是引起感受的特質。
+
+`The movie is exciting.` 是 be＋形容詞，不因為 exciting 以 -ing 結尾就變成現在進行式；`Mina is watching a movie.` 才是 watching 表達正在進行的活動。[British Council：-ed 與 -ing 形容詞](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing)
+
+{% include grammar/intermediate-participle-adjectives-practice.html %}
+
+## 多詞動詞：意思與受詞位置
+
+動詞加上小品詞或介系詞後，常形成不能只靠逐字翻譯的搭配。學習時同時記意思、是否需要受詞，以及受詞放哪裡。
+
+| 類型 | 名詞受詞 | 代名詞受詞 |
+| --- | --- | --- |
+| 可分開的用法 | turn off the light／turn the light off | turn **it** off |
+| 可分開的用法 | look up the number／look the number up | look **it** up |
+| 不分開的用法 | look after the dog | look after **it** |
+
+可分開的這類結構使用代名詞時，放在動詞與小品詞中間，不寫 `turn off it`。但 `look after` 不拆開，也不寫 `look it after`。同一動詞可能有不同意思或搭配，要按該義項查字典。[British Council：多詞動詞與可分性](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs)
+
+{% include grammar/intermediate-phrasal-verbs-practice.html %}
+
+## 三組情境演練：把規則放回完整訊息
+
+以下是原創練習情境。先自己寫或口說，再開啟參考答案；可用不同字詞，只要時態、指涉與原意一致。這部分不是唯一標準作文，也不計入自動評分。
+
+### 情境一：自我介紹與目前安排
+
+> Hi, I'm Mina. I work as a designer in Taichung. My team usually meets on Mondays. This week, we are preparing a new website. I've worked here since 2023, and I enjoy learning from my colleagues.
+
+介紹分別用了身分、習慣、暫時活動、持續到現在的工作經驗與動詞搭配，而不是整段都選同一時態。
+
+**練習 A：** 把工作換成你自己的職業或學習身分，寫四句，至少包含一個現在簡單式、一個現在進行式。不要公開不想分享的個人資料。
+
+<details><summary>參考答案與自評重點</summary>
+<p>I'm a student. I study English after dinner. This week, I'm reviewing relative clauses. I enjoy practising with short examples.</p>
+<p>自評：身分用 be；習慣用現在簡單式；本週暫時活動用進行式；enjoy 後接 V-ing。美式 practising 拼作 practicing，兩者皆可。</p>
+</details>
+
+**練習 B：** 將 `I've worked here since 2023.` 改成「我在那家公司工作了兩年，但現在已離職」。
+
+<details><summary>參考答案與解析</summary>
+<p>I worked at that company for two years, but I don't work there now.</p>
+<p>這段工作已放進結束的過去期間，採過去式；for 表示長度，不是看到 for 就一定要用現在完成式。</p>
+</details>
+
+### 情境二：行程敘事與先後關係
+
+> Last Saturday, Leo and I took an early train to Tainan. While we were waiting at the station, it started to rain. Luckily, we had packed our umbrellas before leaving home. If it rains on our next trip, we'll visit an indoor museum instead.
+
+敘事用過去式推進事件、過去進行式提供背景、過去完成式回看較早準備，最後切換到下次可能發生的條件。
+
+**練習 A：** 改寫「我到餐廳時，朋友已經點餐了」，並說明兩個動作的先後。
+
+<details><summary>參考答案與解析</summary>
+<p>When I arrived at the restaurant, my friend had already ordered.</p>
+<p>朋友先點餐，我後抵達。had ordered 連到 arrived 這個過去參照點；不是因為字面有 already 就不看時間框架。</p>
+</details>
+
+**練習 B：** 把行程最後一句改成「如果我們昨天早點出發，就會趕上那班車」，語境是實際沒趕上。
+
+<details><summary>參考答案與解析</summary>
+<p>If we had left earlier yesterday, we would have caught that train.</p>
+<p>兩部分都回看已結束的過去，以第三條件句表達與事實相反的假想。不能只改成 If we leave，否則時間與意思都不同。</p>
+</details>
+
+### 情境三：工作郵件中的進度、請求與被動
+
+> Subject: Updated schedule<br>
+> Hi Mina,<br>
+> I have attached the updated schedule. The meeting has been moved to Thursday. Could you tell me whether you can attend? If you have any questions, please let me know. I look forward to hearing from you.<br>
+> Best,<br>
+> Leo
+
+`have attached` 交代目前可取得的附件，`has been moved` 強調會議安排的改變；Could you tell me 後面的子句維持陳述語序，look forward to 後的 hearing 是 V-ing。
+
+**練習 A：** 修改錯句：`Could you tell me when does the meeting start?`
+
+<details><summary>參考答案與解析</summary>
+<p>Could you tell me when the meeting starts?</p>
+<p>外層已是問句，內層 when the meeting starts 不再用 does 倒裝；starts 仍須配合單數主詞。</p>
+</details>
+
+**練習 B：** 用被動語態通知「發票已寄出」，並寫一句禮貌請求對方確認收件。
+
+<details><summary>參考答案與解析</summary>
+<p>The invoice has been sent. Could you confirm that you have received it?</p>
+<p>has been sent 是現在完成被動式；confirm that 後面是完整內容。也可用其他合適請求，但應清楚說明要確認哪一份文件。</p>
+</details>
+
+## 常見問題與自我檢查
+
+### 1. 沒有明顯動作，就一定用 be 嗎？
+
+不一定。know、like、need、own 都能作一般動詞表達狀態。先找英文動詞本身；`I know.` 不需要變成 `I am know.`，`I am happy.` 則以 be 連接形容詞。
+
+### 2. 為什麼 Does she work 不是 works？
+
+does 已承擔第三人稱單數的變化，主要動詞回原形。過去問句的 did 也一樣：`Did she go?`，不是 `Did she went?`。
+
+### 3. 所有 WH 問句都要倒裝嗎？
+
+不是。中性的肯定主詞問句如 `Who called?` 不另加 do；受詞問句 `Who did Mina call?` 不同。嵌入另一句的間接問句又採陳述語序，如 `Do you know where Mina works?`。
+
+### 4. its 能像 mine 一樣單獨放句尾嗎？
+
+一般學習先避免，使用 `its＋名詞`，如 its cover；若要表示歸屬，可改用 the dog's 等明確名詞形式。its own 等結構另看語境，不用罕見用法推成普通規則；it's 則是縮寫。
+
+### 5. 名詞可數或不可數，是永遠固定的嗎？
+
+要按意思判斷。paper 作材料與 a paper 作論文不同；work 作工作量與 a work of art 不同。先確定想說的是材料、份數、品種還是作品，再查該義項與搭配。
+
+### 6. some 只能肯定，any 只能否定或問句嗎？
+
+這是入門常見傾向，不是完整限制。邀請可說 `Would you like some tea?`；自由選擇可說 `Choose any seat.`。題目需要語境，不能只看問號。
+
+### 7. 如何知道動詞要不要雙寫最後一個子音？
+
+先確認是過去式或 -ing 的哪個拼字規則，再看短母音、字尾及重音。stop → stopped、prefer → preferred；visit → visited。不是外觀看到 CVC 就全部雙寫，遇到字典與英美變體應個別確認。
+
+### 8. 看到 now、yesterday、since 就能直接選答案嗎？
+
+它們能提供線索，但仍要確認整句時間與意思。`I know the answer now.` 不用進行式；since 也可能出現在過去完成式或表示原因的句子中。線索不能取代句型判斷。
+
+### 9. 現在完成式就是「已經做完」嗎？
+
+它也能描述經驗與持續狀態，如 `I've known Mina for years.`。核心是連到現在的參照；若談某個已結束的過去時間，通常改用過去式。
+
+### 10. to 後面不是永遠接原形嗎？
+
+不定詞標記 to 後接原形，但介系詞 to 後若接動詞，通常使用 V-ing：`look forward to meeting`、`be used to working`。先辨認結構，再選動詞形式。
+
+### 11. mustn't 與 don't have to 都是「不用」嗎？
+
+mustn't 是禁止，don't have to 是沒有必要。`You mustn't enter.` 與 `You don't have to enter.` 對行為的要求不同，尤其在安全或工作指示中要寫清楚。
+
+### 12. 人一定 bored，東西一定 boring 嗎？
+
+要看表達哪個意思。`She is boring.` 表示她讓人感到無趣；`She is bored.` 表示她覺得無聊。動物也能 frightened，不能用人或物直接代替語意判斷。
+
+### 13. 為什麼有些題目接受不只一個答案？
+
+英文可能有地區、語體或語意上合理的變體，如限定關係子句的 who／that，或可分多詞動詞的名詞受詞位置。要分清楚「文法可接受」與「是否符合題目指定意思」，不把偏好當成普遍禁令。
+
+### 14. 英式、美式、音標與電腦發音不一致怎麼辦？
+
+先確認播放的語音與字典口音標示。拼字、詞形與發音都可能有合理變體；本篇以理解與一致使用為目標。瀏覽器語音是練習工具，不能取代實際聆聽多種口音，也不代表某個地區只有一種標準聲音。
+
+### 15. 做完選擇題，如何確認真的會用？
+
+把題目改主詞、改時間、改否定或改問句，再寫一段自己的訊息。能解釋變化、保留意思，並完成前面的自介、行程與郵件，才比只記住某題答案更接近實際使用。
+
+## 參考資料與後續學習
+
+本文例句、情境與新題為教學改寫；規則與變體對照以下原出版者資料。學習層級是閱讀順序，不代表完成本文就取得特定 CEFR 或考試分數。
+
+- [Cambridge English Grammar Today：文法索引](https://dictionary.cambridge.org/grammar/british-grammar/)
+- [British Council LearnEnglish：A1–A2 文法](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2)
+- [British Council LearnEnglish：B1–B2 文法](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2)
+- [Cambridge：所有格形式](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-possessive-my-mine-your-yours-etc)
+- [British Council：現在完成式](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect)
+- [British Council：過去完成式](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/past-perfect)
+- [British Council：被動語態](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives)
+- [British Council：關係子句](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/relative-clauses-defining-relative-clauses)
+- [Cambridge：that 子句](https://dictionary.cambridge.org/grammar/british-grammar/that-clauses)
+- [Cambridge：轉述問題](https://dictionary.cambridge.org/grammar/british-grammar/indirect-speech-reporting-questions)
+- [British Council：條件句](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second)
+- [British Council：第三與混合條件句](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed)
+- [British Council：動詞形式與意思差異](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/verbs-followed-ing-or-infinitive-change-meaning)
+- [British Council：分詞形容詞](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing)
+- [British Council：多詞動詞](https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs)

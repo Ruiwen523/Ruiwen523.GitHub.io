@@ -1,0 +1,10 @@
+# OPTIONAL host-installed Caddy template, not started by Compose.
+# Use a domain you control, working DNS, and firewall rules for 80/443.
+# Replace the password HASH using `caddy hash-password` before starting Caddy.
+# The gate shares all Todo data; it is not per-user application authorization.
+todo.example.invalid {
+    basic_auth {
+        workshop REPLACE_WITH_CADDY_PASSWORD_HASH
+    }
+    reverse_proxy 127.0.0.1:5098
+}

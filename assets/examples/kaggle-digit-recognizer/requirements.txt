@@ -1,0 +1,11 @@
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.9.1+cpu
+numpy==2.1.1
+pandas==2.2.2
+scikit-learn==1.7.2
+scipy==1.18.1
+matplotlib==3.9.2
+Pillow==10.4.0
+joblib==1.6.0
+threadpoolctl==3.8.0

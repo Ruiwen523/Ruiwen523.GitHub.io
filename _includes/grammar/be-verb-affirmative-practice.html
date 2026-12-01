@@ -1,7 +1,5 @@
 <section class="grammar-card-group">
-  {%
-    include grammar/be-verb-card.html
-    title="Question 1"
+  {% include grammar/be-verb-card.html title="Question 1"
     question="I ___ a student."
     translation="我是學生。"
     options="am|is|are|I'm"
@@ -10,12 +8,9 @@
     {"word":"I","label":"Subj","desc":"主詞是 I，表示我。"},
     {"word":"am","label":"Be","desc":"I 要搭配 am。"},
     {"word":"a student","label":"N","desc":"單數可數名詞前面通常要加 a 或 an。"}
-    ]'
-  %}
+    ]' prompt_translation="我是學生。" %}
 
-  {%
-    include grammar/be-verb-card.html
-    title="Question 2"
+  {% include grammar/be-verb-card.html title="Question 2"
     question="She ___ a teacher."
     translation="她是老師。"
     options="am|is|are|she's"
@@ -24,12 +19,9 @@
     {"word":"She","label":"Subj","desc":"She 是第三人稱單數主詞，表示她。"},
     {"word":"is","label":"Be","desc":"第三人稱單數主詞搭配 is。"},
     {"word":"a teacher","label":"N","desc":"teacher 是單數可數名詞。"}
-    ]'
-  %}
+    ]' prompt_translation="她是老師。" %}
 
-  {%
-    include grammar/be-verb-card.html
-    title="Question 3"
+  {% include grammar/be-verb-card.html title="Question 3"
     question="We ___ hungry."
     translation="我們餓了。"
     options="am|is|are|we're"
@@ -38,12 +30,9 @@
     {"word":"We","label":"Subj","desc":"We 是複數主詞，表示我們。"},
     {"word":"are","label":"Be","desc":"We 要搭配 are。"},
     {"word":"hungry","label":"Adj","desc":"形容詞，表示餓。"}
-    ]'
-  %}
+    ]' prompt_translation="我們餓了。" %}
 
-  {%
-    include grammar/be-verb-card.html
-    title="Question 4"
+  {% include grammar/be-verb-card.html title="Question 4"
     question="Luke ___ late."
     translation="Luke 遲到了。"
     options="am|is|are|he's"
@@ -52,12 +41,9 @@
     {"word":"Luke","label":"Subj","desc":"Luke 是單數人名。"},
     {"word":"is","label":"Be","desc":"單數人名搭配 is。"},
     {"word":"late","label":"Adj","desc":"形容詞，表示遲到或晚。"}
-    ]'
-  %}
+    ]' prompt_translation="Luke 遲到了。" %}
 
-  {%
-    include grammar/be-verb-card.html
-    title="Question 5"
+  {% include grammar/be-verb-card.html title="Question 5"
     question="They ___ Spanish."
     translation="他們是西班牙人。"
     options="am|is|are|they're"
@@ -66,8 +52,7 @@
     {"word":"They","label":"Subj","desc":"They 是複數主詞，表示他們。"},
     {"word":"are","label":"Be","desc":"They 要搭配 are。"},
     {"word":"Spanish","label":"Adj","desc":"表示西班牙的或西班牙人。"}
-    ]'
-  %}
+    ]' prompt_translation="他們是西班牙人。" %}
 
   {%
     include grammar/be-verb-card.html
@@ -101,9 +86,7 @@
     ]'
   %}
 
-  {%
-    include grammar/be-verb-card.html
-    title="Question 8"
+  {% include grammar/be-verb-card.html title="Question 8"
     question="It ___ cold."
     translation="天氣很冷。"
     options="am|is|are|it's"
@@ -112,8 +95,7 @@
     {"word":"It","label":"Subj","desc":"談天氣時常用 it 當主詞。"},
     {"word":"is","label":"Be","desc":"It 要搭配 is。"},
     {"word":"cold","label":"Adj","desc":"形容詞，表示冷。"}
-    ]'
-  %}
+    ]' prompt_translation="天氣很冷。" %}
 
   {%
     include grammar/be-verb-card.html
@@ -131,19 +113,12 @@
     ]'
   %}
 
-  {%
-    include grammar/be-verb-card.html
-    title="Question 10"
+  {% include grammar/be-verb-card.html title="Question 10"
     question="They ___ on the bus."
     translation="他們在公車上。"
     options="am|is|are|they're"
     answer="are"
-    analysis='[
-    {"word":"They","label":"Subj","desc":"They 是複數主詞，表示他們。"},
-    {"word":"are","label":"Be","desc":"They 要搭配 are。"},
-    {"word":"on the bus","label":"Place","desc":"在交通工具上常用 on。"}
-    ]'
-  %}
+    analysis='[{"word":"are","label":"Be","desc":"They 搭配 are；空格前已有 They，不再填 they&apos;re 以免重複主詞。"},{"word":"on the bus","label":"Place","desc":"搭公車可用 on the bus；不是所有交通工具都用 on，例如 in a car、in a taxi。"}]' prompt_translation="他們在公車上。" %}
 
   {%
     include grammar/be-verb-card.html

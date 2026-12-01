@@ -1,58 +1,38 @@
-<div
-  class="grammar-card"
+<div class="grammar-card"
+  data-answer="{{ include.answer | escape }}"
   data-correct-answers="{{ include.correct_answers | default: include.answer | escape }}"
   data-acceptable-answers="{{ include.acceptable_answers | default: '' | escape }}"
   data-acceptable-message="{{ include.acceptable_message | default: '' | escape }}"
   data-answer-translations="{{ include.answer_translations | default: '' | escape }}"
   data-analysis-notes="{{ include.analysis_notes | default: '' | escape }}"
->
+  data-speech-sentences="{{ include.speech_sentences | default: include.sentence_variants | default: '' | escape }}">
   <div class="grammar-card__header">
-    <div class="grammar-card__title">{{ include.title }}</div>
+    <div class="grammar-card__title" tabindex="-1">{{ include.title }}</div>
     <span class="grammar-card__progress"></span>
   </div>
-
-  {% assign speech_sentence = include.question | replace: '___', include.answer %}
-  {% assign options = include.options | split: '|' %}
-
   <div class="question-row">
-    <p class="question-text">
-      {{ include.question }}
-    </p>
-
-    <button
-      class="question-audio-button"
-      hidden
-      type="button"
-      data-speak-sentence="{{ speech_sentence | escape }}"
+    <p class="question-text">{{ include.question }}</p>
+    <button class="question-audio-button" hidden type="button"
       data-question-template="{{ include.question | escape }}"
-      aria-label="Play American pronunciation"
-      title="Play American pronunciation"
-    >
+      aria-label="朗讀正確例句" title="朗讀正確例句（使用所選英文語音）">
       <i class="fas fa-volume-high" aria-hidden="true"></i>
     </button>
   </div>
-
   {% if include.translation or include.prompt_translation %}
-    <p
-      class="question-translation"
+    <p class="question-translation"
       data-prompt-translation="{{ include.prompt_translation | default: include.translation | escape }}"
-      data-full-translation="{{ include.translation | default: include.prompt_translation | escape }}"
-    >
+      data-full-translation="{{ include.translation | default: include.prompt_translation | escape }}">
       {{ include.prompt_translation | default: include.translation }}
     </p>
   {% endif %}
-
+  {% assign option_source = include.options | default: 'am|is|are' %}
+  {% assign options = option_source | split: '|' %}
   <div class="options">
     {% for option in options %}
       {% assign trimmed_option = option | strip %}
-      <button onclick='checkAnswer(this, "{{ trimmed_option | escape }}", "{{ include.answer | escape }}")'>{{ trimmed_option }}</button>
+      <button type="button" data-answer-option="{{ trimmed_option | escape }}" aria-pressed="false">{{ trimmed_option }}</button>
     {% endfor %}
   </div>
-
-  <div class="result"></div>
-
-  <div
-    class="analysis"
-    data-analysis="{{ include.analysis | escape }}"
-  ></div>
+  <div class="result" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="analysis" data-analysis="{{ include.analysis | escape }}"></div>
 </div>

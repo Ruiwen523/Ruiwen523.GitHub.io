@@ -1,693 +1,344 @@
-document.addEventListener('DOMContentLoaded', () => {
-  initializeSpeechVoiceSelector();
-  initializeGrammarCarousel();
-});
+(() => {
+  'use strict';
 
-let grammarAudioContext;
-let lastAudioTouchTime = 0;
-let selectedSpeechVoiceURI =
-  localStorage.getItem('grammarSpeechVoiceURI') || '';
-const defaultSpeechVoiceName = 'Microsoft Zira - English (United States)';
+  const groups = new WeakMap();
+  let voiceURI = readPreference('grammarSpeechVoiceURI');
+  let autoplay = false;
+  let sound = false;
+  let audioContext;
+  let serial = 0;
 
-function initializeSpeechVoiceSelector() {
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-    return;
+  function readPreference(key) {
+    try { return window.localStorage.getItem(key) || ''; } catch { return ''; }
   }
 
-  const firstGrammarGroup = document.querySelector('.grammar-card-group');
-  const contentRoot =
-    document.querySelector('.post-content') ||
-    document.querySelector('main article') ||
-    document.querySelector('main') ||
-    document.body;
-
-  if (!firstGrammarGroup || !contentRoot) {
-    return;
+  function savePreference(key, value) {
+    try { window.localStorage.setItem(key, value); } catch { /* Optional preference. */ }
   }
 
-  const voiceControl = document.createElement('section');
-  voiceControl.className = 'grammar-voice-control';
-  voiceControl.innerHTML = `
-    <label class="grammar-voice-control__label" for="grammarVoiceSelect">
-      播放聲音
-    </label>
-    <select class="grammar-voice-control__select" id="grammarVoiceSelect">
-      <option value="">${defaultSpeechVoiceName}</option>
-    </select>
-  `;
+  function json(value, fallback) {
+    try { return value ? JSON.parse(value) : fallback; } catch { return fallback; }
+  }
 
-  voiceControl.querySelector('.grammar-voice-control__label').textContent =
-    '播放聲音';
+  function objectData(value) {
+    const parsed = json(value, {});
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  }
 
-  contentRoot.insertBefore(
-    voiceControl,
-    getDirectChild(contentRoot, firstGrammarGroup)
-  );
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-  const voiceSelect = voiceControl.querySelector('#grammarVoiceSelect');
+  function button(className, text) {
+    const node = element('button', className, text);
+    node.type = 'button';
+    return node;
+  }
 
-  voiceSelect.addEventListener('change', () => {
-    selectedSpeechVoiceURI = voiceSelect.value;
-    localStorage.setItem('grammarSpeechVoiceURI', selectedSpeechVoiceURI);
-  });
+  function answerList(value) {
+    return (value || '').split('|').map((answer) => answer.trim()).filter(Boolean);
+  }
 
-  const populateVoices = () => {
-    const voices = getAvailableSpeechVoices();
-    const currentValue = selectedSpeechVoiceURI;
+  function sentence(card, answer) {
+    const explicit = objectData(card.dataset.speechSentences)[answer];
+    if (typeof explicit === 'string' && explicit.trim()) return explicit.trim();
+    const template = card.querySelector('.question-audio-button')?.dataset.questionTemplate ||
+      card.querySelector('.question-text')?.textContent.trim() || '';
+    const blanks = (template.match(/___/g) || []).length;
+    if (!blanks) return answer.trim(); // Whole-sentence rewriting questions.
+    const parts = blanks === 1 ? [answer] : answer.split(/\s*\/\s*/);
+    if (parts.length !== blanks) return '';
+    let index = 0;
+    return template.replace(/___/g, () => parts[index++].trim());
+  }
 
-    voiceSelect.innerHTML = `<option value="">${defaultSpeechVoiceName}</option>`;
+  function voices() {
+    try {
+      return window.speechSynthesis.getVoices().filter((voice) => /^en(?:[-_]|$)/i.test(voice.lang));
+    } catch { return []; }
+  }
 
-    voices.forEach((voice) => {
-      const option = document.createElement('option');
-      option.value = voice.voiceURI;
-      option.textContent = `${voice.name} (${voice.lang})`;
-      voiceSelect.appendChild(option);
+  function speechSupported() {
+    return Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  }
+
+  function stopSpeech() {
+    document.querySelectorAll('.question-audio-button.is-speaking').forEach((node) => node.classList.remove('is-speaking'));
+    try { window.speechSynthesis?.cancel(); } catch { /* Optional audio. */ }
+  }
+
+  function speak(audioButton) {
+    const text = audioButton?.dataset.speakSentence;
+    if (!speechSupported() || !text || text.includes('___')) return;
+    const stop = () => audioButton.classList.remove('is-speaking');
+    try {
+      stopSpeech();
+      const utterance = new window.SpeechSynthesisUtterance(text);
+      const available = voices();
+      const voice = available.find((item) => item.voiceURI === voiceURI) || available.find((item) => item.default) || available[0];
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice?.lang || 'en-US';
+      utterance.rate = 0.8;
+      utterance.onend = stop;
+      utterance.onerror = stop;
+      audioButton.classList.add('is-speaking');
+      window.speechSynthesis.speak(utterance);
+    } catch { stop(); } // Playback failure must never block grading.
+  }
+
+  function correctSound() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!sound || !Audio) return;
+    try {
+      audioContext ||= new Audio();
+      if (audioContext.state === 'suspended') audioContext.resume()?.catch(() => {});
+      const tone = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+      tone.frequency.value = 660;
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      tone.connect(gain);
+      gain.connect(audioContext.destination);
+      tone.start(now);
+      tone.stop(now + 0.15);
+    } catch { /* Correct-answer sound is optional. */ }
+  }
+
+  function initializeVoiceControl(firstGroup) {
+    const control = element('section', 'grammar-voice-control');
+    control.setAttribute('aria-label', '練習語音設定');
+    const label = element('label', 'grammar-voice-control__label', '英文朗讀語音');
+    label.htmlFor = 'grammarVoiceSelect';
+    const select = element('select', 'grammar-voice-control__select');
+    select.id = 'grammarVoiceSelect';
+    const populate = () => {
+      const available = voices();
+      select.replaceChildren(new Option('裝置預設英文語音', ''));
+      available.forEach((voice) => select.add(new Option(`${voice.name} (${voice.lang})`, voice.voiceURI)));
+      // Some browsers publish voices asynchronously. Keep the saved choice until it appears.
+      select.value = available.some((voice) => voice.voiceURI === voiceURI) ? voiceURI : '';
+    };
+    select.addEventListener('change', () => {
+      voiceURI = select.value;
+      savePreference('grammarSpeechVoiceURI', voiceURI);
     });
-
-    const defaultVoice = findDefaultSpeechVoice(voices);
-
-    if (voices.some((voice) => voice.voiceURI === currentValue)) {
-      voiceSelect.value = currentValue;
-    } else if (defaultVoice) {
-      selectedSpeechVoiceURI = defaultVoice.voiceURI;
-      voiceSelect.value = selectedSpeechVoiceURI;
-      localStorage.setItem('grammarSpeechVoiceURI', selectedSpeechVoiceURI);
+    control.append(label, select);
+    const addToggle = (id, text, change) => {
+      const toggleLabel = element('label', 'grammar-voice-control__toggle');
+      const checkbox = element('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = id;
+      checkbox.addEventListener('change', () => change(checkbox.checked));
+      toggleLabel.append(checkbox, document.createTextNode(text));
+      control.append(toggleLabel);
+      return checkbox;
+    };
+    const auto = addToggle('grammarAutoplay', '答對後自動朗讀', (checked) => { autoplay = checked; });
+    addToggle('grammarCorrectSound', '答對提示音', (checked) => { sound = checked; });
+    const note = element('p', 'grammar-voice-control__note');
+    if (speechSupported()) {
+      populate();
+      try { window.speechSynthesis.addEventListener('voiceschanged', populate); } catch { /* No voice-change events. */ }
+      note.textContent = '可先作答，再按喇叭朗讀正確例句。語音與口音取決於裝置；進度僅保留在本頁。';
     } else {
-      selectedSpeechVoiceURI = '';
-      localStorage.removeItem('grammarSpeechVoiceURI');
+      select.add(new Option('此瀏覽器未提供語音', ''));
+      select.disabled = true;
+      auto.disabled = true;
+      note.textContent = '此瀏覽器未提供語音，仍可完整使用作答、中文翻譯與句構解析。進度僅保留在本頁。';
     }
-  };
+    control.append(note);
+    firstGroup.before(control);
+  }
 
-  populateVoices();
-  window.speechSynthesis.addEventListener('voiceschanged', populateVoices);
-}
-
-function getAvailableSpeechVoices() {
-  return window.speechSynthesis
-    .getVoices()
-    .filter((voice) => {
-      const lang = voice.lang.toLowerCase();
-      return lang === 'en-us' || lang === 'en-gb';
-    })
-    .slice()
-    .sort((a, b) => {
-      return `${a.lang} ${a.name}`.localeCompare(`${b.lang} ${b.name}`);
+  function renderAnalysis(card, selected, canonical) {
+    const target = card.querySelector('.analysis');
+    if (!target) return;
+    target.replaceChildren();
+    const data = json(target.dataset.analysis, []);
+    if (!Array.isArray(data)) return;
+    const canonicalSentence = sentence(card, canonical);
+    target.append(element('p', 'grammar-analysis-label', `句構解析（以例答為準）：${canonicalSentence || canonical}`));
+    const breakdown = element('div', 'grammar-breakdown');
+    const description = element('div', 'grammar-desc');
+    description.id = `grammar-description-${++serial}`;
+    description.hidden = true;
+    const notesByAnswer = objectData(card.dataset.analysisNotes);
+    const normalizeNotes = (notes) => Array.isArray(notes) ? notes.slice() : typeof notes === 'string' ? [notes] : [];
+    const notes = normalizeNotes(notesByAnswer[canonical]);
+    const tailNotes = [];
+    const colors = { S: 'subject', Subj: 'subject', Poss: 'possessive', Obj: 'object', Be: 'beverb', Art: 'article', N: 'noun', V: 'verb', Adj: 'adj', Prep: 'prep', Time: 'time', Place: 'place' };
+    data.forEach((item) => {
+      if (!item || typeof item !== 'object') return;
+      if (item.label === 'Note') {
+        tailNotes.push(notes.shift() || item.desc || item.word || '');
+        return;
+      }
+      const token = button(`grammar-token grammar-${colors[item.label] || 'default'}`, '');
+      token.append(element('span', 'word', item.word || ''));
+      if (item.kk) token.append(element('span', 'kk', item.kk));
+      token.append(element('small', '', item.label || '說明'));
+      token.setAttribute('aria-expanded', 'false');
+      token.setAttribute('aria-controls', description.id);
+      const close = () => {
+        token.setAttribute('aria-expanded', 'false');
+        description.hidden = true;
+      };
+      token.addEventListener('click', () => {
+        const wasOpen = token.getAttribute('aria-expanded') === 'true';
+        breakdown.querySelectorAll('button').forEach((node) => node.setAttribute('aria-expanded', 'false'));
+        if (wasOpen) { close(); return; }
+        token.setAttribute('aria-expanded', 'true');
+        description.textContent = `${item.word || ''}${item.kk ? ` · ${item.kk}` : ''}：${item.desc || '請參考本節說明。'}`;
+        description.hidden = false;
+      });
+      token.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { close(); event.stopPropagation(); }
+      });
+      breakdown.append(token);
     });
-}
+    target.append(breakdown, description);
+    tailNotes.push(...notes);
+    if (selected !== canonical) tailNotes.push(...normalizeNotes(notesByAnswer[selected]));
+    [...new Set(tailNotes.filter(Boolean).map(String))].forEach((note) => target.append(element('div', 'grammar-note', note)));
+  }
 
-function findDefaultSpeechVoice(voices) {
-  return (
-    voices.find((voice) => voice.name === defaultSpeechVoiceName) ||
-    voices.find((voice) => {
-      return (
-        voice.name.toLowerCase().includes('microsoft zira') &&
-        voice.lang.toLowerCase() === 'en-us'
-      );
-    })
-  );
-}
+  function updateProgress(state) {
+    const attempted = state.cards.filter((card) => card.dataset.attempted === 'true').length;
+    const correct = state.cards.filter((card) => card.dataset.outcome === 'correct').length;
+    state.status.textContent = `第 ${state.index + 1} / ${state.cards.length} 題・已作答 ${attempted}/${state.cards.length}・答對 ${correct}/${state.cards.length}`;
+    state.prev.disabled = state.index === 0;
+    state.next.disabled = state.index === state.cards.length - 1;
+  }
 
-function initializeGrammarCarousel() {
-  const groups = Array.from(document.querySelectorAll('.grammar-card-group'));
-
-  if (groups.length) {
-    groups.forEach((group) => {
-      initializeGrammarCarouselForCards(
-        Array.from(group.querySelectorAll('.grammar-card')),
-        group
-      );
+  function showCard(state, index) {
+    const focusInCard = state.cards.some((card) => card.contains(document.activeElement));
+    const nextIndex = Math.max(0, Math.min(index, state.cards.length - 1));
+    if (nextIndex !== state.index) stopSpeech();
+    state.index = nextIndex;
+    state.cards.forEach((card, i) => {
+      const inactive = i !== state.index;
+      card.hidden = inactive;
+      card.toggleAttribute('inert', inactive);
+      card.setAttribute('aria-hidden', String(inactive));
     });
-
-    return;
+    updateProgress(state);
+    if (focusInCard) state.cards[state.index].querySelector('.grammar-card__title')?.focus({ preventScroll: true });
   }
 
-  initializeGrammarCarouselForCards(
-    Array.from(document.querySelectorAll('.grammar-card'))
-  );
-}
-
-function initializeGrammarCarouselForCards(cards, container = null) {
-  if (cards.length < 2) {
-    return;
-  }
-
-  const parent = container || cards[0].parentElement;
-  const referenceNode = container
-    ? getDirectChild(container, cards[0])
-    : cards[0];
-
-  if (!parent || !referenceNode) {
-    return;
-  }
-
-  const originalChildren = Array.from(parent.children);
-  const firstIndex = originalChildren.indexOf(referenceNode);
-  const lastCardChild = container
-    ? getDirectChild(container, cards[cards.length - 1])
-    : cards[cards.length - 1];
-  const lastIndex = originalChildren.indexOf(lastCardChild);
-  const rangeChildren = originalChildren.slice(firstIndex, lastIndex + 1);
-
-  const carousel = document.createElement('section');
-  carousel.className = 'grammar-carousel';
-  carousel.setAttribute('aria-label', 'Grammar question carousel');
-
-  carousel.innerHTML = `
-    <div class="grammar-carousel__viewport">
-      <div class="grammar-carousel__track"></div>
-    </div>
-
-    <div class="grammar-carousel__controls">
-      <button class="grammar-carousel__button" type="button" data-carousel-prev aria-label="Previous question">
-        &lt;
-      </button>
-
-      <div class="grammar-carousel__status" aria-live="polite"></div>
-
-      <button class="grammar-carousel__button" type="button" data-carousel-next aria-label="Next question">
-        &gt;
-      </button>
-    </div>
-  `;
-
-  parent.insertBefore(carousel, referenceNode);
-
-  rangeChildren.forEach((child) => {
-    if (child.tagName === 'HR') {
-      child.remove();
-    }
-  });
-
-  const track = carousel.querySelector('.grammar-carousel__track');
-  const status = carousel.querySelector('.grammar-carousel__status');
-  const prevButton = carousel.querySelector('[data-carousel-prev]');
-  const nextButton = carousel.querySelector('[data-carousel-next]');
-  const shuffledCards = shuffle(cards);
-  let currentIndex = 0;
-  let touchStartX = 0;
-  let touchDeltaX = 0;
-
-  shuffledCards.forEach((card, index) => {
-    card.classList.add('grammar-carousel__slide');
-    card.dataset.carouselIndex = index + 1;
-    updateCardProgress(card, index, shuffledCards.length);
-    track.appendChild(card);
-  });
-
-  const updateCarousel = () => {
-    closeGrammarDescriptions();
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    status.textContent = `${currentIndex + 1} / ${shuffledCards.length}`;
-    prevButton.disabled = currentIndex === 0;
-    nextButton.disabled = currentIndex === shuffledCards.length - 1;
-  };
-
-  const goTo = (nextIndex) => {
-    currentIndex = Math.max(0, Math.min(nextIndex, shuffledCards.length - 1));
-    updateCarousel();
-  };
-
-  prevButton.addEventListener('click', () => goTo(currentIndex - 1));
-  nextButton.addEventListener('click', () => goTo(currentIndex + 1));
-
-  carousel.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      goTo(currentIndex - 1);
-    }
-
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      goTo(currentIndex + 1);
-    }
-  });
-
-  carousel.addEventListener(
-    'touchstart',
-    (event) => {
-      touchStartX = event.touches[0].clientX;
-      touchDeltaX = 0;
-    },
-    { passive: true }
-  );
-
-  carousel.addEventListener(
-    'touchmove',
-    (event) => {
-      touchDeltaX = event.touches[0].clientX - touchStartX;
-    },
-    { passive: true }
-  );
-
-  carousel.addEventListener('touchend', () => {
-    if (Math.abs(touchDeltaX) < 50) {
-      return;
-    }
-
-    goTo(currentIndex + (touchDeltaX < 0 ? 1 : -1));
-  });
-
-  updateCarousel();
-}
-
-function getDirectChild(parent, child) {
-  let current = child;
-
-  while (current && current.parentElement !== parent) {
-    current = current.parentElement;
-  }
-
-  return current || child;
-}
-
-function updateCardProgress(card, index, total) {
-  const title = card.querySelector('.grammar-card__title');
-  const progress = card.querySelector('.grammar-card__progress');
-  const questionNumber = index + 1;
-  const percent = Math.round((questionNumber / total) * 100);
-
-  if (title) {
-    title.textContent = `Question ${questionNumber}`;
-  }
-
-  if (progress) {
-    progress.textContent = `${percent}%`;
-    progress.setAttribute(
-      'aria-label',
-      `Progress ${questionNumber} of ${total}`
-    );
-  }
-}
-
-document.addEventListener('click', (event) => {
-  const grammarItem = event.target.closest('.grammar-breakdown > span');
-
-  if (!grammarItem) {
-    closeGrammarDescriptions();
-    return;
-  }
-
-  event.stopPropagation();
-
-  const wasOpen = grammarItem.classList.contains('is-desc-open');
-  closeGrammarDescriptions(grammarItem.closest('.grammar-card'));
-  grammarItem.classList.toggle('is-desc-open', !wasOpen);
-
-  if (!wasOpen) {
-    positionGrammarDescription(grammarItem);
-  }
-});
-
-document.addEventListener('mouseover', (event) => {
-  const grammarItem = event.target.closest('.grammar-breakdown > span');
-
-  if (grammarItem) {
-    positionGrammarDescription(grammarItem);
-  }
-});
-
-document.addEventListener('click', (event) => {
-  const audioButton = event.target.closest('.question-audio-button');
-
-  if (!audioButton) {
-    return;
-  }
-
-  if (Date.now() - lastAudioTouchTime < 500) {
-    return;
-  }
-
-  event.stopPropagation();
-  playSentenceAudio(audioButton);
-});
-
-document.addEventListener(
-  'touchend',
-  (event) => {
-    const audioButton = event.target.closest('.question-audio-button');
-
-    if (!audioButton) {
-      return;
-    }
-
-    lastAudioTouchTime = Date.now();
-    event.preventDefault();
-    event.stopPropagation();
-    playSentenceAudio(audioButton);
-  },
-  { passive: false }
-);
-
-function playSentenceAudio(audioButton) {
-  if (!audioButton) {
-    return;
-  }
-
-  speakSentence(audioButton.dataset.speakSentence, audioButton);
-}
-
-function closeGrammarDescriptions(scope = document) {
-  scope
-    .querySelectorAll('.grammar-breakdown > span.is-desc-open')
-    .forEach((item) => {
-      item.classList.remove('is-desc-open');
+  function grade(option) {
+    const card = option.closest('.grammar-card');
+    if (!card) return;
+    stopSpeech();
+    const selected = option.dataset.answerOption || option.textContent.trim();
+    const canonical = card.dataset.answer || answerList(card.dataset.correctAnswers)[0];
+    const correct = answerList(card.dataset.correctAnswers).includes(selected);
+    const acceptable = answerList(card.dataset.acceptableAnswers).includes(selected);
+    const passed = correct || acceptable;
+    card.dataset.attempted = 'true';
+    card.dataset.outcome = passed ? 'correct' : 'wrong';
+    card.querySelectorAll('.options button').forEach((node) => {
+      node.classList.remove('correct', 'wrong');
+      node.setAttribute('aria-pressed', String(node === option));
     });
-}
-
-function positionGrammarDescription(grammarItem) {
-  const card = grammarItem.closest('.grammar-card');
-  const description = grammarItem.querySelector('.grammar-desc');
-
-  if (!card || !description) {
-    return;
-  }
-
-  grammarItem.classList.remove('is-desc-left');
-
-  const previousDisplay = description.style.display;
-  const previousVisibility = description.style.visibility;
-  description.style.display = 'block';
-  description.style.visibility = 'hidden';
-
-  const cardRect = card.getBoundingClientRect();
-  const descriptionRect = description.getBoundingClientRect();
-
-  description.style.display = previousDisplay;
-  description.style.visibility = previousVisibility;
-
-  if (descriptionRect.right > cardRect.right) {
-    grammarItem.classList.add('is-desc-left');
-  }
-}
-
-function shuffle(items) {
-  const shuffledItems = [...items];
-
-  for (let i = shuffledItems.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffledItems[i], shuffledItems[j]] = [shuffledItems[j], shuffledItems[i]];
-  }
-
-  return shuffledItems;
-}
-
-function checkAnswer(button, selected, correct) {
-  const card = button.closest('.grammar-card');
-  const result = card.querySelector('.result');
-  const analysisDiv = card.querySelector('.analysis');
-  const audioButton = card.querySelector('.question-audio-button');
-  const correctAnswers = (card.dataset.correctAnswers || correct)
-    .split('|')
-    .map((answer) => answer.trim())
-    .filter(Boolean);
-  const acceptableAnswers = (card.dataset.acceptableAnswers || '')
-    .split('|')
-    .map((answer) => answer.trim())
-    .filter(Boolean);
-  const isCorrectAnswer = correctAnswers.includes(selected);
-  const isAcceptableAnswer = acceptableAnswers.includes(selected);
-
-  const buttons = card.querySelectorAll('button');
-
-  buttons.forEach((btn) => {
-    btn.classList.remove('correct', 'wrong');
-  });
-
-  if (audioButton) {
-    audioButton.hidden = false;
-    audioButton.dataset.speakSentence = buildSelectedSentence(card, selected);
-  }
-
-  if (isCorrectAnswer) {
-    button.classList.add('correct');
-    result.innerHTML = 'Correct!';
-    revealFullTranslation(card, selected);
-    playAnswerSentence(audioButton);
-    playCorrectSound();
-    renderAnalysis(card, selected);
-  } else if (isAcceptableAnswer) {
-    button.classList.add('correct');
-    result.innerHTML =
-      card.dataset.acceptableMessage || '文法正確，但不是最標準答案。';
-    revealFullTranslation(card, selected);
-    playAnswerSentence(audioButton);
-    renderAnalysis(card, selected);
-  } else {
-    button.classList.add('wrong');
-    result.innerHTML = 'Try again!';
-    resetPromptTranslation(card);
-
-    renderAnalysis(card, correct);
-  }
-}
-
-function playAnswerSentence(audioButton) {
-  if (!audioButton) {
-    return;
-  }
-
-  playSentenceAudio(audioButton);
-}
-
-function buildSelectedSentence(card, selectedAnswer) {
-  const audioButton = card.querySelector('.question-audio-button');
-  const questionTemplate =
-    audioButton?.dataset.questionTemplate ||
-    card.querySelector('.question-text')?.textContent ||
-    '';
-
-  return questionTemplate.trim().replace('___', selectedAnswer);
-}
-
-function revealFullTranslation(card, selectedAnswer) {
-  const translation = card.querySelector('.question-translation');
-
-  if (!translation || !translation.dataset.fullTranslation) {
-    return;
-  }
-
-  translation.textContent =
-    getAnswerTranslation(card, selectedAnswer) ||
-    translation.dataset.fullTranslation;
-  translation.classList.add('is-revealed');
-}
-
-function getAnswerTranslation(card, selectedAnswer) {
-  if (!card.dataset.answerTranslations) {
-    return '';
-  }
-
-  try {
-    const translations = JSON.parse(card.dataset.answerTranslations);
-    return translations[selectedAnswer] || '';
-  } catch (error) {
-    return '';
-  }
-}
-
-function resetPromptTranslation(card) {
-  const translation = card.querySelector('.question-translation');
-
-  if (!translation || !translation.dataset.promptTranslation) {
-    return;
-  }
-
-  translation.textContent = translation.dataset.promptTranslation;
-  translation.classList.remove('is-revealed');
-}
-
-function playCorrectSound() {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioContext) {
-    return;
-  }
-
-  try {
-    grammarAudioContext = grammarAudioContext || new AudioContext();
-
-    if (grammarAudioContext.state === 'suspended') {
-      grammarAudioContext.resume();
+    option.classList.add(passed ? 'correct' : 'wrong');
+    const answer = passed ? selected : canonical;
+    const fullSentence = sentence(card, answer);
+    const result = card.querySelector('.result');
+    const message = passed ? acceptable && card.dataset.acceptableMessage ? card.dataset.acceptableMessage : '答對了！' : '再試一次。';
+    result.textContent = `${message} ${passed ? '本次正確例句' : '參考例答'}：${fullSentence || answer}`;
+    const progress = card.querySelector('.grammar-card__progress');
+    progress.textContent = passed ? '答對' : '再試';
+    const translation = card.querySelector('.question-translation');
+    if (translation) {
+      translation.textContent = passed ? objectData(card.dataset.answerTranslations)[selected] || translation.dataset.fullTranslation : translation.dataset.promptTranslation;
+      translation.classList.toggle('is-revealed', passed);
     }
-
-    const now = grammarAudioContext.currentTime;
-    playTone(523.25, now, 0.11, 0.13);
-    playTone(659.25, now + 0.1, 0.12, 0.13);
-    playTone(783.99, now + 0.21, 0.16, 0.12);
-  } catch (error) {
-    // Audio feedback is optional; answering should keep working if playback fails.
-  }
-}
-
-function playTone(frequency, startTime, duration, volume = 0.1) {
-  const oscillator = grammarAudioContext.createOscillator();
-  const gain = grammarAudioContext.createGain();
-
-  oscillator.type = 'sine';
-  oscillator.frequency.setValueAtTime(frequency, startTime);
-
-  gain.gain.setValueAtTime(0.0001, startTime);
-  gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-  oscillator.connect(gain);
-  gain.connect(grammarAudioContext.destination);
-
-  oscillator.start(startTime);
-  oscillator.stop(startTime + duration + 0.02);
-}
-
-function speakSentence(sentence, button) {
-  if (
-    !sentence ||
-    !window.speechSynthesis ||
-    !window.SpeechSynthesisUtterance
-  ) {
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.resume();
-
-  const utterance = new SpeechSynthesisUtterance(sentence);
-  const voices = window.speechSynthesis.getVoices();
-  const selectedVoice = voices.find(
-    (voice) =>
-      voice.voiceURI === selectedSpeechVoiceURI ||
-      voice.name === selectedSpeechVoiceURI
-  );
-  const speechVoice = selectedVoice || findDefaultSpeechVoice(voices);
-
-  utterance.lang = 'en-US';
-  utterance.rate = 0.7;
-  utterance.pitch = 1;
-  utterance.volume = 1;
-
-  if (speechVoice) {
-    utterance.voice = speechVoice;
-    utterance.lang = utterance.voice.lang;
-  }
-
-  if (button) {
-    button.classList.add('is-speaking');
-  }
-
-  utterance.onend = () => {
-    if (button) {
-      button.classList.remove('is-speaking');
+    const audio = card.querySelector('.question-audio-button');
+    if (audio) {
+      audio.dataset.speakSentence = fullSentence;
+      audio.hidden = !speechSupported() || !fullSentence;
     }
-  };
-
-  utterance.onerror = () => {
-    if (button) {
-      button.classList.remove('is-speaking');
+    renderAnalysis(card, selected, canonical);
+    const state = groups.get(card.closest('.grammar-card-group'));
+    if (state) updateProgress(state);
+    if (passed) {
+      if (autoplay) speak(audio);
+      correctSound();
     }
-  };
-
-  window.speechSynthesis.speak(utterance);
-}
-
-function renderAnalysis(card, selectedAnswer) {
-  const analysisDiv = card.querySelector('.analysis');
-  const data = JSON.parse(analysisDiv.dataset.analysis);
-  const selectedNotes = getAnalysisNotes(card, selectedAnswer);
-
-  let html = '<div class="grammar-breakdown">';
-  const notes = [];
-
-  data.forEach((item) => {
-    if (item.label === 'Note') {
-      notes.push(selectedNotes.shift() || item.desc || item.word || '');
-      return;
-    }
-
-    let cls = '';
-
-    switch (item.label) {
-      case 'S':
-      case 'Subj':
-        cls = 'grammar-subject';
-        break;
-
-      case 'Poss':
-        cls = 'grammar-possessive';
-        break;
-
-      case 'Obj':
-        cls = 'grammar-object';
-        break;
-
-      case 'Be':
-        cls = 'grammar-beverb';
-        break;
-
-      case 'Art':
-        cls = 'grammar-article';
-        break;
-
-      case 'N':
-        cls = 'grammar-noun';
-        break;
-
-      case 'V':
-        cls = 'grammar-verb';
-        break;
-
-      case 'Adj':
-        cls = 'grammar-adj';
-        break;
-
-      case 'Prep':
-        cls = 'grammar-prep';
-        break;
-
-      case 'Time':
-        cls = 'grammar-time';
-        break;
-
-      case 'Place':
-        cls = 'grammar-place';
-        break;
-
-      default:
-        cls = 'grammar-default';
-    }
-
-    html += `
-        <span class="${cls}">
-            <span class="word">${item.word}</span>
-            ${item.kk ? `<span class="kk">${item.kk}</span>` : ''}
-
-            <small>${item.label}</small>
-
-            <div class="grammar-desc">
-                ${item.kk ? `<strong>KK: ${item.kk}</strong><br>` : ''}
-                ${item.desc || ''}
-            </div>
-        </span>
-    `;
-  });
-
-  html += '</div>';
-
-  notes.forEach((note) => {
-    html += `<div class="grammar-note">${note}</div>`;
-  });
-
-  analysisDiv.innerHTML = html;
-}
-
-function getAnalysisNotes(card, selectedAnswer) {
-  if (!card.dataset.analysisNotes) {
-    return [];
   }
 
-  try {
-    const notes = JSON.parse(card.dataset.analysisNotes);
-    const selectedNotes = notes[selectedAnswer] || [];
-
-    return Array.isArray(selectedNotes) ? [...selectedNotes] : [selectedNotes];
-  } catch (error) {
-    return [];
+  function resetCard(card) {
+    delete card.dataset.attempted;
+    delete card.dataset.outcome;
+    card.querySelectorAll('.options button').forEach((node) => {
+      node.classList.remove('correct', 'wrong');
+      node.setAttribute('aria-pressed', 'false');
+    });
+    card.querySelector('.result').textContent = '';
+    card.querySelector('.analysis').replaceChildren();
+    card.querySelector('.grammar-card__progress').textContent = '未作答';
+    const translation = card.querySelector('.question-translation');
+    if (translation) {
+      translation.textContent = translation.dataset.promptTranslation;
+      translation.classList.remove('is-revealed');
+    }
+    const audio = card.querySelector('.question-audio-button');
+    if (audio) { audio.hidden = true; audio.dataset.speakSentence = ''; audio.classList.remove('is-speaking'); }
   }
-}
+
+  function initializeGroup(group) {
+    const cards = Array.from(group.querySelectorAll('.grammar-card'));
+    if (!cards.length) return;
+    group.classList.add('grammar-carousel');
+    group.setAttribute('aria-label', '文法互動練習');
+    const controls = element('div', 'grammar-carousel__controls');
+    const prev = button('grammar-carousel__button', '上一題');
+    const next = button('grammar-carousel__button', '下一題');
+    const reset = button('grammar-carousel__reset', '重做本組');
+    const status = element('div', 'grammar-carousel__status');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    controls.append(prev, next, reset);
+    group.append(status, controls);
+    const state = { cards, index: 0, prev, next, status };
+    groups.set(group, state);
+    prev.addEventListener('click', () => showCard(state, state.index - 1));
+    next.addEventListener('click', () => showCard(state, state.index + 1));
+    reset.addEventListener('click', () => {
+      cards.forEach(resetCard);
+      stopSpeech();
+      showCard(state, 0);
+    });
+    group.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.isContentEditable ||
+        event.target.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showCard(state, state.index + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    cards.forEach((card) => {
+      card.querySelectorAll('.options button').forEach((option) => option.addEventListener('click', () => grade(option)));
+      card.querySelector('.question-audio-button')?.addEventListener('click', (event) => speak(event.currentTarget));
+      resetCard(card);
+    });
+    showCard(state, 0);
+  }
+
+  function initialize() {
+    const allGroups = Array.from(document.querySelectorAll('.grammar-card-group'));
+    if (!allGroups.length || document.querySelector('.grammar-voice-control')) return;
+    initializeVoiceControl(allGroups[0]);
+    allGroups.forEach(initializeGroup);
+  }
+
+  // Preserve compatibility with any old inline card markup while new templates use listeners.
+  window.checkAnswer = (option) => grade(option);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  else initialize();
+})();

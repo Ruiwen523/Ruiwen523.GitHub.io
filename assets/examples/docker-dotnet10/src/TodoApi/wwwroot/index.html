@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker × .NET 10｜待辦事項實作</title>
+  <style>
+    :root{color-scheme:light;--ink:#142c40;--muted:#53687a;--line:#d8e3e9;--accent:#087f8c}
+    *{box-sizing:border-box}body{margin:0;background:#eef3f6;color:var(--ink);font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}
+    header{background:#102c43;color:#fff;padding:38px max(24px,calc((100% - 1120px)/2));border-bottom:5px solid #22baa8}
+    header small{color:#8be3d5;letter-spacing:2px;font-weight:700}h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:12px 0}header p{color:#c7d7e3;margin:0;max-width:900px}
+    main{max-width:1168px;margin:26px auto;padding:0 24px}h2{font-size:21px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 15px #173b4e08}.status{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}.chip{display:inline-block;background:#e8f5f2;color:#086653;border:1px solid #b0ddce;border-radius:8px;padding:6px 12px;font-size:14px}.chip.bad{background:#fff0ed;color:#9b331f;border-color:#edc5bc}
+    .flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.flow b{padding:10px 18px;border:1px solid #476478;border-radius:8px;font-size:14px}.flow span{color:#8be3d5}
+    form{display:flex;gap:10px}input[type=text]{min-width:0;flex:1;border:1px solid #b7c9d4;border-radius:7px;padding:11px;font:inherit}button{cursor:pointer;font:inherit;font-weight:600;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:white;padding:9px 14px}button.secondary{background:white;color:var(--accent)}button.delete{background:white;color:#9b331f;border-color:#e2c5bf;font-size:13px;padding:5px 10px}button:disabled{opacity:.5;cursor:wait}
+    #todos{list-style:none;padding:0;margin:20px 0 0}#todos li{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}#todos input{width:18px;height:18px;accent-color:var(--accent)}#todos .title{flex:1;overflow-wrap:anywhere}#todos .done{text-decoration:line-through;color:var(--muted)}.empty,.note{color:var(--muted);font-size:14px}.count{color:var(--muted);font-size:14px;font-weight:400;margin-left:8px}
+    pre{background:#102c43;color:#d7f1ec;border-radius:8px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;min-height:220px;max-height:470px;overflow:auto}code{font-family:ui-monospace,Consolas,monospace}.steps{padding-left:21px;color:var(--muted);font-size:14px}.steps li{margin:9px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}#message{min-height:25px;font-size:14px;color:#9b331f}footer{font-size:13px;color:var(--muted);margin:22px 0 30px}a{color:var(--accent)}@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:0 14px}.card{padding:18px}form{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header>
+    <small>CONTAINER WORKSHOP · ASP.NET CORE 10</small>
+    <h1>Docker × .NET 10 待辦事項實作</h1>
+    <p>同一個作品，串起 HTTP 請求、API 容器與 PostgreSQL。下方資料直接來自 API；重建 API 容器後，可重新整理確認資料是否保留。</p>
+    <div class="flow" aria-label="系統架構"><b>瀏覽器</b><span>→</span><b>API · 8080</b><span>→</span><b>PostgreSQL · 5432</b><span>→</span><b>Named volume</b></div>
+  </header>
+  <main>
+    <div class="status" aria-live="polite"><span id="live" class="chip">API 存活：檢查中</span><span id="ready" class="chip">資料庫就緒：檢查中</span><span class="chip">資料來源：同源 /todos</span></div>
+    <div class="grid">
+      <section class="card">
+        <div class="toolbar"><h2>我的待辦事項 <span id="count" class="count"></span></h2><button id="refresh" type="button" class="secondary">重新整理</button></div>
+        <form id="create"><label for="title" hidden>新增待辦事項</label><input id="title" type="text" maxlength="120" placeholder="輸入一項待辦事項（最多 120 字）" required><button type="submit">新增</button></form>
+        <p id="message" role="status"></p>
+        <ul id="todos"></ul>
+        <p class="note">勾選方框會呼叫 PUT 更新完成狀態；刪除按鈕會送出 DELETE。沒有預載或模擬資料。</p>
+      </section>
+      <section class="card">
+        <h2>HTTP 請求與回應</h2>
+        <p class="note">顯示最近一次待辦事項請求，方便對照文章中的狀態碼與 JSON。</p>
+        <pre id="response" aria-live="polite">正在讀取 API…</pre>
+        <h2>持久化驗收</h2>
+        <ol class="steps"><li>新增一筆名稱容易辨認的待辦事項。</li><li>在終端機執行 <code>docker compose up -d --force-recreate api</code>。</li><li>等待健康檢查成功，再按「重新整理」確認資料仍存在。</li></ol>
+      </section>
+    </div>
+    <footer>本頁是教學用操作介面，未提供使用者登入。預設僅綁定本機 127.0.0.1；正式公開服務前應補上適合產品的驗證與授權。</footer>
+  </main>
+  <script>
+    const list=document.querySelector('#todos'),message=document.querySelector('#message'),response=document.querySelector('#response');
+    const request=async(method,path,body)=>{
+      const res=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+      const raw=await res.text();let data;try{data=raw?JSON.parse(raw):null}catch{data=raw}
+      response.textContent=`${method} ${path}\nHTTP ${res.status} ${res.statusText}\n${res.headers.get('location')?'Location: '+res.headers.get('location')+'\n':''}\n${typeof data==='string'?data:JSON.stringify(data,null,2)??'(no content)'}`;
+      if(!res.ok)throw new Error(`HTTP ${res.status}：${typeof data==='object'?(data?.detail??data?.title??JSON.stringify(data)):data}`);
+      return data;
+    };
+    async function health(){
+      await Promise.all([['live','API 存活'],['ready','資料庫就緒']].map(async([kind,label])=>{const el=document.querySelector('#'+kind);try{const r=await fetch('/health/'+kind);el.textContent=label+'：'+(r.ok?'正常':'未通過');el.classList.toggle('bad',!r.ok)}catch{el.textContent=label+'：無法連線';el.classList.add('bad')}}));
+    }
+    async function load(showResponse=true){
+      const items=showResponse?await request('GET','/todos'):await fetch('/todos').then(async r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()});
+      list.replaceChildren();document.querySelector('#count').textContent=`${items.length} 筆`;
+      if(!items.length){const li=document.createElement('li');li.className='empty';li.textContent='目前沒有待辦事項，新增第一筆資料開始驗收。';list.append(li)}
+      for(const todo of items){
+        const li=document.createElement('li'),check=document.createElement('input'),title=document.createElement('span'),remove=document.createElement('button');
+        check.type='checkbox';check.checked=todo.isCompleted;check.setAttribute('aria-label',`切換完成狀態：${todo.title}`);title.className='title'+(todo.isCompleted?' done':'');title.textContent=todo.title;remove.className='delete';remove.textContent='刪除';
+        check.addEventListener('change',()=>act(async()=>{await request('PUT',`/todos/${todo.id}`,{title:todo.title,isCompleted:check.checked});await load(false)}));
+        remove.addEventListener('click',()=>act(async()=>{await request('DELETE',`/todos/${todo.id}`);await load(false)}));li.append(check,title,remove);list.append(li);
+      }
+    }
+    async function act(fn){message.textContent='';try{await fn()}catch(e){message.textContent=e.message}await health()}
+    document.querySelector('#create').addEventListener('submit',e=>{e.preventDefault();const input=document.querySelector('#title');act(async()=>{await request('POST','/todos',{title:input.value,isCompleted:false});input.value='';await load(false)})});
+    document.querySelector('#refresh').addEventListener('click',()=>act(()=>load()));act(()=>load());
+  </script>
+</body>
+</html>
