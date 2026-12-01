@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "EXAMPLE_PENDING_COMPANY_VALIDATION",
+  "notice": "純範例；所有識別碼、SHA、網址、時間與身分代號均非實際公司驗收紀錄。填寫後另存內部受管文件。",
+  "recordId": "EXAMPLE-UAT-0001",
+  "environment": "UAT",
+  "artifactId": "EXAMPLE-release-demo-v1.0.0-build123",
+  "full40sha": "0123456789abcdef0123456789abcdef01234567",
+  "sourceBuild": {
+    "jobFullName": "Company/CI/build",
+    "buildNumber": 123,
+    "buildUrl": "https://jenkins.example.invalid/job/Company/job/CI/job/build/123/",
+    "version": "v1.0.0",
+    "sourceRef": "refs/tags/v1.0.0",
+    "pipelineDefinitionRef": "EXAMPLE-internal-protected-pipeline-repository@approved-commit"
+  },
+  "checksum": {
+    "algorithm": "SHA256",
+    "fileName": "EXAMPLE-release-demo-v1.0.0.zip",
+    "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "verificationStatus": "PENDING_COMPANY_VALIDATION",
+    "verifiedAt": null,
+    "sameBytesAsSitArtifact": null
+  },
+  "approver": {
+    "exampleIdentity": "EXAMPLE_UAT_APPROVER",
+    "requiredAdGroup": "Jenkins-UAT-Deployers",
+    "changeTicket": "EXAMPLE-CHANGE-0001",
+    "status": "PENDING",
+    "approvedAt": null,
+    "requesterAndApproverSeparationVerified": null
+  },
+  "testEvidence": {
+    "status": "PENDING_COMPANY_VALIDATION",
+    "junitReportUrl": "https://jenkins.example.invalid/job/Company/job/CI/job/build/123/testReport/",
+    "expectedBaselineCaseCount": 15,
+    "actualCaseCount": null,
+    "failedCount": null,
+    "sitRecordId": "EXAMPLE-SIT-0001",
+    "adPermissionEvidenceReference": "EXAMPLE-INTERNAL-EVIDENCE-0001",
+    "healthCheck": {
+      "url": "https://uat.example.invalid/health",
+      "status": "NOT_RUN",
+      "httpStatus": null,
+      "capturedAt": null
+    },
+    "deployedInfoMatchesArtifact": null
+  },
+  "previousArtifact": {
+    "artifactId": "EXAMPLE-release-demo-v0.9.0-build122",
+    "full40sha": "fedcba9876543210fedcba9876543210fedcba98",
+    "sha256": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    "recordId": "EXAMPLE-UAT-0000",
+    "rollbackCandidateVerified": null
+  },
+  "deploymentOutcome": "NOT_RUN",
+  "recordedAt": "2026-12-01T00:00:00Z"
+}

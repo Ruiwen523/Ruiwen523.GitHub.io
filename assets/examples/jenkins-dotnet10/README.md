@@ -2,6 +2,16 @@
 
 這是第一階段的原生 Windows 練習：開發 .NET 10 API、推送 Git、由 Jenkins 建置與部署。Docker 不在本階段的必要環境中。
 
+## 到公司部署前，先看公司擴充資料
+
+`company/README.md` 與 `company/company-deployment-checklist.md` 提供公司 Windows 服務安裝、AD／LDAP 認證、公司 Git Server 與 SIT／UAT 分權的操作順序。另附 AD 群組申請、Jenkins 權限矩陣與部署紀錄範本。
+
+公司擴充是依官方文件整理的設計與待驗收範本，**沒有在本機 AD／LDAP 或公司環境實測**。`Jenkins-SIT-Deployers` 供廠商與內部 SIT 發布者使用，`Jenkins-UAT-Deployers` 僅供指定內部發布者使用；需要兩個環境權限的人加入兩個群組。
+
+公司請使用獨立的 `JENKINS_HOME` 與部署設定，依 `company/` 文件安裝常駐服務。下列 `lab/` 腳本仍只供單人練習；其 bootstrap 會在每次啟動套回本機認證與登入後完整控制，不能拿它維護公司的 AD／LDAP 與角色授權設定。
+
+範本內只有虛構資料；填妥的公司主機、帳號與驗收紀錄應保存於公司內部文件系統，密碼與金鑰則存放在核准的憑證管理系統。
+
 ## 可以學到什麼
 
 - Branch 與 Tag 是 Git 來源；掃描、Webhook 與人工操作是觸發原因；部署核准是另一道關卡。
