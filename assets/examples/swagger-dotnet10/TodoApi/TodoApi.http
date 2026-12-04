@@ -1,0 +1,64 @@
+@baseUrl = http://127.0.0.1:5086
+@todoId = 1
+
+### Public liveness (200)
+GET {{baseUrl}}/healthz
+Accept: application/json
+
+### OpenAPI document in Development (200)
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json
+
+### Missing bearer token (401)
+GET {{baseUrl}}/todos
+Accept: application/problem+json
+
+### Read with a valid reader token (200)
+GET {{baseUrl}}/todos?isComplete=false
+Authorization: Bearer {{$dotenv TODO_DEMO_READER_TOKEN}}
+Accept: application/json
+
+### Reader cannot write (403)
+POST {{baseUrl}}/todos
+Authorization: Bearer {{$dotenv TODO_DEMO_READER_TOKEN}}
+Content-Type: application/json
+Accept: application/problem+json
+
+{"title":"Write should be denied","isComplete":false}
+
+### Create with a writer token (201). Copy the returned id to the todoId variable.
+POST {{baseUrl}}/todos
+Authorization: Bearer {{$dotenv TODO_DEMO_WRITER_TOKEN}}
+Content-Type: application/json
+Accept: application/json
+
+{"title":"Learn Swagger UI","isComplete":false}
+
+### Find the new todo (200)
+GET {{baseUrl}}/todos/{{todoId}}
+Authorization: Bearer {{$dotenv TODO_DEMO_READER_TOKEN}}
+Accept: application/json
+
+### Replace both fields (204)
+PUT {{baseUrl}}/todos/{{todoId}}
+Authorization: Bearer {{$dotenv TODO_DEMO_WRITER_TOKEN}}
+Content-Type: application/json
+
+{"title":"Learn Swagger UI","isComplete":true}
+
+### Reject a blank title (400)
+POST {{baseUrl}}/todos
+Authorization: Bearer {{$dotenv TODO_DEMO_WRITER_TOKEN}}
+Content-Type: application/json
+Accept: application/problem+json
+
+{"title":"   ","isComplete":false}
+
+### Delete (204)
+DELETE {{baseUrl}}/todos/{{todoId}}
+Authorization: Bearer {{$dotenv TODO_DEMO_WRITER_TOKEN}}
+
+### Verify deletion (404)
+GET {{baseUrl}}/todos/{{todoId}}
+Authorization: Bearer {{$dotenv TODO_DEMO_READER_TOKEN}}
+Accept: application/problem+json

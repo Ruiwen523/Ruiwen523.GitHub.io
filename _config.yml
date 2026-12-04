@@ -219,6 +219,7 @@ exclude:
   - "package*.json"
   # Served by the .NET API; the complete source remains in the downloadable ZIP.
   - assets/examples/jenkins-dotnet10/src/ReleaseDemo.Api/wwwroot
+  - assets/examples/swagger-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
