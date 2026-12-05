@@ -222,6 +222,7 @@ exclude:
   - assets/examples/swagger-dotnet10
   - assets/examples/redis-multi-ap
   - assets/examples/httpclient-dotnet10
+  - assets/examples/worker-sqlserver-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
