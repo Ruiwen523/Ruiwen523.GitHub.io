@@ -1,0 +1,41 @@
+name: redis-multi-ap-demo
+
+x-application: &application
+  image: redis-multi-ap-demo:net10
+  build: .
+  depends_on:
+    redis:
+      condition: service_healthy
+  environment: &app-environment
+    DOTNET_ENVIRONMENT: Development
+    ASPNETCORE_HTTP_PORTS: "8080"
+    ConnectionStrings__Redis: redis:6379
+    DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD before running docker compose}
+    SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-300}
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  ap-a:
+    <<: *application
+    environment:
+      <<: *app-environment
+      INSTANCE_ID: A
+    ports: ["127.0.0.1:5081:8080"]
+  ap-b:
+    <<: *application
+    environment:
+      <<: *app-environment
+      INSTANCE_ID: B
+    ports: ["127.0.0.1:5082:8080"]
+
+volumes:
+  redis-data:
