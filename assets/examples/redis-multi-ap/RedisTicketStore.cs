@@ -1,4 +1,6 @@
+using System.Security.Claims;
 using System.Security.Cryptography;
+using System.Text;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
@@ -9,35 +11,78 @@ namespace RedisMultiAp;
 internal sealed class RedisTicketStore(
     IDatabase database, IDataProtectionProvider provider, TimeProvider clock, string keyPrefix) : ITicketStore
 {
-    private readonly IDataProtector protector = provider.CreateProtector("RedisMultiAp.AuthenticationTicket.v1");
+    private const int HexLength = 64;
+    private const int GenerationPrefixLength = HexLength + 1;
+    private const string RenewCurrent = """
+        local current = redis.call('GET', KEYS[1])
+        if current and string.sub(current, 1, #ARGV[1]) == ARGV[1] then
+            redis.call('SET', KEYS[1], ARGV[2], 'PX', ARGV[3])
+            return 1
+        end
+        return 0
+        """;
+    private const string RemoveCurrent = """
+        local current = redis.call('GET', KEYS[1])
+        if current and string.sub(current, 1, #ARGV[1]) == ARGV[1] then
+            return redis.call('DEL', KEYS[1])
+        end
+        return 0
+        """;
+
+    private readonly IDataProtector protector = provider.CreateProtector("RedisMultiAp.AccountTicket.v1");
 
     public async Task<string> StoreAsync(AuthenticationTicket ticket)
     {
-        string id = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
-        byte[] value = protector.Protect(TicketSerializer.Default.Serialize(ticket));
-        bool stored = await database.StringSetAsync(keyPrefix + id, value, RemainingLifetime(ticket), When.NotExists);
-        return stored ? id : throw new InvalidOperationException("Could not allocate a unique authentication ticket.");
+        string accountHash = AccountHash(ticket)
+            ?? throw new InvalidOperationException("Authentication tickets must identify a stable account.");
+        string generation = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+        byte[] value = ProtectTicket(generation, ticket);
+        TimeSpan ttl = RemainingLifetime(ticket)
+            ?? throw new InvalidOperationException("Authentication tickets must have a future expiration.");
+
+        // A single write replaces the previous generation and sets the new TTL.
+        if (!await database.StringSetAsync(keyPrefix + accountHash, value, ttl))
+        {
+            throw new InvalidOperationException("Could not store the authentication ticket.");
+        }
+
+        return $"{accountHash}:{generation}";
     }
 
     public async Task RenewAsync(string key, AuthenticationTicket ticket)
     {
-        byte[] value = protector.Protect(TicketSerializer.Default.Serialize(ticket));
-        // A renew cannot recreate a ticket already deleted by logout or Redis expiry.
-        await database.StringSetAsync(keyPrefix + key, value, RemainingLifetime(ticket), When.Exists);
+        if (!TryParseHandle(key, out string accountHash, out string generation)
+            || AccountHash(ticket) != accountHash || RemainingLifetime(ticket) is not { } ttl)
+        {
+            return;
+        }
+
+        byte[] value = ProtectTicket(generation, ticket);
+        long milliseconds = (long)Math.Ceiling(ttl.TotalMilliseconds);
+        await database.ScriptEvaluateAsync(
+            RenewCurrent, [keyPrefix + accountHash], [$"{generation}:", value, milliseconds]);
     }
 
     public async Task<AuthenticationTicket?> RetrieveAsync(string key)
     {
-        byte[]? value = (byte[]?)await database.StringGetAsync(keyPrefix + key);
-        if (value is null)
+        if (!TryParseHandle(key, out string accountHash, out string generation))
+        {
+            return null;
+        }
+
+        byte[]? value = (byte[]?)await database.StringGetAsync(keyPrefix + accountHash);
+        if (value is null || value.Length <= GenerationPrefixLength
+            || !value.AsSpan().StartsWith(Encoding.ASCII.GetBytes($"{generation}:")))
         {
             return null;
         }
 
         try
         {
-            var ticket = TicketSerializer.Default.Deserialize(protector.Unprotect(value));
-            return ticket?.Properties.ExpiresUtc > clock.GetUtcNow() ? ticket : null;
+            var ticket = TicketSerializer.Default.Deserialize(protector.Unprotect(value[GenerationPrefixLength..]));
+            return ticket is not null && AccountHash(ticket) == accountHash && RemainingLifetime(ticket) is not null
+                ? ticket
+                : null;
         }
         catch (CryptographicException error) when (error.InnerException is not RedisException)
         {
@@ -46,13 +91,45 @@ internal sealed class RedisTicketStore(
         }
     }
 
-    public async Task RemoveAsync(string key) => await database.KeyDeleteAsync(keyPrefix + key);
-
-    private TimeSpan RemainingLifetime(AuthenticationTicket ticket)
+    public async Task RemoveAsync(string key)
     {
-        DateTimeOffset expires = ticket.Properties.ExpiresUtc
-            ?? throw new InvalidOperationException("Authentication tickets must have an expiration.");
-        TimeSpan ttl = expires - clock.GetUtcNow();
-        return ttl > TimeSpan.Zero ? ttl : throw new InvalidOperationException("Authentication ticket already expired.");
+        if (TryParseHandle(key, out string accountHash, out string generation))
+        {
+            await database.ScriptEvaluateAsync(RemoveCurrent, [keyPrefix + accountHash], [$"{generation}:"]);
+        }
+    }
+
+    private byte[] ProtectTicket(string generation, AuthenticationTicket ticket)
+    {
+        byte[] prefix = Encoding.ASCII.GetBytes($"{generation}:");
+        byte[] protectedTicket = protector.Protect(TicketSerializer.Default.Serialize(ticket));
+        return [.. prefix, .. protectedTicket];
+    }
+
+    private static string? AccountHash(AuthenticationTicket ticket)
+    {
+        string? accountId = ticket.Principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        return string.IsNullOrWhiteSpace(accountId)
+            ? null
+            : Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(accountId)));
+    }
+
+    private static bool TryParseHandle(string handle, out string accountHash, out string generation)
+    {
+        accountHash = generation = string.Empty;
+        if (handle.Length != 2 * HexLength + 1 || handle[HexLength] != ':')
+        {
+            return false;
+        }
+
+        accountHash = handle[..HexLength];
+        generation = handle[GenerationPrefixLength..];
+        return accountHash.All(char.IsAsciiHexDigitUpper) && generation.All(char.IsAsciiHexDigitUpper);
+    }
+
+    private TimeSpan? RemainingLifetime(AuthenticationTicket ticket)
+    {
+        TimeSpan? ttl = ticket.Properties.ExpiresUtc - clock.GetUtcNow();
+        return ttl > TimeSpan.Zero ? ttl : null;
     }
 }
