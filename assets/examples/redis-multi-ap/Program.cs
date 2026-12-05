@@ -44,7 +44,7 @@ builder.Services.AddDataProtection()
     .PersistKeysToStackExchangeRedis(redis, $"{keyNamespace}:dp-keys");
 builder.Services.AddSingleton<ITicketStore>(services => new RedisTicketStore(
     redis.GetDatabase(), services.GetRequiredService<IDataProtectionProvider>(),
-    TimeProvider.System, $"{keyNamespace}:ticket:"));
+    TimeProvider.System, $"{keyNamespace}:account-ticket:"));
 
 const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
 builder.Services.AddAuthentication(scheme).AddCookie(scheme, options =>
@@ -122,7 +122,8 @@ app.MapPost("/login", async (LoginInput input, HttpContext context) =>
         return Results.Conflict(new { error = "Log out before creating another login." });
     }
 
-    var identity = new ClaimsIdentity([new Claim(ClaimTypes.Name, "demo")], scheme);
+    var identity = new ClaimsIdentity(
+        [new Claim(ClaimTypes.NameIdentifier, "demo-account"), new Claim(ClaimTypes.Name, "demo")], scheme);
     await context.SignInAsync(scheme, new ClaimsPrincipal(identity), new AuthenticationProperties
     {
         AllowRefresh = false
