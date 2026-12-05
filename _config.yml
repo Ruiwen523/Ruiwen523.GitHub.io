@@ -224,6 +224,7 @@ exclude:
   - assets/examples/httpclient-dotnet10
   - assets/examples/worker-sqlserver-dotnet10
   - assets/examples/rabbitmq-outbox-dotnet10
+  - assets/examples/rabbitmq-replay-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
