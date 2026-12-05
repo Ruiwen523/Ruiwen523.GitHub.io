@@ -1,0 +1,21 @@
+name: httpclient-dotnet10-demo
+
+services:
+  order-api:
+    build:
+      context: .
+      target: order-api
+    depends_on:
+      - inventory-api
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      Inventory__BaseAddress: http://inventory-api:8080/
+    ports: ["127.0.0.1:5091:8080"]
+
+  inventory-api:
+    build:
+      context: .
+      target: inventory-api
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+    ports: ["127.0.0.1:5092:8080"]

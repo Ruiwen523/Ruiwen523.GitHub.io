@@ -221,6 +221,7 @@ exclude:
   - assets/examples/jenkins-dotnet10/src/ReleaseDemo.Api/wwwroot
   - assets/examples/swagger-dotnet10
   - assets/examples/redis-multi-ap
+  - assets/examples/httpclient-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
