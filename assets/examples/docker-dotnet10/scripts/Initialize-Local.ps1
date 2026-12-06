@@ -10,7 +10,7 @@ if (-not (Test-Path -LiteralPath $secretFile)) {
     $random = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try { $random.GetBytes($bytes) } finally { $random.Dispose() }
     $encoding = New-Object System.Text.UTF8Encoding($false)
-    [System.IO.File]::WriteAllText($secretFile, [Convert]::ToBase64String($bytes), $encoding)
+    [System.IO.File]::WriteAllText($secretFile, ('Aa9!' + [Convert]::ToBase64String($bytes)), $encoding)
     Write-Host 'Created ignored local database secret; value is not printed.'
 } else {
     Write-Host 'Existing local database secret preserved.'
@@ -21,4 +21,4 @@ if (-not (Test-Path -LiteralPath $environmentFile)) {
     Write-Host 'Created ignored .env from .env.example.'
 }
 Write-Host 'Next: docker compose up -d --build'
-Write-Host 'PostgreSQL initialization variables affect only a new empty database volume.'
+Write-Host 'SQL Server uses the initial password only when it creates the database volume.'

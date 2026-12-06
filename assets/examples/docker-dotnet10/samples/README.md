@@ -14,9 +14,9 @@
 
 1. 安裝受支援的 Linux、Docker Engine 與 Compose plugin，確認目標主機是 amd64。這裡不在主機安裝 .NET SDK；映像已含 runtime。
 2. 將 `compose.single-host.yaml` 放到主機的專用部署目錄，命名 `compose.yaml`。這是**獨立完整檔**，不和本機 Compose 疊加，因此不會遇到 ports merge。
-3. 準備 `.env`：`TODO_IMAGE=ghcr.io/自己的小寫owner/docker-dotnet10-todo:sha-完整SHA`、`DB_PASSWORD_FILE=/絕對路徑/db-password.txt`、`DB_NAME=todo`、`DB_USER=todo`、`API_PORT=5098`。`.env` 不存密碼，並限制部署目錄權限。
-4. 在主機建立隨機 secret 檔，勿打印密碼；檔案須讓容器 `app` UID 1654 可以讀取，其他使用者不能任意讀取。Compose 的 file secret 是 bind mount，`uid/gid/mode` 不能替宿主檔案修權限。可由管理者採檔案 owner/ACL 明確授權 UID 1654，並確認 Docker daemon 能讀取來源。
-5. `docker compose pull`，先檢視版本與備份，再 `docker compose up -d`；確認 migrator exit 0、DB/API healthy。API 仍只綁主機 127.0.0.1:5098，DB 沒有發布 5432。
+3. 準備 `.env`，設定 `TODO_IMAGE=ghcr.io/自己的小寫owner/docker-dotnet10-todo:sha-完整SHA`、`DB_PASSWORD_FILE=/絕對路徑/db-password.txt`、`DB_NAME=todo`、`API_PORT=5098`。密碼值另存於 secret 檔。
+4. 在主機建立符合 SQL Server 複雜度規則的隨機 secret。檔案必須可由容器內 API 的 `app` 和資料庫的 `mssql` 身分讀取。Compose 的 file secret 採 bind mount，需要依實際映像的使用者配置宿主權限。
+5. `docker compose pull`，先檢視版本與備份，再 `docker compose up -d`。確認 migrator exit 0、DB 和 API 均為 healthy。API 只綁主機 `127.0.0.1:5098`，SQL Server 的 `1433` 保留在 Compose 內部網路。
 6. 用 `ssh -L 15098:127.0.0.1:5098 使用者@主機`，從自己的瀏覽器開 `http://127.0.0.1:15098`，核對真實 CRUD 與健康狀態；本機端採不同埠，避免與本機作品的 5098 衝突。
 
 HTTP 驗收可在本機執行 `Verify-Http.ps1 -BaseUrl http://127.0.0.1:15098`，不帶 `-RecreateServices`。容器重建與資料保存驗收須透過 SSH 在遠端部署目錄操作遠端 Docker Engine，並以同一筆待辦事項的 id 核對重建前後結果。本機的 `Verify-Persistence.ps1` 會切回本機範例目錄並操作目前 Docker context，不能只把 BaseUrl 改成 tunnel 位址就用來驗證遠端保存。
@@ -28,8 +28,8 @@ API 在容器內使用 HTTP，範例沒有開啟自動信任任何 forwarded hea
 ## 升級與備份
 
 - 使用新的 commit tag／digest 拉取同一組 API/migrator；啟動 API 前執行一次 migrator。`docker compose run --rm migrator` 可以明確重跑既有 migration 檢查，但不能拿未知 migration 直接改正式 DB。
-- 適用 PostgreSQL 18 的資料卷掛載點是 `/var/lib/postgresql`。資料卷不是備份；不要靠複製執行中的 DB 目錄，應使用 `pg_dump`／`pg_restore` 或 PostgreSQL 支援的一致性備份方法，並實際演練還原。
-- 把 `POSTGRES_PASSWORD_FILE` 的檔案內容改掉，不會替既有 DB 帳號換密碼；初始化變數只作用於空資料卷。輪替必須協調 DB 角色密碼、secret 與應用程式重啟。
+- SQL Server 的資料卷掛載點是 `/var/opt/mssql`。請用 SQL Server 的 `BACKUP DATABASE` 備份並保存至獨立位置，並以 `RESTORE DATABASE` 演練復原。
+- 容器以 `MSSQL_SA_PASSWORD` 初始化新資料卷。既有登入的密碼輪替須協調 SQL Server 登入變更、secret 更新與應用程式重啟。
 - 應用程式映像回退不會撤銷 migration。schema 變更需設計相容性及備份／還原，不能把 `down -v` 當成升級或修復指令。
 
-官方參考：[GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)、[Docker GitHub Actions](https://docs.docker.com/build/ci/github-actions/)、[Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)、[PostgreSQL 官方映像](https://hub.docker.com/_/postgres)、[EF Core migration](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying)。
+官方參考：[GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)、[Docker GitHub Actions](https://docs.docker.com/build/ci/github-actions/)、[Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)、[SQL Server Linux 容器](https://learn.microsoft.com/en-us/sql/linux/install-upgrade/quickstart-install-docker)、[EF Core migration](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying)。

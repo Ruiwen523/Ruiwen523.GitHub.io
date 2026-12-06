@@ -1,5 +1,0 @@
-.env
-.git
-bin/
-obj/
-*.user

@@ -1,0 +1,56 @@
+name: sqlserver-multi-ap-demo
+
+x-application: &application
+  image: sqlserver-multi-ap-demo:net10
+  build: .
+  healthcheck:
+    test: ["CMD", "dotnet", "SqlServerMultiAp.dll", "--healthcheck"]
+    interval: 3s
+    timeout: 4s
+    retries: 15
+  environment: &app-environment
+    DOTNET_ENVIRONMENT: Development
+    ASPNETCORE_HTTP_PORTS: "8080"
+    Database__Server: sqlserver,1433
+    MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before running docker compose}
+    DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD before running docker compose}
+    SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-300}
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before running docker compose}
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1" >/dev/null'
+      interval: 3s
+      timeout: 5s
+      retries: 25
+      start_period: 10s
+  ap-a:
+    <<: *application
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      <<: *app-environment
+      INSTANCE_ID: A
+    ports: ["127.0.0.1:${AP_A_PORT:-5081}:8080"]
+  ap-b:
+    <<: *application
+    depends_on:
+      ap-a:
+        condition: service_healthy
+    environment:
+      <<: *app-environment
+      INSTANCE_ID: B
+    ports: ["127.0.0.1:${AP_B_PORT:-5082}:8080"]
+
+volumes:
+  sqlserver-data:

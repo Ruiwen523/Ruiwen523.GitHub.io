@@ -1,0 +1,6 @@
+.env
+.env.*
+.git
+bin/
+obj/
+*.user

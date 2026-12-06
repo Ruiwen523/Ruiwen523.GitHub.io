@@ -6,7 +6,7 @@ try
 {
     var builder = Host.CreateApplicationBuilder(args);
     var options = new DbContextOptionsBuilder<TodoDbContext>()
-        .UseNpgsql(DatabaseSettings.ConnectionString(builder.Configuration)).Options;
+        .UseSqlServer(DatabaseSettings.ConnectionString(builder.Configuration)).Options;
     await using var database = new TodoDbContext(options);
     await database.Database.MigrateAsync();
     Console.WriteLine("Database migrations completed. No sample rows were inserted.");

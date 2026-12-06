@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Product API cache</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f0f4f7; color: #172d3a; font: 1rem/1.55 system-ui, sans-serif; }
+  main { width: min(100% - 2rem, 42rem); margin: 2.5rem auto; }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.65rem, 5vw, 2.5rem); }
+  p { margin: 0 0 1.25rem; max-width: 58ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  button { border: 1px solid #03685b; border-radius: .5rem; padding: .65rem .9rem; background: #03685b; color: #fff; font: inherit; cursor: pointer; }
+  button + button { background: #fff; color: #03564d; }
+  button:disabled { cursor: wait; opacity: .65; }
+  pre { background: #fff; padding: 1rem; border-radius: .6rem; border: 1px solid #ccd8df; overflow: auto; }
+</style>
+<main>
+  <h1>Product API cache</h1>
+  <p>Open Network in Chrome DevTools and leave Disable cache unchecked. Click each button twice to compare how product 4 is served.</p>
+  <div class="actions">
+    <button id="query-server" type="button">Query server cache</button>
+    <button id="query-browser" type="button">Query browser cache</button>
+  </div>
+  <pre id="result" aria-live="polite">Choose a query to see the response and API counters.</pre>
+</main>
+<script>
+  const serverButton = document.getElementById('query-server');
+  const browserButton = document.getElementById('query-browser');
+  const result = document.getElementById('result');
+
+  async function query(path) {
+    serverButton.disabled = browserButton.disabled = true;
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(`Product query failed with HTTP ${response.status}.`);
+      const product = await response.json();
+      const statsResponse = await fetch('/lab/stats/4', { cache: 'no-store' });
+      if (!statsResponse.ok) throw new Error(`Counters returned HTTP ${statsResponse.status}.`);
+      const stats = await statsResponse.json();
+      result.textContent = [
+        `GET ${path}`,
+        `HTTP ${response.status} · ${product.name} v${product.version}`,
+        `Cache-Control: ${response.headers.get('Cache-Control')}`,
+        `X-Endpoint-Execution: ${response.headers.get('X-Endpoint-Execution')}`,
+        '',
+        `Requests received: ${stats.received}`,
+        `Endpoint executions: ${stats.endpointRuns}`,
+        `Source reads: ${stats.sourceReads}`
+      ].join('\n');
+    } catch (error) {
+      result.textContent = error.message;
+    } finally {
+      serverButton.disabled = browserButton.disabled = false;
+    }
+  }
+
+  serverButton.addEventListener('click', () => query('/products/4?view=summary'));
+  browserButton.addEventListener('click', () => query('/browser/products/4?view=summary'));
+</script>

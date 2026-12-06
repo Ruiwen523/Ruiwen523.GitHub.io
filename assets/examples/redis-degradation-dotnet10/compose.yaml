@@ -1,0 +1,57 @@
+name: redis-degradation-dotnet10
+
+x-app: &app
+  image: redis-degradation-dotnet10:net10
+  build: .
+  depends_on:
+    redis:
+      condition: service_healthy
+    sqlserver:
+      condition: service_healthy
+
+x-app-environment: &app-environment
+  ASPNETCORE_HTTP_PORTS: "8080"
+  Redis__Configuration: redis:6379
+  Redis__InstanceName: "redis-degradation-dotnet10:"
+  Database__Server: sqlserver,1433
+  Lab__EnableGates: "true"
+  MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before starting Compose}
+
+services:
+  ap-a:
+    <<: *app
+    environment:
+      <<: *app-environment
+      Lab__Node: A
+    ports: ["127.0.0.1:${AP_A_PORT:-5145}:8080"]
+
+  ap-b:
+    <<: *app
+    environment:
+      <<: *app-environment
+      Lab__Node: B
+    ports: ["127.0.0.1:${AP_B_PORT:-5146}:8080"]
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before starting Compose}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1" >/dev/null'
+      interval: 3s
+      timeout: 5s
+      retries: 25
+      start_period: 10s

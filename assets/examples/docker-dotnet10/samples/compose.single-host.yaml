@@ -5,26 +5,32 @@ x-application: &application
   image: ${TODO_IMAGE:?Set an existing GHCR sha tag or digest}
   environment: &database-settings
     Database__Host: db
-    Database__Port: "5432"
+    Database__Port: "1433"
     Database__Name: ${DB_NAME:-todo}
-    Database__Username: ${DB_USER:-todo}
+    Database__Username: sa
     Database__PasswordFile: /run/secrets/db_password
+    Database__TrustServerCertificate: "true"
   secrets: [db_password]
 services:
   db:
-    image: postgres:18
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        export MSSQL_SA_PASSWORD="$$(cat /run/secrets/db_password)"
+        exec /opt/mssql/bin/launch_sqlservr.sh /opt/mssql/bin/sqlservr
     environment:
-      POSTGRES_DB: ${DB_NAME:-todo}
-      POSTGRES_USER: ${DB_USER:-todo}
-      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
     secrets: [db_password]
-    volumes: ["db_data:/var/lib/postgresql"]
+    volumes: ["sqlserver_data:/var/opt/mssql"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=$$(cat /run/secrets/db_password) /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -C -b -Q \"SELECT 1\" >/dev/null"]
       interval: 3s
-      timeout: 3s
-      retries: 20
-      start_period: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
     restart: unless-stopped
   migrator:
     <<: *application
@@ -50,7 +56,7 @@ services:
       start_period: 10s
     restart: unless-stopped
 volumes:
-  db_data:
+  sqlserver_data:
 secrets:
   db_password:
     file: ${DB_PASSWORD_FILE:?Set an absolute host secret path}

@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$BaseUrl = 'http://127.0.0.1:5098',
+    [ValidatePattern('^[a-z0-9][a-z0-9_-]*$')][string]$ProjectName = 'docker-dotnet10-workshop',
     [string]$OutputFile = '',
     [ValidateRange(5, 300)][int]$ReadyTimeoutSeconds = 90
 )
@@ -44,7 +45,7 @@ function Wait-Ready {
 function Run-Compose([string[]]$Arguments) {
     Push-Location $projectRoot
     try {
-        & docker compose --project-name docker-dotnet10-workshop --file compose.yaml @Arguments
+        & docker compose --project-name $ProjectName --file compose.yaml @Arguments
         $code = $LASTEXITCODE
         $operations.Add([pscustomobject]@{ arguments = $Arguments; exitCode = $code })
         if ($code -ne 0) { throw "docker compose failed with exit code $code" }
@@ -74,9 +75,9 @@ finally {
     if ($null -ne $ownedId) { try { $null = Request-Api 'cleanup-own-sentinel' DELETE "/todos/$ownedId" 204 } catch { } }
     $report = [ordered]@{
         checkedAtUtc = [DateTime]::UtcNow.ToString('o'); passed = $passed; error = $failure
-        project = 'docker-dotnet10-workshop'; namedVolumeDeleted = $false
+        project = $ProjectName; namedVolumeDeleted = $false
         operations = @($operations.ToArray()); responses = @($responses.ToArray())
-        note = 'Recreated only this fixed Compose project; down was run without -v. Only own sentinel is deleted.'
+        note = 'Recreated only the selected Compose project; down was run without -v. Only own sentinel is deleted.'
     }
     $encoding = New-Object System.Text.UTF8Encoding($false)
     [IO.File]::WriteAllText($OutputFile, ($report | ConvertTo-Json -Depth 8), $encoding)
