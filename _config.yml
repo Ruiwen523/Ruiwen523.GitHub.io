@@ -231,6 +231,7 @@ exclude:
   - assets/examples/http-cache-dotnet10
   - assets/examples/output-cache-dotnet10
   - assets/examples/redis-output-cache-dotnet10
+  - assets/examples/cache-consistency-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
