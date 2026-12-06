@@ -229,6 +229,7 @@ exclude:
   - assets/examples/imemorycache-dotnet10
   - assets/examples/hybridcache-dotnet10
   - assets/examples/http-cache-dotnet10
+  - assets/examples/output-cache-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
