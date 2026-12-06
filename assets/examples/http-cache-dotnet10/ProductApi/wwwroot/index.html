@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>商品查詢｜網頁 HTTP 快取實驗</title>
+    <link rel="stylesheet" href="/assets/cache-lab.98346c08.css">
+    <script src="/assets/cache-lab.1a528324.js" type="module"></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="frame">
+            <p class="platform">ASP.NET Core 10 <span aria-hidden="true">/</span> IMemoryCache</p>
+            <h1>網頁 HTTP 快取實驗</h1>
+            <p class="intro">查詢與更新商品，比對瀏覽器的回應和 API 的實際讀取次數。</p>
+            <ol class="request-path" aria-label="商品查詢路徑">
+                <li>瀏覽器 HTTP 快取</li>
+                <li>商品 API</li>
+                <li>後端 IMemoryCache</li>
+                <li>資料來源</li>
+            </ol>
+        </div>
+    </header>
+
+    <main class="frame workspace">
+        <section class="panel controls" aria-labelledby="controls-heading">
+            <h2 id="controls-heading">商品操作</h2>
+            <form id="query-form">
+                <div class="field">
+                    <label for="product-id">商品</label>
+                    <select id="product-id" name="product-id">
+                        <option value="1">1 · Mechanical Keyboard</option>
+                        <option value="2">2 · Wireless Mouse</option>
+                        <option value="3">3 · USB-C Hub</option>
+                        <option value="4">4 · Monitor Arm</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="policy">回應快取策略</label>
+                    <select id="policy" name="policy" aria-describedby="policy-help">
+                        <option value="max-age">max-age · 有效期內直接使用</option>
+                        <option value="no-cache">no-cache · 每次重用前驗證</option>
+                        <option value="no-store">no-store · 不儲存回應</option>
+                    </select>
+                    <p class="hint" id="policy-help">用一般查詢觀察瀏覽器如何遵守回應標頭。</p>
+                </div>
+                <div class="actions">
+                    <button id="query" type="submit">一般查詢</button>
+                    <button id="revalidate" type="button" class="secondary" aria-describedby="revalidate-help">重新確認</button>
+                </div>
+                <p class="hint" id="revalidate-help">重新確認會用 <code>fetch</code> 的 <code>no-cache</code> 模式。</p>
+            </form>
+
+            <form id="rename-form" class="rename-form">
+                <div class="field">
+                    <label for="rename-name">新的商品名稱</label>
+                    <input id="rename-name" name="name" type="text" maxlength="80" autocomplete="off" required>
+                </div>
+                <button id="rename" type="submit" class="secondary">更新商品</button>
+                <p id="rename-status" class="notice" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel observations" id="observations" aria-labelledby="result-heading">
+            <h2 id="result-heading">查詢結果</h2>
+            <p id="request-target" class="request-target">等待查詢</p>
+            <p id="query-status" class="notice" role="status"></p>
+            <dl class="response-values">
+                <dt>Fetch 狀態</dt><dd><output id="fetch-status">—</output></dd>
+                <dt>Cache-Control</dt><dd><output id="cache-control">—</output></dd>
+                <dt>ETag</dt><dd><output id="etag">—</output></dd>
+            </dl>
+            <pre id="product-result" aria-label="商品 JSON 回應">—</pre>
+            <aside class="metrics" aria-labelledby="metrics-heading">
+                <h3 id="metrics-heading">API 實際計數</h3>
+                <dl class="counters">
+                    <div><dt>商品 GET</dt><dd><output id="get-requests">—</output></dd></div>
+                    <div><dt>來源讀取</dt><dd><output id="source-reads">—</output></dd></div>
+                </dl>
+                <p class="latest">最近一次 API GET：HTTP <output id="last-http-status">—</output> · IMemoryCache <output id="last-backend-cache">—</output></p>
+            </aside>
+            <p class="hint network-hint">在 Chrome DevTools 的 Network 檢查實際 HTTP 狀態與傳輸量。Fetch 可能讀到瀏覽器重新驗證後重用的 JSON。</p>
+        </section>
+    </main>
+</body>
+</html>

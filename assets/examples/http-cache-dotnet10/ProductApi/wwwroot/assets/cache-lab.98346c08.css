@@ -1,0 +1,67 @@
+:root {
+    color-scheme: light;
+    font-family: "Instrument Sans", "Segoe UI", "Microsoft JhengHei", sans-serif;
+    color: #192c38;
+    background: #eef4f3;
+    font-synthesis: none;
+    line-height: 1.55;
+    --muted: #4e6370;
+    --line: #d7e2e3;
+    --accent: #006b60;
+    --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: wait; opacity: .67; }
+code, output, pre, .request-target { font-family: var(--mono); }
+
+.frame { width: min(1070px, calc(100% - 52px)); margin-inline: auto; }
+.page-header { padding: 30px 0; color: #e6f6f4; background: #102d3d; border-bottom: 4px solid #3bb7a4; }
+.platform { margin: 0 0 8px; color: #8fdacc; font-size: .84rem; font-weight: 700; letter-spacing: .06em; }
+.platform span { color: #74a7a6; margin-inline: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.025em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+.intro { margin: 10px 0 18px; font-size: .98rem; color: #c3dbde; }
+.request-path { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.request-path li { display: flex; align-items: center; gap: 8px; color: #d6ebeb; font-size: .8rem; }
+.request-path li + li::before { content: "→"; color: #87cebe; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 18px; padding-block: 23px 36px; }
+.panel { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 5px 18px #2149530b; }
+h2 { font-size: 1.3rem; margin-bottom: 15px; }
+h3 { font-size: 1rem; }
+.field { display: grid; gap: 5px; margin-bottom: 13px; }
+label { font-weight: 700; font-size: .9rem; }
+select, input { width: 100%; min-height: 41px; padding: 7px 10px; color: inherit; background: #fbfdfd; border: 1px solid #a9bcbe; border-radius: 7px; }
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #2d9a88; outline-offset: 3px; }
+.hint { color: var(--muted); margin: 0; font-size: .82rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+button { min-height: 39px; padding: 6px 12px; font-weight: 700; border: 1px solid var(--accent); border-radius: 7px; background: var(--accent); color: white; }
+button:not(:disabled):hover { background: #00564e; }
+button.secondary { color: #005b52; background: #f0f8f6; border-color: #aacfc8; }
+button.secondary:not(:disabled):hover { background: #deeee9; }
+.rename-form { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line); }
+.notice { font-size: .85rem; color: #22675e; margin: 6px 0 0; }
+.notice:empty { margin: 0; }
+.request-target { color: #005b52; margin: 0 0 5px; font-size: .82rem; overflow-wrap: anywhere; }
+.response-values { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 13px; margin: 12px 0 10px; font-size: .83rem; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 10px 11px; border-radius: 7px; color: #e6f6f4; background: #102d3d; font-size: .84rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.metrics { margin-top: 15px; padding: 12px; background: #eef7f5; border: 1px solid #d5e8e2; border-radius: 8px; }
+.counters { margin: 7px 0 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 14px; }
+.counters div { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.counters output { color: #005b52; font-size: 1.28rem; font-weight: 700; }
+.counters dt, .latest { font-size: .79rem; }
+.latest { margin: 0; color: var(--muted); }
+.network-hint { margin-top: 10px; }
+
+@media (max-width: 660px) {
+    .frame { width: calc(100% - 28px); }
+    .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 14px 23px; }
+    .panel { padding: 16px; }
+    .page-header { padding-block: 20px; }
+}
