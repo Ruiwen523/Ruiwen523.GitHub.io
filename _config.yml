@@ -233,6 +233,8 @@ exclude:
   - assets/examples/redis-output-cache-dotnet10
   - assets/examples/cache-consistency-dotnet10
   - assets/examples/redis-degradation-dotnet10
+  - assets/examples/k6-product-api
+  - assets/examples/k6-cache-comparison
 
 jekyll-archives:
   enabled: [categories, tags]
