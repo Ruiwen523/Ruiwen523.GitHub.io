@@ -226,6 +226,7 @@ exclude:
   - assets/examples/rabbitmq-outbox-dotnet10
   - assets/examples/rabbitmq-replay-dotnet10
   - assets/examples/imemorycache-dotnet10
+  - assets/examples/hybridcache-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
