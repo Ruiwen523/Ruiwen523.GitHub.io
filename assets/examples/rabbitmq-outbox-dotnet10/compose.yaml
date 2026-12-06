@@ -1,0 +1,90 @@
+name: rabbitmq-outbox-dotnet10
+
+x-database: &database-environment
+  Database__Server: sqlserver,1433
+  Database__Password: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before starting Compose}
+
+x-worker-environment: &worker-environment
+  <<: *database-environment
+  Rabbit__Host: rabbitmq
+  Rabbit__User: lab
+  Rabbit__Password: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD before starting Compose}
+
+x-worker: &worker
+  build:
+    context: .
+    target: notification-worker
+  depends_on:
+    order-api:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+  stop_grace_period: 12s
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before starting Compose}
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1" >/dev/null'
+      interval: 3s
+      timeout: 4s
+      retries: 30
+      start_period: 15s
+
+  rabbitmq:
+    image: rabbitmq:4.4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD before starting Compose}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    ports: ["127.0.0.1:15673:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+      start_period: 10s
+
+  order-api:
+    build:
+      context: .
+      target: order-api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      <<: *database-environment
+      ASPNETCORE_HTTP_PORTS: "8080"
+    ports: ["127.0.0.1:5111:8080"]
+    healthcheck:
+      test: ["CMD", "dotnet", "OrderApi.dll", "--healthcheck"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+      start_period: 10s
+
+  outbox-worker:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      Worker__Role: publisher
+
+  notification-worker:
+    <<: *worker
+    environment:
+      <<: *worker-environment
+      Worker__Role: consumer
+
+volumes:
+  sqlserver-data:
+  rabbitmq-data:

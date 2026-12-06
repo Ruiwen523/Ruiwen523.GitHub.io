@@ -1,0 +1,132 @@
+name: rabbitmq-replay-dotnet10
+
+x-db-env: &db-env
+  Database__Server: sqlserver,1433
+  Database__Password: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before starting Compose}
+
+x-api-env: &api-env
+  <<: *db-env
+  ASPNETCORE_HTTP_PORTS: "8080"
+
+x-api: &api
+  build:
+    context: .
+    target: order-api
+  healthcheck:
+    test: ["CMD", "dotnet", "OrderApi.dll", "--healthcheck"]
+    interval: 3s
+    timeout: 4s
+    retries: 20
+    start_period: 10s
+
+x-worker-env: &worker-env
+  <<: *db-env
+  Rabbit__Host: rabbitmq
+  Rabbit__User: lab
+  Rabbit__Password: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD before starting Compose}
+
+x-worker: &worker
+  build:
+    context: .
+    target: replay-worker
+  depends_on:
+    order-api-a:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+  stop_grace_period: 12s
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD before starting Compose}
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1" >/dev/null'
+      interval: 3s
+      timeout: 4s
+      retries: 30
+      start_period: 15s
+
+  rabbitmq:
+    image: rabbitmq:4.4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD before starting Compose}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+      start_period: 10s
+
+  order-api-a:
+    <<: *api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      <<: *api-env
+      Database__Initialize: "true"
+    ports: ["127.0.0.1:5121:8080"]
+
+  order-api-b:
+    <<: *api
+    profiles: [multi]
+    depends_on:
+      order-api-a:
+        condition: service_healthy
+    environment:
+      <<: *api-env
+      Database__Initialize: "false"
+    ports: ["127.0.0.1:5122:8080"]
+
+  outbox-a:
+    <<: *worker
+    environment:
+      <<: *worker-env
+      Worker__Role: publisher
+      Worker__Id: A
+
+  outbox-b:
+    <<: *worker
+    profiles: [multi]
+    environment:
+      <<: *worker-env
+      Worker__Role: publisher
+      Worker__Id: B
+
+  consumer-a:
+    <<: *worker
+    environment:
+      <<: *worker-env
+      Worker__Role: consumer
+      Worker__Id: A
+
+  consumer-b:
+    <<: *worker
+    profiles: [multi]
+    environment:
+      <<: *worker-env
+      Worker__Role: consumer
+      Worker__Id: B
+
+  archive-worker:
+    <<: *worker
+    environment:
+      <<: *worker-env
+      Worker__Role: archiver
+      Worker__Id: A
+
+volumes:
+  sqlserver-data:
+  rabbitmq-data:

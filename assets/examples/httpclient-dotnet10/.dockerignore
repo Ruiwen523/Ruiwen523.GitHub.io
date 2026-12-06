@@ -1,0 +1,6 @@
+.env
+.git
+**/bin
+**/obj
+**/TestResults
+**/*.user

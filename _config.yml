@@ -221,6 +221,12 @@ exclude:
   - assets/examples/jenkins-dotnet10/src/ReleaseDemo.Api/wwwroot
   - assets/examples/swagger-dotnet10
   - assets/examples/redis-multi-ap
+  - assets/examples/httpclient-dotnet10
+  - assets/examples/worker-sqlserver-dotnet10
+  - assets/examples/rabbitmq-outbox-dotnet10
+  - assets/examples/rabbitmq-replay-dotnet10
+  - assets/examples/imemorycache-dotnet10
+  - assets/examples/hybridcache-dotnet10
 
 jekyll-archives:
   enabled: [categories, tags]
