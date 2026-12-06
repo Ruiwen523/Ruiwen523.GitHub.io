@@ -4,8 +4,22 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
-using RedisMultiAp;
-using StackExchange.Redis;
+using Microsoft.EntityFrameworkCore;
+using SqlServerMultiAp;
+
+if (args is ["--healthcheck"])
+{
+    using var probe = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+    try
+    {
+        using var response = await probe.GetAsync("http://127.0.0.1:8080/readyz");
+        return response.IsSuccessStatusCode ? 0 : 1;
+    }
+    catch (Exception error) when (error is HttpRequestException or TaskCanceledException)
+    {
+        return 1;
+    }
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,28 +42,24 @@ if (ttlSeconds is < 1 or > 3600)
     throw new InvalidOperationException("SESSION_TTL_SECONDS must be between 1 and 3600.");
 }
 
-var redisOptions = ConfigurationOptions.Parse(builder.Configuration.GetConnectionString("Redis")
-    ?? throw new InvalidOperationException("Set ConnectionStrings__Redis."));
-redisOptions.AbortOnConnectFail = false;
-redisOptions.BacklogPolicy = BacklogPolicy.FailFast;
-redisOptions.ConnectTimeout = 1500;
-redisOptions.ConnectRetry = 1;
-redisOptions.AsyncTimeout = 1500;
-redisOptions.SyncTimeout = 1500;
-
-using var redis = await ConnectionMultiplexer.ConnectAsync(redisOptions);
-string keyNamespace = $"redis-multi-ap:{builder.Environment.EnvironmentName.ToLowerInvariant()}";
+string connectionString = LoginDatabase.CreateConnectionString(
+    builder.Configuration["Database:Server"] ?? "sqlserver,1433",
+    builder.Configuration["MSSQL_SA_PASSWORD"]
+        ?? throw new InvalidOperationException("Set MSSQL_SA_PASSWORD before starting the demo."));
+var database = new LoginDatabase(connectionString);
+builder.Services.AddDbContext<LoginKeyContext>(options =>
+    options.UseSqlServer(connectionString, sql => sql.CommandTimeout(5)));
+string applicationName = $"sqlserver-multi-ap:{builder.Environment.EnvironmentName.ToLowerInvariant()}";
 builder.Services.AddDataProtection()
-    .SetApplicationName(keyNamespace)
-    .PersistKeysToStackExchangeRedis(redis, $"{keyNamespace}:dp-keys");
-builder.Services.AddSingleton<ITicketStore>(services => new RedisTicketStore(
-    redis.GetDatabase(), services.GetRequiredService<IDataProtectionProvider>(),
-    TimeProvider.System, $"{keyNamespace}:account-ticket:"));
+    .SetApplicationName(applicationName)
+    .PersistKeysToDbContext<LoginKeyContext>();
+builder.Services.AddSingleton<ITicketStore>(services => new SqlServerTicketStore(
+    database, services.GetRequiredService<IDataProtectionProvider>(), TimeProvider.System));
 
 const string scheme = CookieAuthenticationDefaults.AuthenticationScheme;
 builder.Services.AddAuthentication(scheme).AddCookie(scheme, options =>
 {
-    options.Cookie.Name = "RedisMultiAp.Auth";
+    options.Cookie.Name = "SqlServerMultiAp.Auth";
     options.Cookie.Path = "/";
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = SameSiteMode.Strict;
@@ -76,6 +86,12 @@ builder.Services.AddOptions<CookieAuthenticationOptions>(scheme)
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+if (instance == "A")
+{
+    using var startup = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+    await database.InitializeAsync(startup.Token);
+}
+
 byte[] expectedPasswordHash = SHA256.HashData(Encoding.UTF8.GetBytes(password));
 
 app.Use(async (context, next) =>
@@ -86,9 +102,9 @@ app.Use(async (context, next) =>
     {
         await next(context);
     }
-    catch (Exception error) when (!context.Response.HasStarted && IsRedisFailure(error))
+    catch (Exception error) when (!context.Response.HasStarted && LoginDatabase.IsSqlFailure(error))
     {
-        app.Logger.LogWarning("Redis is unavailable for the requested operation.");
+        app.Logger.LogWarning("SQL Server is unavailable for the requested operation.");
         context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
     }
 });
@@ -97,11 +113,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/healthz", () => TypedResults.Ok(new { status = "healthy", instance }));
-app.MapGet("/readyz", async () =>
-{
-    await redis.GetDatabase().PingAsync();
-    return TypedResults.Ok(new { status = "ready", instance });
-});
+app.MapGet("/readyz", async (CancellationToken token) =>
+    await database.IsReadyAsync(token)
+        ? Results.Ok(new { status = "ready", instance })
+        : Results.StatusCode(StatusCodes.Status503ServiceUnavailable));
 
 app.MapPost("/login", async (LoginInput input, HttpContext context) =>
 {
@@ -146,11 +161,9 @@ app.MapPost("/logout", async (HttpContext context) =>
 }).RequireAuthorization();
 
 await app.RunAsync();
+return 0;
 
 // A browser must preflight a cross-origin request that adds this header; no CORS is enabled.
 static bool HasMutationHeader(HttpRequest request) => request.Headers["X-Demo-Request"] == "1";
-
-static bool IsRedisFailure(Exception error) => error is RedisException
-    or CryptographicException { InnerException: RedisException };
 
 internal sealed record LoginInput(string? Username, string? Password);

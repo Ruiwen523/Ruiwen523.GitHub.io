@@ -6,9 +6,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$addressA = 'http://127.0.0.1:5081'
-$addressB = 'http://127.0.0.1:5082'
-$cookieName = 'RedisMultiAp.Auth'
+$portA = if ($env:AP_A_PORT) { [int]$env:AP_A_PORT } else { 5081 }
+$portB = if ($env:AP_B_PORT) { [int]$env:AP_B_PORT } else { 5082 }
+$addressA = "http://127.0.0.1:$portA"
+$addressB = "http://127.0.0.1:$portB"
+$cookieName = 'SqlServerMultiAp.Auth'
 
 function Stop-Test([string]$Message) {
     [Console]::Error.WriteLine("FAIL $Message")
