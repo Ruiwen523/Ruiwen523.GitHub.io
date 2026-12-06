@@ -1,5 +1,5 @@
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using Npgsql;
 
 namespace TodoData;
 
@@ -14,19 +14,19 @@ public static class DatabaseSettings
         if (string.IsNullOrWhiteSpace(password))
             throw new InvalidOperationException("Database secret file must not be empty.");
 
-        return new NpgsqlConnectionStringBuilder
+        var host = configuration["Database:Host"] ?? "db";
+        var port = int.Parse(configuration["Database:Port"] ?? "1433", System.Globalization.CultureInfo.InvariantCulture);
+        var trustServerCertificate = bool.Parse(configuration["Database:TrustServerCertificate"] ?? "false");
+        return new SqlConnectionStringBuilder
         {
-            Host = configuration["Database:Host"] ?? "db",
-            Port = int.Parse(configuration["Database:Port"] ?? "5432", System.Globalization.CultureInfo.InvariantCulture),
-            Database = configuration["Database:Name"] ?? "todo",
-            Username = configuration["Database:Username"] ?? "todo",
+            DataSource = $"{host},{port}",
+            InitialCatalog = configuration["Database:Name"] ?? "todo",
+            UserID = configuration["Database:Username"] ?? "sa",
             Password = password,
-            Timeout = 5,
+            ConnectTimeout = 5,
             CommandTimeout = 15,
-            IncludeErrorDetail = false,
-            // Same-host Compose network only. A remote database needs its own
-            // TLS/certificate configuration; this example does not configure it.
-            SslMode = SslMode.Disable
+            Encrypt = SqlConnectionEncryptOption.Mandatory,
+            TrustServerCertificate = trustServerCertificate
         }.ConnectionString;
     }
 }

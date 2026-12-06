@@ -16,9 +16,9 @@ if (args.Contains("--healthcheck", StringComparer.Ordinal))
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
-builder.Services.AddDbContext<TodoDbContext>(options => options.UseNpgsql(
+builder.Services.AddDbContext<TodoDbContext>(options => options.UseSqlServer(
     DatabaseSettings.ConnectionString(builder.Configuration),
-    postgres => postgres.EnableRetryOnFailure(3, TimeSpan.FromSeconds(2), null)));
+    sqlServer => sqlServer.EnableRetryOnFailure(3, TimeSpan.FromSeconds(2), null)));
 var app = builder.Build();
 app.UseExceptionHandler(new ExceptionHandlerOptions
 {

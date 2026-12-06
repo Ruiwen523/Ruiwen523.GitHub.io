@@ -20,8 +20,8 @@
   <header>
     <small>CONTAINER WORKSHOP · ASP.NET CORE 10</small>
     <h1>Docker × .NET 10 待辦事項實作</h1>
-    <p>同一個作品，串起 HTTP 請求、API 容器與 PostgreSQL。下方資料直接來自 API；重建 API 容器後，可重新整理確認資料是否保留。</p>
-    <div class="flow" aria-label="系統架構"><b>瀏覽器</b><span>→</span><b>API · 8080</b><span>→</span><b>PostgreSQL · 5432</b><span>→</span><b>Named volume</b></div>
+    <p>同一個作品串起 HTTP 請求、API 容器與 SQL Server。下方資料直接來自 API，重建 API 容器後可重新整理確認資料是否保留。</p>
+    <div class="flow" aria-label="系統架構"><b>瀏覽器</b><span>→</span><b>API · 8080</b><span>→</span><b>SQL Server · 1433</b><span>→</span><b>Named volume</b></div>
   </header>
   <main>
     <div class="status" aria-live="polite"><span id="live" class="chip">API 存活：檢查中</span><span id="ready" class="chip">資料庫就緒：檢查中</span><span class="chip">資料來源：同源 /todos</span></div>

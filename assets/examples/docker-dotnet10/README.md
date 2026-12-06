@@ -1,15 +1,15 @@
-# Docker + .NET 10 + PostgreSQL 18 Todo 工作坊
+# Docker + .NET 10 + SQL Server 2025 Todo 工作坊
 
-新寫的 Minimal API、一次性資料庫 migrator 與同源操作頁。沒有預置待辦事項；頁面及驗證腳本都操作實際 PostgreSQL 資料。此專案沒有應用程式登入、使用者隔離或完整正式環境設定，預設只綁定自己電腦的 `127.0.0.1:5098`。
+範例包含 Minimal API、一次性資料庫 migrator 與同源操作頁。頁面及驗證腳本都操作實際 SQL Server 資料，待辦清單由呼叫 API 建立。這是單機教學環境，API 預設只綁定 `127.0.0.1:5098`。
 
 ## 環境與固定契約
 
 - Docker Engine／Docker Desktop 的 Linux containers 模式，以及 `docker compose` plugin（v2 或更新；plugin 的目前主要版號不必等於 2）。先執行 `docker version`、`docker compose version`，確認不只有 CLI，daemon 也可連線。
 - Dockerfile 以 `sdk:10.0-noble` 建置、`aspnet:10.0-noble` 執行；兩者為 Ubuntu 24.04 系列，與舊版預設 Debian 不同。最終映像明寫 `USER app`、HTTP 8080，不假定已安裝 shell 工具 curl／wget。
 - 主機若要編譯／管理 migration，需穩定 .NET 10 SDK；`global.json` 允許 10.0 後續 feature band。只有執行容器時，不需要在主機額外安裝 .NET runtime。
-- net10.0；EF Core／Design／Relational／OpenAPI／dotnet-ef 固定 10.0.15，Npgsql provider 固定 10.0.2。
-- Compose project：`docker-dotnet10-workshop`；services：`db`、`migrator`、`api`。DB 不 publish 5432，API 經 Compose 服務名稱 `db:5432` 連線，不使用容器自己的 localhost 代替 DB。
-- PostgreSQL 18 named volume 掛在 `/var/lib/postgresql`，不是舊版常見的 `/var/lib/postgresql/data`；本例不設定其他 PGDATA。
+- `net10.0` 使用 EF Core SQL Server provider、OpenAPI 與 `dotnet-ef` 10.0.15。
+- Compose 專案 `docker-dotnet10-workshop` 包含 `db`、`migrator` 與 `api`。API 用 `Server=db,1433` 連線，資料庫埠保留在 Compose 內部網路。
+- SQL Server 2025 Developer 的 `sqlserver_data` named volume 掛在 `/var/opt/mssql`。SQL Server 官方 Linux 映像需要 x64 主機和足夠的容器記憶體。
 
 所有命令在包含 `compose.yaml` 的解壓後專案根目錄執行。
 
@@ -31,9 +31,9 @@ docker compose ps -a
 docker compose logs migrator
 ```
 
-初始化腳本只在檔案不存在時生成 `.local-secrets/db-password.txt` 的隨機密碼，並複製 `.env.example` 為 `.env`；不印出密碼，也不覆寫既有 secret。這些檔案都被 Git 與 Docker build context 排除。`.env` 只保存連接埠、DB 名稱／使用者及 secret **檔案路徑**，沒有密碼值。
+初始化腳本在密碼檔不存在時生成符合 SQL Server 複雜度規則的隨機密碼，並在 `.env` 不存在時從 `.env.example` 建立它。兩個檔案均被 Git 與 Docker build context 排除。Compose 由 `.env` 取得連接埠、DB 名稱與 secret 路徑。若從之前的教學範例更新，新的 SQL Server volume 會獨立初始化，原資料卷可保留供另外匯出。
 
-DB healthcheck 用 `pg_isready -h 127.0.0.1` 確認正式 TCP server 已就緒，避免把初始化階段的 Unix-socket-only temporary server 當成可連線 DB。migrator 等 DB healthy 後套用已附的 InitialCreate migration，成功 exit 0；API 再依 `service_completed_successfully` 啟動。**API startup 沒有 `EnsureCreated`／`Migrate`**。
+DB healthcheck 使用 `sqlcmd` 透過 TCP 登入並執行 `SELECT 1`。migrator 等 DB healthy 後建立所需資料庫並套用已附的 InitialCreate migration，成功 exit 0。API 接著依 `service_completed_successfully` 啟動，並用 readiness 確認待辦資料表可查詢。
 
 瀏覽 `http://127.0.0.1:5098/`，用畫面建立、更新與刪除待辦；`/info` 提供 JSON 入口資訊。health 顯示實際 API／DB 回應，沒有假資料。若更改 `.env` 的 API_PORT，驗證腳本也要帶相同 BaseUrl。
 
@@ -55,7 +55,7 @@ DB healthcheck 用 `pg_isready -h 127.0.0.1` 確認正式 TCP server 已就緒�
 .\scripts\Verify-Persistence.ps1 -BaseUrl http://127.0.0.1:5098
 ```
 
-此腳本會在固定 `docker-dotnet10-workshop` 專案建立自己的 sentinel，依序執行：
+此腳本預設在 `docker-dotnet10-workshop` 專案建立自己的 sentinel。若啟動時用了 `docker compose -p`，請以 `-ProjectName` 指定相同的名稱。腳本依序執行這些操作。
 
 1. `up -d --force-recreate db migrator api`，確認新容器仍讀得到 sentinel。
 2. `down` 再 `up -d`，保留 named volume，再確認同一筆資料存在。
@@ -63,7 +63,7 @@ DB healthcheck 用 `pg_isready -h 127.0.0.1` 確認正式 TCP server 已就緒�
 
 health 輪詢有期限，預設 90 秒，可用 `-ReadyTimeoutSeconds` 調整（5–300）。腳本不會執行 `down -v`。`down` 會停止這個教學專案的服務，請勿對共用正式服務直接執行此演練。
 
-named volume 提供容器移除後的保存，**不是備份**。資料庫更新、磁碟損毀或誤刪仍可能失去資料，需另以 PostgreSQL 的一致性備份／還原方法演練。不要在執行中的 DB 上直接複製其資料目錄冒充完整備份。
+Named volume 保存 SQL Server 容器移除前的資料。資料庫升級、磁碟損毀或誤刪需要另外以 SQL Server 的 `BACKUP DATABASE` 與 `RESTORE DATABASE` 演練，並讓備份保存在獨立位置。
 
 ## API 契約
 
@@ -92,14 +92,14 @@ dotnet ef migrations script --project src/TodoData --startup-project src/TodoMig
 
 附帶 InitialCreate migration，不必再新增同名 migration。`DesignTimeFactory` 只供模型／SQL 生成，不需要真密碼或連到資料庫。修改 Entity 後可用 `dotnet ef migrations add 名稱 --project src/TodoData --startup-project src/TodoMigrator`，審閱差異、驗證備份與相容性，再重新建置及執行一次性 migrator。
 
-正式環境應把 schema deployment 身份與低權限 runtime 身份分開。本機示例為了容易理解，使用同一 `POSTGRES_USER`；**PostgreSQL 官方映像建立的這個角色是 superuser**，不能把它宣稱為正式環境最小權限配置。
+本機教學讓 migrator 與 API 共用 `sa`。正式環境應分開 schema deployment 身分與低權限 runtime 身分，分別授予必要的 DDL 與 DML 權限。
 
 ## 常見部署限制
 
-- API／migrator 自行讀取 `Database__PasswordFile`，使用 connection-string builder 組合密碼；不是 .NET 自動理解 `POSTGRES_PASSWORD_FILE`。secret 不寫入映像、不記錄連線字串。
-- Compose file secret 是宿主檔案 bind mount，不會替來源檔加密。Linux 主機需以 owner／ACL 讓 `app` UID 1654 可讀，並限制其他人讀取；不要以為 `uid/gid/mode` 會替 file secret 改宿主權限。
-- `POSTGRES_*` 初始化變數只對空資料卷生效。更換 secret 檔不會自動替既有 DB 密碼輪替；不要透過刪 volume「修復」已有資料。
-- 此單機私有 Compose network 內 DB 連線未開 TLS；跨主機／外部 DB 必須另外設定驗證憑證的 TLS，不要直接照搬 `SslMode.Disable`。
+- DB 容器啟動時讀取 secret，將它傳給 SQL Server 程序所需的 `MSSQL_SA_PASSWORD`。API 與 migrator 自行讀取 `Database__PasswordFile`，再用 `SqlConnectionStringBuilder` 組合連線字串。
+- Compose file secret 是宿主檔案 bind mount。Linux 主機需以 owner 或 ACL 讓 API 的 `app` 及 SQL Server 的 `mssql` 使用者可讀，並限制其他人存取。
+- `MSSQL_SA_PASSWORD` 用於初始化。既有登入密碼輪替需先安排 SQL Server 登入變更，再同步更新 secret 與應用連線，並保存復原方式。
+- 連線啟用 TLS。Compose 教學允許自簽憑證，正式服務應安裝受信任的 SQL Server 憑證並開啟憑證驗證。
 - `depends_on` 解決啟動順序，不代表服務之後永不故障；API 有有限次 DB transient retry，readiness 仍會依當下狀態失敗。Docker health status 本身不等於不健康時就自動重建容器。
 - 變更映像不等於回退 DB schema，映像倉庫也不保存資料庫。不要以浮動 `latest` 取代版本紀錄。
 
@@ -115,4 +115,4 @@ dotnet ef migrations script --project src/TodoData --startup-project src/TodoMig
 
 新增程式與文件採 MIT（見 LICENSE）；第三方映像及 NuGet 套件另依其授權。
 
-[.NET 10 Ubuntu 映像變更](https://learn.microsoft.com/en-us/dotnet/core/compatibility/containers/10.0/default-images-use-ubuntu)、[Compose 啟動順序](https://docs.docker.com/compose/how-tos/startup-order/)、[PostgreSQL 官方映像](https://hub.docker.com/_/postgres)、[Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)、[EF Core migration 部署](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying)。
+[.NET 10 Ubuntu 映像變更](https://learn.microsoft.com/en-us/dotnet/core/compatibility/containers/10.0/default-images-use-ubuntu)、[Compose 啟動順序](https://docs.docker.com/compose/how-tos/startup-order/)、[SQL Server Linux 容器](https://learn.microsoft.com/en-us/sql/linux/install-upgrade/quickstart-install-docker)、[Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)、[EF Core migration 部署](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying)。

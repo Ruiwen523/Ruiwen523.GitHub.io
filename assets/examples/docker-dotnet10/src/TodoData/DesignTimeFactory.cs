@@ -8,6 +8,6 @@ public sealed class DesignTimeFactory : IDesignTimeDbContextFactory<TodoDbContex
 {
     public TodoDbContext CreateDbContext(string[] args) => new(
         new DbContextOptionsBuilder<TodoDbContext>()
-            .UseNpgsql("Host=127.0.0.1;Database=todo_design;Username=todo_design")
+            .UseSqlServer("Server=127.0.0.1,1433;Database=todo_design")
             .Options);
 }
