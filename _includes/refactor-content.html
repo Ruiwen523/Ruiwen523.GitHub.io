@@ -62,6 +62,11 @@
     {% endunless %}
 
     {% assign _left = _left | remove: ' /' | replace: ' w=', ' width=' | replace: ' h=', ' height=' %}
+    {% assign _local_image = false %}
+    {% if _left contains ' data-local-image="true"' %}
+      {% assign _local_image = true %}
+      {% assign _left = _left | remove: ' data-local-image="true"' %}
+    {% endif %}
     {% assign _attrs = _left | split: '" ' %}
 
     {% assign _src = null %}
@@ -97,7 +102,7 @@
     {% assign _lazyload = true %}
 
     {%- capture _img_url -%}
-      {% include img-url.html src=_src img_path=page.img_path %}
+      {% include img-url.html src=_src img_path=page.img_path local=_local_image %}
     {%- endcapture -%}
 
     {% assign _path_prefix = _img_url | remove: _src %}

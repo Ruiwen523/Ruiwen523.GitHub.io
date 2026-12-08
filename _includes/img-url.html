@@ -5,6 +5,7 @@
     src - required, basic image path
     img_path - optional, relative path of image
     absolute - optional, boolean, if true, generate absolute URL
+    local - optional, boolean, if true, skip the site image CDN
 
   Return:
     image URL
@@ -18,7 +19,7 @@
     {% assign url = include.img_path | default: '' | append: '/' | append: url %}
 
     {%- comment -%} Prepend CND URL {%- endcomment -%}
-    {% if site.img_cdn and page.img_cdn != false %}
+    {% if site.img_cdn and page.img_cdn != false and include.local != true %}
       {% assign url = site.img_cdn | append: '/' | append: url %}
     {% endif %}
 
