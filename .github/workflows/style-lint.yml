@@ -7,9 +7,11 @@ on:
       - "docs"
     paths:
       - "_sass/**/*.scss"
+      - "package.json"
   pull_request:
     paths:
       - "_sass/**/*.scss"
+      - "package.json"
 
 jobs:
   stylelint:
