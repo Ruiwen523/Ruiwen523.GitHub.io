@@ -36,8 +36,7 @@ copyright:
 
   # Displayed in the footer
   brief: 保留部份權利。
-  verbose: >-
-    除非另有說明，否則本網誌的文章均由作者按照姓名標示 4.0 國際 (CC BY 4.0) 授權條款進行授權。
+  verbose: 文章的授權資訊以各篇標示為準。
 
 meta: 本網站使用 :PLATFORM 產生，採用 :THEME 主題
 
