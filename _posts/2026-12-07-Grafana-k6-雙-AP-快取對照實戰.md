@@ -1,5 +1,5 @@
 ---
-title: 'Grafana k6 進階實戰：用相同負載比較雙 AP 的暖快取、冷快取與 Redis 降級'
+title: 'Grafana k6 壓力測試系列（二）：用相同負載比較雙 AP 的暖快取、冷快取與 Redis 降級'
 author: ruiwen
 date: 2026-12-07 00:00:00 +0800
 permalink: /posts/grafana-k6-cache-comparison/
@@ -14,7 +14,7 @@ img_cdn: false
 
 商品 API 在暖快取下通過 k6 驗收，部署後第一批查詢或 Redis 停止後仍可能出現不同的結果。若把三次測試的流量、商品種類和節點分配一起改掉，報表就很難看出差異來自哪裡。
 
-這篇讓兩個 ASP.NET Core 10 AP 接收同一組商品查詢，只改每輪開始前的快取與 Redis 狀態。報表同時看前五秒和完整三十秒，再用 AP 計數找出完整 SQL 回源，辨識快取命中、限時本機快照和受限回源各走了多少。 [k6 壓力測試入門](/posts/grafana-k6-api-load-testing/) · [Redis 故障與雙 AP 快取降級實戰](/posts/aspnet-core-10-redis-cache-degradation/)
+這是 **Grafana k6 壓力測試系列第 2 篇**。第 1 篇建立冒煙、固定流量與逐步加壓的驗收流程。本篇讓兩個 ASP.NET Core 10 AP 接收同一組商品查詢，只改每輪開始前的快取與 Redis 狀態。報表同時看前五秒和完整三十秒，再用 AP 計數辨識快取命中、限時本機快照和受限回源各走了多少。[系列第 1 篇：從流量模擬到 API 效能驗收](/posts/grafana-k6-api-load-testing/) · [Redis 故障與雙 AP 快取降級實戰](/posts/aspnet-core-10-redis-cache-degradation/)
 
 [下載 k6 快取對照腳本](/assets/downloads/k6-cache-comparison.zip) · [下載雙 AP 降級商品 API](/assets/downloads/redis-degradation-dotnet10.zip)
 
@@ -157,6 +157,8 @@ Redis 降級一開始每個節點已有四個商品的本機快照，另外六�
 三輪的整輪 p95、HTTP 錯誤率、商品檢查、遺漏迭代和兩個 SQL 採樣門檻均通過，k6 結束碼都是 `0`。
 
 這次測試固定十個商品、摘要 GET、同一台 Docker 開發機和固定到達率。若要用這個方法做正式效能驗收，可根據實際服務目標換成代表性流量組成和業務檢查，並把量測結果連同該輪的環境及快取條件保存。
+
+若要進一步定位哪台 AP 變慢，以及請求的時間花在 Redis 版本檢查還是 SQL 指令，可以在同一套雙 AP 上加入指標、分散式追蹤與結構化日誌。[OpenTelemetry 與正式環境排障](/posts/aspnet-core-10-opentelemetry/)
 
 ## 7. 常見問題
 
