@@ -6,7 +6,7 @@ jobs:
     if: ${{ !(github.base_ref == 'developer' && github.head_ref == 'main') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Verify Commitlint configuration exists
