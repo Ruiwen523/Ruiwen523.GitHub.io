@@ -6,11 +6,24 @@ jobs:
     if: ${{ !(github.base_ref == 'developer' && github.head_ref == 'main') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Verify Commitlint configuration exists
         run: test -f commitlint.config.mjs
-      - uses: wagoid/commitlint-github-action@v6
+      - uses: actions/setup-node@v7
         with:
-          configFile: ./commitlint.config.mjs
+          node-version: '24'
+      - name: Lint pull request commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          lint_dir="$RUNNER_TEMP/commitlint"
+          cli_version=$(node --print 'require("./package.json").devDependencies["@commitlint/cli"]')
+          config_version=$(node --print 'require("./package.json").devDependencies["@commitlint/config-conventional"]')
+          npm install --prefix "$lint_dir" --ignore-scripts --no-audit --no-fund \
+            "@commitlint/cli@$cli_version" "@commitlint/config-conventional@$config_version"
+          cp commitlint.config.mjs "$lint_dir/"
+          "$lint_dir/node_modules/.bin/commitlint" --config "$lint_dir/commitlint.config.mjs" \
+            --from "$BASE_SHA" --to "$HEAD_SHA"

@@ -22,13 +22,14 @@
     "fixlint": "npm run test -- --fix"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.7",
-    "@babel/plugin-transform-class-properties": "^8.1.5",
-    "@babel/preset-env": "^8.1.5",
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-transform-class-properties": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@rollup/plugin-babel": "^7.2.1",
     "@rollup/plugin-terser": "^1.1.0",
+    "@stylistic/stylelint-plugin": "^6.1.0",
     "husky": "^9.1.7",
     "rimraf": "^6.1.4",
     "rollup": "^4.70.2",
@@ -46,6 +47,7 @@
   ],
   "stylelint": {
     "extends": "stylelint-config-standard-scss",
+    "plugins": ["@stylistic/stylelint-plugin"],
     "rules": {
       "no-descending-specificity": null,
       "shorthand-property-no-redundant-values": null,
@@ -57,7 +59,7 @@
       "alpha-value-notation": "number",
       "selector-not-notation": "simple",
       "color-hex-length": "long",
-      "declaration-block-single-line-max-declarations": 3,
+      "@stylistic/scss/declaration-block-single-line-max-declarations": 3,
       "scss/operator-no-newline-after": null,
       "rule-empty-line-before": [
         "always",

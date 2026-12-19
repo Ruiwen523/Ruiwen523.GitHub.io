@@ -3,6 +3,8 @@
 */
 
 @use 'sass:meta';
+@use '../addon/module';
+@use '../variables-hook' as variables;
 
 %btn-post-nav {
   width: 50%;
@@ -117,7 +119,7 @@ header {
 
 .share-mastodon {
   /* See: https://github.com/justinribeiro/share-to-mastodon#properties */
-  --wc-stm-font-family: #{meta.inspect($font-family-base)};
+  --wc-stm-font-family: #{meta.inspect(variables.$font-family-base)};
   --wc-stm-dialog-background-color: var(--card-bg);
   --wc-stm-form-button-border: 1px solid var(--btn-border-color);
   --wc-stm-form-submit-background-color: var(--sidebar-btn-bg);
@@ -175,12 +177,12 @@ header {
     }
 
     &:first-child {
-      border-radius: $base-radius 0 0 $base-radius;
+      border-radius: variables.$base-radius 0 0 variables.$base-radius;
       left: 0.5px;
     }
 
     &:last-child {
-      border-radius: 0 $base-radius $base-radius 0;
+      border-radius: 0 variables.$base-radius variables.$base-radius 0;
       right: 0.5px;
     }
   }
@@ -296,7 +298,7 @@ header {
 
 #related-posts {
   > h3 {
-    @include label(1.1rem, 600);
+    @include module.label(1.1rem, 600);
   }
 
   time {
@@ -337,7 +339,7 @@ header {
 }
 
 .share-label {
-  @include label(inherit, 400, inherit);
+  @include module.label(inherit, 400, inherit);
 
   &::after {
     content: ':';

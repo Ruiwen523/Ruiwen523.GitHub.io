@@ -3,7 +3,7 @@
 source "https://rubygems.org"
 gem "jekyll", "~> 4.4"
 # gem 'jekyll-theme-chirpy', github: 'cotes2020/jekyll-theme-chirpy'
-gem "jekyll-theme-chirpy", "~> 7.5"
+gem "jekyll-theme-chirpy", "~> 7.6"
 
 # gemspec
 gem "html-proofer", "~> 5.2", group: :test
