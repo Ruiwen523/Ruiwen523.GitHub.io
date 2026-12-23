@@ -2,7 +2,7 @@
 title: English Grammar：從基礎句型到中級應用
 author: ruiwen
 date: 2026-05-10 23:35:00 +0800
-last_modified_at: 2026-12-01 00:00:00 +0800
+last_modified_at: 2026-12-22 00:00:00 +0800
 description: 從句子骨架、代名詞與時態，學到完成式、被動語態、子句與條件句，搭配互動題卡、圖解及自介、行程與工作郵件演練。
 permalink: /posts/Beginner-English-Grammar/
 categories: [Blogging, Tutorial]
@@ -20,6 +20,9 @@ custom_js:
 本篇整合基礎文法與原中級文章的學習路線，補上完整中級說明、圖解、互動練習及三組情境。前半適合建立單句能力，後半練習時間關係、被動、子句與假設；可以分次閱讀，不必一次做完所有題目。
 
 ## 如何使用這份學習指南
+
+{% assign speaking = '/posts/English-Sentence-Building/' | relative_url %}
+第一次讀，可以分兩次去練口說。學完動名詞與不定詞的基礎搭配，先去[練習單句和對話]({{ speaking }}#beginner-training){:target="_blank" rel="noopener"}。學完假設與願望，再去[練習子句和多回合對話]({{ speaking }}#intermediate-training){:target="_blank" rel="noopener"}。實戰文章會另開分頁，保留本頁已作答的題卡。
 
 每節採用「用途 → 句型 → 對照例句 → 練習」的順序。先用自己的話說出規則，再作答；答對後也要確認自己知道其他選項為什麼不適合。
 
@@ -553,6 +556,9 @@ when 不只搭過去式，while 也不是看到就必選進行式；要先確定
 
 {% include grammar/gerund-infinitive-practice.html %}
 
+> **先試著說，再往下讀。** 你已經能判斷動詞後面該接什麼了。現在試著把「我想去」改成昨天的事，再補上沒去成的原因。到[初級造句實戰]({{ speaking }}#beginner-training){:target="_blank" rel="noopener"}練習替換、擴展與邀約。完成第 12 章後，回到這個分頁從下一節繼續。
+{: .prompt-tip }
+
 ### 中級延伸：同一動詞換形式，意思可能改變
 
 | 搭配 | 意思 | 對照 |
@@ -569,6 +575,8 @@ when 不只搭過去式，while 也不是看到就必選進行式；要先確定
 {% include grammar/intermediate-gerund-meaning-practice.html %}
 
 ## 中級文法學習路線
+
+如果能看懂句子，卻很難自己說出來，可以先用[初級實戰的遮蔽回想]({{ speaking }}#recall){:target="_blank" rel="noopener"}練一輪，再往下讀。
 
 這裡接續前面的單句與動詞搭配；以下各主題都有說明與練習，原先獨立中級文章的學習路線已整合至本篇。條件句與假設放在同章比較，動名詞延伸則和基礎放在一起，避免重複背兩套規則。
 
@@ -770,6 +778,9 @@ flowchart TD
 
 {% include grammar/intermediate-hypotheticals-practice.html %}
 
+> **把條件和想法說給對方聽。** 試著分別說「如果他來」和「我不知道他是否會來」。前往[中級語塊實戰]({{ speaking }}#intermediate-training){:target="_blank" rel="noopener"}，練習用子句說明限制、提出備案。完成第 19 章後，回來繼續分詞形容詞。
+{: .prompt-tip }
+
 ## 分詞形容詞：描述感受與引起感受的特質
 
 | 形式 | 關注點 | 對照 |
@@ -798,6 +809,8 @@ flowchart TD
 {% include grammar/intermediate-phrasal-verbs-practice.html %}
 
 ## 三組情境演練：把規則放回完整訊息
+
+想先練口頭回應，可以到[中級生活與工作情境口說]({{ speaking }}#situations){:target="_blank" rel="noopener"}。試著把其中一段錄音整理成下面的短文。
 
 以下是原創練習情境。先自己寫或口說，再開啟參考答案；可用不同字詞，只要時態、指涉與原意一致。這部分不是唯一標準作文，也不計入自動評分。
 
@@ -926,6 +939,8 @@ mustn't 是禁止，don't have to 是沒有必要。`You mustn't enter.` 與 `Yo
 ### 15. 做完選擇題，如何確認真的會用？
 
 把題目改主詞、改時間、改否定或改問句，再寫一段自己的訊息。能解釋變化、保留意思，並完成前面的自介、行程與郵件，才比只記住某題答案更接近實際使用。
+
+用[每日造句與口說訓練]({{ speaking }}#daily-practice){:target="_blank" rel="noopener"}抽一個新情境，先說再看例答。下次把曾經用過提示的題目挑出來重練。
 
 ## 參考資料與後續學習
 
