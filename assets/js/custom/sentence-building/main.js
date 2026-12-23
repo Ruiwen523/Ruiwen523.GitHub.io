@@ -106,11 +106,6 @@ async function init() {
   for (const container of document.querySelectorAll('[data-check]')) {
     assessment(container, questions, practice);
   }
-  // A direct chapter link must still land on its heading after the decks are mounted.
-  if (!location.hash) return;
-  const target = document.querySelectorAll('article h2[id], article h3[id]');
-  const heading = [...target].find(h => '#' + encodeURIComponent(h.id) === location.hash);
-  heading?.scrollIntoView({block:'start', behavior:'instant'});
 }
 init().catch(error => {
   console.error(error);

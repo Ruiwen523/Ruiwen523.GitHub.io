@@ -1,3 +1,5 @@
+article .content :is(h2, h3, h4)[id] { scroll-margin-top: 4rem; }
+
 .grammar-voice-control,
 .grammar-card-group {
   --grammar-bg: #1e293b;

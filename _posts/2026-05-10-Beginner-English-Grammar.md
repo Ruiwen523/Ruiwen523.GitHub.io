@@ -13,6 +13,7 @@ custom_css:
   - /assets/css/custom/grammar.css
 custom_js:
   - /assets/js/custom/grammar.js
+  - /assets/js/custom/chapter-anchor.js
 ---
 
 英文文法可以從一個問題開始：**這句話想說什麼，誰在做什麼，事件發生在什麼時間？** 先找到句子骨架，再選代名詞、動詞形式與連接方式，比只背「看到某個字就選某個答案」更可靠。
