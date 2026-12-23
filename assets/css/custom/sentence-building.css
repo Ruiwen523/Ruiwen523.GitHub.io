@@ -45,7 +45,7 @@ html[data-mode="dark"] .sb {
 }
 .sb *, .sb { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .sb [hidden], .sb-hide-zh .sb-zh { display: none !important; }
-article .content h2[id], .sb, .sb-card, .sb-session, .sb-turn { scroll-margin-top: 4rem; }
+article .content :is(h2, h3, h4)[id], .sb, .sb-card, .sb-session, .sb-turn { scroll-margin-top: 4rem; }
 .sb .sb-note, .sb .sb-status, .sb-alt { color: var(--sb-muted); font-size: .88rem; }
 .sb-english, .sb-my, .sb-prompt { white-space: pre-line; }
 .sb .sb-english { color: var(--sb-accent); font-size: 1.22rem; font-weight: 650; margin: .75rem 0; }

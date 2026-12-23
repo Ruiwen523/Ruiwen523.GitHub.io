@@ -9,6 +9,8 @@ tags: [English, Grammar, Speaking, Vocabulary]
 render_with_liquid: true
 custom_css:
   - /assets/css/custom/sentence-building.css
+custom_js:
+  - /assets/js/custom/chapter-anchor.js
 ---
 
 朋友傳來一則訊息。「今晚一起吃飯嗎？」你很想去，偏偏還有工作，明晚倒是有空。先把視線移開，試著用英文回他。
